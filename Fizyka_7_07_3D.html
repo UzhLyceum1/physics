@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{background:#f1f5f9;color:#162843;font:18px/1.4 system-ui;margin:0 auto;padding:16px;max-width:1600px}header,article,aside,section{background:white;border:1px solid #dbe4ef;border-radius:18px;padding:14px}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}h1,h2{font-size:clamp(20px,1.7vw,30px);margin:0 auto 0 0}small{color:#225bc2;font-weight:700}button,input{font:inherit;font-weight:600;border:none;border-radius:11px;padding:10px 14px;color:inherit;background:#eef3fa;cursor:pointer}button:hover{box-shadow:inset 0 0 0 2px #75a9fa}.on{background:#205fdb;color:white}button:disabled{opacity:.45}nav,section{margin-top:12px}main{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:12px}article,aside{min-width:0}#stage{position:relative;background:linear-gradient(#e4efff,#fcfdff);border-radius:14px;margin:10px 0;height:clamp(290px,39vh,510px);overflow:hidden}canvas{touch-action:none;display:block}#clock{position:absolute;right:12px;top:12px;background:#142842;color:#7df4d2;padding:8px 17px;border-radius:12px;font:bold 29px monospace}#hint{background:#eaf3ff;color:#174997;border-radius:12px;padding:12px;margin:12px 0}input[type=range]{width:100%;padding:0;accent-color:#2163df}table{width:100%;text-align:center;border-spacing:4px}td input{width:100%;min-width:0;text-align:center;padding:7px}td{width:22%}td:first-child{width:10%}tr.active{background:#dbeafe}dialog{max-width:min(550px,95%);border:none;border-radius:16px}li{margin-bottom:8px}#msg{font-weight:bold} @media(max-width:850px){main{display:block}aside{margin-top:10px}body{padding:6px;font-size:16px}button{padding:10px}article,aside,section{padding:8px}#clock{font-size:21px}th{font-size:15px}}
 </style>
-<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#7" aria-label="До каталогу робіт за 7 клас"><span aria-hidden="true">‹</span> 7 клас</a><div style="margin-right:auto"><small>ФІЗИКА • 7 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 7</small><h1>Визначення коефіцієнта тертя ковзання</h1></div><button onclick="info.showModal()">Мета й обладнання</button><button onclick="if(confirm('Очистити всі записи й розпочати знову?')) location.reload()">↻ Спочатку</button></header>
+<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#7" aria-label="До каталогу робіт за 7 клас"><span aria-hidden="true">‹</span> 7 клас</a><div style="margin-right:auto"><small>ФІЗИКА • 7 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 7</small><h1>Визначення коефіцієнта тертя ковзання</h1></div><button type="button" onclick="document.getElementById('stage').scrollIntoView({block:'nearest'})">Симуляція</button><button onclick="info.showModal()">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="if(confirm('Очистити всі записи й розпочати знову?')) location.reload()">↻ Спочатку</button></header>
 <style>
 #stage{height:clamp(240px,33vh,460px);margin:8px 0}#gauge{display:block;width:100%;height:auto;background:#f2f7fc;border-radius:12px;max-height:170px}#gauge.big{max-height:none}#status7{border-radius:12px;background:#fff2d2;padding:10px;font-weight:bold;color:#82450e;margin:10px 0}#status7.good{background:#d9f8e9;color:#036745}#mass{display:flex;gap:10px;margin:10px 0}#mass label{width:50%;font-weight:600}#mass input{width:100%;margin-top:4px}#formula{background:#eef5ff;border-radius:12px;padding:10px;margin-top:12px}#hint{margin:9px 0}input.bad{outline:2px solid #bd4928}#msg{font-weight:bold;color:#174997;margin:8px 0}td,td:first-child{width:23%}td:first-child{width:31%;text-align:left;padding:6px}#tools7{margin-top:10px}#tools7 button{flex:auto}aside ol{padding-left:24px}#frame7.large #stage{height:155px}#frame7.large #gauge{max-height:none}#frame7.large #readout{overflow-x:auto}#frame7.large svg{min-width:0} @media(max-width:600px){nav button,footer button{font-size:15px;padding:9px 7px}#stage{height:205px}td input{padding:8px 1px}td:first-child{font-size:14px}th{font-size:14px}#mass label{font-size:15px}#gauge{max-height:128px}}
 </style>
@@ -96,7 +96,46 @@ function installLabCanvasFallback(T){
  T.WebGLRenderer=class{constructor(opt){try{return new Native(opt)}catch{return new Projection()}}}
 }
 
-if(window.THREE)installLabCanvasFallback(THREE)</script><script>const T=THREE,scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,600),r=new T.WebGLRenderer({alpha:true,antialias:true})
+if(window.THREE)installLabCanvasFallback(THREE)</script><script>
+const lessonProjectionClock = (() => {
+  const frames = new Map();
+  let nextId = 0, started = null, offset = 0;
+  const now = () => (started ?? performance.now()) - offset;
+  function schedule(id, entry) {
+    entry.handle = requestAnimationFrame(() => {
+      entry.handle = null;
+      if (started !== null) return;
+      frames.delete(id);
+      entry.callback(now());
+    });
+  }
+  function request(callback) {
+    const id = ++nextId;
+    const entry = { callback, handle: null };
+    frames.set(id, entry);
+    if (started === null) schedule(id, entry);
+    return id;
+  }
+  function cancel(id) {
+    const entry = frames.get(id);
+    if (entry?.handle !== null && entry?.handle !== undefined) cancelAnimationFrame(entry.handle);
+    frames.delete(id);
+  }
+  function pause() {
+    if (started === null) started = performance.now();
+  }
+  function resume() {
+    if (started === null) return;
+    offset += performance.now() - started;
+    started = null;
+    for (const [id, entry] of frames) {
+      if (entry.handle === null) schedule(id, entry);
+    }
+  }
+  return { now, request, cancel, pause, resume };
+})();
+</script>
+<script>const T=THREE,scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,600),r=new T.WebGLRenderer({alpha:true,antialias:true})
 stage.append(r.domElement);r.setPixelRatio(Math.min(devicePixelRatio,2))
 scene.add(new T.HemisphereLight(0xffffff,0x859aba,.86));let sun=new T.DirectionalLight(0xfffafa,.95);sun.position.set(-30,55,65);scene.add(sun)
 function add(g,color,x,y,z){let o=new T.Mesh(g,new T.MeshPhongMaterial({color,shininess:45,...([steel,0xc58a34,0xc18a35,0xcd8c30,0x475e77,0x52759a,0xffc967,0xf8c45c].includes(color)?{envMap:env,reflectivity:.68,specular:0x858585,shininess:88}:{})}));o.position.set(x,y,z);scene.add(o);return o}
@@ -156,10 +195,10 @@ if(vertical){meter.position.set(0,2.5,0);wood.position.set(0,2.5-tip-8.1,0)}else
 loads.forEach((g,j)=>{g.visible=attached&&(vertical?i===1&&j===0:j<i-1);if(vertical)g.position.set(0,2.5-tip-2.85,0);else g.position.set(dx+(j-(i-2)/2)*4.3,6.86,0)})
 draw()}
 function status7set(text,good=false){if(status7.textContent!==text)status7.textContent=text;status7.className=good?'good':''}
-function reset(){cancelAnimationFrame(frame);running=paused=done=false;elapsed=0;start.disabled=false;freeze.disabled=true;freeze.textContent='Ⅱ Стоп-кадр';start.textContent=i===0?'Підвісити брусок':i===1?'Підвісити тягарець':'▶ Потягнути брусок';status7set(i<2?'Перевірте нуль динамометра.':'Брусок у спокої. Почніть рух.');pose(0,0,i>=2)}
+function reset(){lessonProjectionClock.cancel(frame);running=paused=done=false;elapsed=0;start.disabled=false;freeze.disabled=true;freeze.textContent='Ⅱ Стоп-кадр';start.textContent=i===0?'Підвісити брусок':i===1?'Підвісити тягарець':'▶ Потягнути брусок';status7set(i<2?'Перевірте нуль динамометра.':'Брусок у спокої. Почніть рух.');pose(0,0,i>=2)}
 function selectRow(j){active=j;[...rows.rows].forEach((r,q)=>r.className=j===q?'active':'')}
 function choose(j){i=j;[...tabs.children].forEach((b,k)=>b.className=k===j?'on':'');selectRow(j-2);msg.textContent='';next.hidden=i===4;next.textContent=i===0?'Зважити тягарець →':i===1?'До ковзання →':'Наступний дослід →';hint.textContent=i<2?'Натисніть «Підвісити '+(i?'тягарець':'брусок')+'». Дочекайтеся рівноваги й запишіть показ у відповідне поле.':'На бруску '+labels[i]+'. Потягніть брусок. Зчитайте показ лише під час рівномірного руху або зі стоп-кадру.';formula.innerHTML=i<2?'Вага підвішеного тіла в рівновазі дорівнює показу динамометра.':'<b>N = P<sub>брус</sub> + '+(i-1)+' · P<sub>тягар</sub></b><br>Під час рівномірного руху<br><b>F<sub>тертя</sub> = F<sub>пруж</sub>　 •　 μ = F<sub>тертя</sub> / N</b>';reset();view(0)}
-function run(){if(running)return;reset();running=true;freeze.disabled=false;start.disabled=true;stamp=performance.now();frame=requestAnimationFrame(tick)}
+function run(){if(running)return;reset();running=true;freeze.disabled=false;start.disabled=true;stamp=lessonProjectionClock.now();frame=lessonProjectionClock.request(tick)}
 function tick(now){elapsed+=Math.max(0,now-stamp);stamp=now;let t=elapsed/1000
 if(i<2){let u=Math.min(1,t/1.45);pose((i?W:B)*(1-Math.cos(12*u)*Math.exp(-4*u)*(1-u)));status7set(u<1?'Підвішування…':'✓ Рівновага. Зчитайте вагу.',u===1);done=u===1}
 else{let N=B+(i-1)*W,F=N*mu,peak=N*.38;let x=0,f=F
@@ -167,8 +206,8 @@ if(t<1){f=peak*t;status7set('Натяг зростає. Брусок ще нер
 else if(t<1.6){let u=(t-1)/.6;f=F+(peak-F)*(1-u);x=1.8*(u*u-u*u*u/3);status7set('Брусок рушає. Дочекайтеся сталого показу.')}
 else{x=1.2+3*Math.min(6,t-1.6);done=t>=7.6;freeze.disabled=done;status7set(done?'✓ Стоп-кадр рівномірного руху. Зчитайте силу.':'✓ Рівномірний рух. Зчитайте силу тертя.',true)}
 pose(f,x)}
-if(done){freeze.disabled=true;running=false;start.disabled=false;start.textContent='↻ Ще раз'}else frame=requestAnimationFrame(tick)}
-function pause7(){if(!running||freeze.disabled)return;paused=!paused;freeze.textContent=paused?'▶ Продовжити':'Ⅱ Стоп-кадр';if(paused){cancelAnimationFrame(frame);status7set(i>=2&&elapsed>=1600?'✓ Стоп-кадр рівномірного руху.':'Пауза. Продовжте дослід для відліку.',i>=2&&elapsed>=1600)}else{stamp=performance.now();frame=requestAnimationFrame(tick)}}
+if(done){freeze.disabled=true;running=false;start.disabled=false;start.textContent='↻ Ще раз'}else frame=lessonProjectionClock.request(tick)}
+function pause7(){if(!running||freeze.disabled)return;paused=!paused;freeze.textContent=paused?'▶ Продовжити':'Ⅱ Стоп-кадр';if(paused){lessonProjectionClock.cancel(frame);status7set(i>=2&&elapsed>=1600?'✓ Стоп-кадр рівномірного руху.':'Пауза. Продовжте дослід для відліку.',i>=2&&elapsed>=1600)}else{stamp=lessonProjectionClock.now();frame=lessonProjectionClock.request(tick)}}
 function valid(a,v){let s=a.value.trim().replace(',','.');let ok=!!s&&Math.abs(Number(s)-v)<.0001;a.className=ok?'':'bad';return ok}
 function checkMass(){let x=valid(pb,B),y=valid(pw,W);note.textContent=x&&y?'✓ Обидві ваги визначено правильно.':'Перевірте виділені покази в ньютонах.';return x&&y}
 for(let el of [pb,pw])el.oninput=()=>{el.className='';note.textContent='';msg.textContent=''}
@@ -176,4 +215,152 @@ labels.forEach((name,j)=>{let b=document.createElement('button');b.textContent=n
 function check(all=false){if(!all&&active<0){msg.textContent='Виберіть дослід або поле в потрібному рядку.';return}let error='';[...rows.rows].forEach((row,j)=>{if(!all&&j!==active)return;let N=B+(j+1)*W,ok=true;row.querySelectorAll('input').forEach((el,k)=>{if(!valid(el,[N,N*mu,mu][k])){ok=false;error||='Рядок '+(j+1)+'. '+['Додайте вагу бруска й усіх тягарців.','Зчитайте показ під час рівномірного руху.','Поділіть силу тертя на силу реакції опори.'][k]}});row.cells[0].textContent=(j+1)+'. '+labels[j+2]+(ok?' ✓':'')});if(all&&!checkMass())error='Перевірте вагу бруска та тягарця.';msg.textContent=error||(all?'✓ Усі вимірювання й обчислення правильні.':'✓ Рядок заповнено правильно.')}
 let cv=r.domElement;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw]};cv.onpointermove=e=>{if(drag&&Math.abs(e.clientX-drag[0])>6)view(drag[2]+(e.clientX-drag[0])*.007)};cv.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<7){if(running)pause7();else run()}drag=null};cv.onpointercancel=()=>drag=null
 choose(0)
-</script></html>
+</script><style>
+#deckScreen .deckModel{display:block;width:100%;height:auto;max-height:42dvh;object-fit:contain;border-radius:12px;background:#edfcff}
+#deckPage table th{font-size:.88em}
+#deckPage .deckQuestion{margin-top:.55em}
+#deckPage .deckCalc{font-size:1.27em;color:#ffd477;font-weight:800;text-align:center}
+#deckPage .deckCalc p+p{margin-top:.2em}
+#deckPage .deckTable td{height:1.8em}
+#deckStepList{font-size:.92em}
+#openLabPresentation{margin-left:1px}
+</style>
+<style>
+#labPresentation {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0e1b2a}
+#labPresentation::backdrop {background:#0e1b2a}
+#deckScreen {width:100%;height:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:10px;background:#0e1b2a;color:#fff;box-sizing:border-box}
+#deckScreen button {font:inherit;font-size:16px;min-height:44px;padding:6px 14px;border:1px solid #6c869d;border-radius:9px;background:#243c55;color:#fff}
+#deckScreen button:focus-visible {outline:3px solid #a3dcff;outline-offset:2px}
+#deckScreen button:disabled {opacity:.4}
+#deckScreen button.deckPrimary {background:#ccecff;color:#102b42}
+#deckTools,#deckNav {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#deckTools strong {margin-right:auto;font-size:18px}
+#deckNav {justify-content:center}
+#deckNav output {color:#fff;min-width:100px;text-align:center}
+#deckStage {display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden}
+#deckSlide {display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+#deckKeys {color:#bfcedd;font-size:14px}
+#labViewTabs {display:flex;flex-wrap:wrap;gap:4px}
+#labViewTabs button {min-height:42px}
+@media(max-width:610px){#deckTools strong {flex-basis:100%}#deckScreen button {padding:6px 9px;font-size:14px}#deckKeys{display:none}}
+@media print{#labViewTabs,#labPresentation{display:none!important}}
+</style>
+<style>
+#deckScreen{background:#0b1c30}#deckStage{overflow:auto;display:block;container-type:inline-size;color:#edf5ff;background:radial-gradient(ellipse at 95% 0%,#203f65,#11243b 64%);border:1px solid #476789;border-radius:16px}
+#deckPage{background:transparent;border:0;box-shadow:none;min-height:100%;box-sizing:border-box;padding:clamp(18px,3.3cqw,55px);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,1.7cqw,26px);font-size:clamp(17px,2.13cqw,38px);line-height:1.35;max-width:1600px;margin:auto}
+#deckPage :is(h2,h3,p,ul,ol){margin:0}#deckPage h2{font-size:clamp(28px,4.4cqw,76px);line-height:1.06;color:#fff;letter-spacing:-.025em}#deckPage h3{font-size:1em;color:#a9dafc;margin-bottom:.48em}
+#slideKicker{font-size:.56em;font-weight:800;letter-spacing:.12em;color:#ffd477;text-transform:uppercase}
+.deckSplit{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(12px,2.6cqw,44px)}.deckHero h2{margin-bottom:.36em!important}.deckCard{padding:.8em;border:1px solid #507098;border-radius:14px;background:#163251}.deckCard li+li,.deckSteps li+li{margin-top:.52em}.deckSteps{padding-left:1.4em}.deckSteps li::marker{color:#ffd477;font-weight:800}.deckCaption{font-size:.72em;color:#cde3fa}.deckPrompt{border-left:4px solid #ffd477;padding-left:.6em}
+.deckFormula{display:flex;gap:.19em;align-items:center;justify-content:center;color:#ffd477;font-size:1.6em}.deckFormula span{display:inline-grid;text-align:center;line-height:.94}.deckFormula b{height:2px;background:currentColor;margin:.10em 0}.deckFormula sub{font-size:.47em;align-self:center;transform:translateY(.36em)}
+#deckPage table{width:100%;border-collapse:collapse;color:#fff;font-size:.92em}#deckPage th,#deckPage td{background:#173656;border:1px solid #83a3c6;text-align:center;padding:.38em}#deckPage thead th{background:#c9e8ff;color:#12304c}
+.labRamp{position:relative;height:clamp(93px,13cqw,220px);margin-bottom:.6em}.labRail{position:absolute;left:8%;right:4%;top:47%;height:9px;background:#a9cce8;border-radius:5px;transform:rotate(10deg)}.labBall{position:absolute;left:13%;bottom:7px;width:clamp(17px,3cqw,44px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 22%,#fff3b6,#eaa740 75%)}.labMark{position:absolute;left:17%;top:0;height:9px;border-left:4px solid #ff9970}.labStop{position:absolute;right:4%;bottom:7px;width:16px;height:27px;border-radius:3px;background:#a0c2e5}.labStand{position:absolute;left:14%;height:67%;bottom:7%;width:7px;background:#7296b3}.labBase{position:absolute;bottom:3%;left:4%;right:0;height:4px;background:#5d7f9f}
+.deckGraph canvas{display:block;width:100%;height:auto;background:#f3f8ff;border-radius:12px}
+@media(max-width:650px){.deckSplit{grid-template-columns:1fr}.deckCard{padding:.65em}#deckPage{justify-content:start}}
+</style><style>
+#labPresentation,#deckScreen{background:#edf3f9;color:#153256}
+#deckTools,#deckNav{background:white;border:1px solid #cfdeed;border-radius:14px;padding:7px 14px}
+#deckScreen button{background:#f1f6ff;color:#164698;border-color:#c3d5ed;font-weight:700}
+#deckScreen button.deckPrimary,#deckScreen #deckFullscreen{background:#165bc9;color:white}
+#deckStage{background:white;color:#183759;border-color:#cfdfee;box-shadow:0 3px 14px #1437640a}
+#deckNav output,#deckKeys{color:#365378}
+#deckPage{font-size:clamp(18px,min(2.12cqw,3.6vh),38px);gap:clamp(12px,2.1vh,26px);padding:clamp(16px,2.4cqw,42px)}
+#deckPage h2{font-size:clamp(26px,min(3.45cqw,6.2vh),68px);color:#102e53;line-height:1.12}
+#deckPage h3,#slideKicker,.deckSteps li::marker,#deckPage .deckCalc{color:#115dc6}
+#slideKicker{font-size:max(15px,.65em);letter-spacing:.06em}
+#deckPage .deckCard,#deckPage td{background:#eff6ff;border-color:#c7dcf5;color:#17365b}
+#deckPage .deckCalc{color:#104eae}
+#deckPage thead th{background:#175abe;color:white}
+#deckPage ol{list-style:none;padding:0;counter-reset:item}
+#deckPage ol li{position:relative;counter-increment:item;padding:.5em .65em .5em 2.65em;border-radius:12px;background:#f0f6ff}
+#deckPage ol li:before{content:counter(item);position:absolute;left:.55em;top:.45em;width:1.5em;line-height:1.5;text-align:center;background:#175fc7;color:white;border-radius:50%;font-weight:bold}
+#deckScreen .deckModel{background:#f5f9fd;border:1px solid #d2e1ef;aspect-ratio:auto}
+#deckPage .deckHero p{border-left:4px solid #1662cb;padding-left:.7em}
+#deckPage .deckResults{overflow:auto}
+#optBoard{touch-action:none}
+#rays{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#rays button{font-size:16px;min-height:42px}
+@media(max-width:650px){#deckPage{justify-content:flex-start}#deckTools,#deckNav{padding:4px}#deckNav{gap:3px}}
+</style><style>@media(min-width:651px){#deckPage .deckSplit ol{font-size:.84em}#deckPage .deckSplit ol li{padding-block:.35em}}#deckPage .deckFormula,#deckPage .deckCaption{color:#154b98}#deckPage .deckPrompt{border-color:#1662cb}#deckPage tbody th{color:#133654;background:#dfedff}#deckPage .deckCalc{overflow-wrap:anywhere}</style><dialog id="labPresentation" aria-label="Інструкція · Лабораторна робота № 7 · 7 клас">
+  <section id="deckScreen" aria-label="Перегляд слайдів">
+    <div id="deckTools">
+      <strong>Лабораторна робота № 7 · 7 клас</strong>
+      <button type="button" id="deckFullscreen">На весь екран</button>
+      <button type="button" id="deckClose">До симуляції</button>
+    </div>
+    <div id="deckStage"><article id="deckPage"></article></div>
+    <div id="deckNav">
+      <button type="button" id="deckPrevious" aria-label="Попередній слайд">← Назад</button>
+      <output id="deckPosition" aria-live="polite"></output>
+      <button type="button" id="deckNext" class="deckPrimary" aria-label="Наступний слайд">Далі →</button>
+      <span id="deckKeys">← → · перемикання слайдів</span>
+    </div>
+  </section>
+</dialog>
+<script>
+(() => {
+  const slides = ["<h2>Визначення коефіцієнта тертя ковзання</h2><div class=\"deckSplit\"><div><h3>Мета</h3><p>Визначити коефіцієнт тертя ковзання дерева по дереву.</p></div><img class=\"deckModel\" src=\"data:image/webp;base64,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\" alt=\"Установка у симуляції. Визначення коефіцієнта тертя ковзання\"></div>", "<h2>Обладнання</h2><div class=\"deckSplit\"><div class=\"deckCard\"><p>Дерев’яні брусок і дошка, динамометр та три однакові тягарці.</p></div><img class=\"deckModel\" src=\"data:image/webp;base64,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\" alt=\"Установка у симуляції. Визначення коефіцієнта тертя ковзання\"></div>", "<h2>Хід роботи</h2><ol class=\"deckSteps\" id=\"deckStepList\"><li>Підвісьте брусок, потім окремо тягарець. Зчитайте їхню вагу за показом нерухомого динамометра.</li><li>Тягніть брусок уздовж горизонтальної дошки. Зробіть стоп-кадр під час рівномірного руху й зчитайте силу тяги. Показ у момент рушання не беріть.</li><li>Повторіть для одного, двох і трьох тягарців. Для кожного випадку визначте реакцію опори як сумарну вагу бруска й навантаження.</li></ol>", "<h2>Вимірювання й розрахунки</h2><div class=\"deckCalc\"><p>μ = Fтертя / N</p><p>Fтертя = Fтяги за рівномірного руху</p></div><table class=\"deckTable\"><thead><tr><th scope=\"col\">№</th><th scope=\"col\">Навантаження</th><th scope=\"col\">Реакція N, Н</th><th scope=\"col\">Сила тертя, Н</th><th scope=\"col\">Коефіцієнт μ</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td></td><td></td><td></td><td></td></tr><tr><th scope=\"row\">2</th><td></td><td></td><td></td><td></td></tr><tr><th scope=\"row\">3</th><td></td><td></td><td></td><td></td></tr></tbody></table>", "<h2>Висновок</h2><div class=\"deckCard\"><p>Як змінюється сила тертя зі збільшенням навантаження? Порівняйте отримані коефіцієнти.</p></div>", "<h2>Контрольні запитання</h2><div class=\"deckCard\"><ol class=\"deckSteps\" id=\"deckStepList\"><li>Чому для цього досліду використовуємо брусок, а не візок?</li><li>Як визначити силу тертя ковзання за показом динамометра, якщо брусок рухається рівномірно?</li></ol></div>", "<h2>Творче завдання</h2><div class=\"deckCard\"><p>У реальному досліді поверніть брусок на вужчу грань. Залиште навантаження й поверхню сталими та порівняйте покази.</p></div>", "<h2>Домашнє завдання</h2><div class=\"deckCard\"><p><strong>Повторіть § 26 і 27.</strong></p></div>"];
+  const names = ["7 клас · Лабораторна робота № 7", "Підготовка", "Експеримент", "Результати", "Обговорення", "Перевірте себе", "Додаткова вправа", "До наступного уроку"];
+  const get = (id) => document.getElementById(id);
+  const modal = get('labPresentation');
+  const screen = get('deckScreen');
+  const toggleFullscreen = get('deckFullscreen');
+  const previous = get('deckPrevious');
+  const nextSlide = get('deckNext');
+  const opener = get('openLabPresentation');
+  let current = 0;
+  let originalTab = null;
+
+  function showSlide(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    const page = get('deckPage');
+    page.innerHTML = '<div id="slideKicker">' + names[current] + '</div>' + slides[current];
+    get('deckStage').scrollTop = 0;
+    get('deckPosition').textContent = 'Слайд ' + (current + 1) + ' / ' + slides.length;
+    previous.disabled = current === 0;
+    nextSlide.disabled = current === slides.length - 1;
+  }
+
+  opener.addEventListener('click', () => {
+    originalTab = document.activeElement;
+    lessonProjectionClock.pause();
+    showSlide(current);
+    modal.showModal();
+    get('deckClose').focus();
+  });
+  previous.addEventListener('click', () => showSlide(current - 1));
+  nextSlide.addEventListener('click', () => showSlide(current + 1));
+  get('deckClose').addEventListener('click', () => modal.close());
+
+  toggleFullscreen.addEventListener('click', async () => {
+    if (document.fullscreenElement === screen) {
+      await document.exitFullscreen();
+      return;
+    }
+    try {
+      await screen.requestFullscreen();
+    } catch {
+      get('deckKeys').textContent = 'Слайд розгорнуто в межах вікна';
+      toggleFullscreen.hidden = true;
+    }
+  });
+  toggleFullscreen.hidden = !document.fullscreenEnabled;
+  document.addEventListener('fullscreenchange', () => {
+    toggleFullscreen.textContent = document.fullscreenElement === screen
+      ? 'Згорнути екран' : 'На весь екран';
+  });
+
+  modal.addEventListener('close', () => {
+    if (document.fullscreenElement === screen) document.exitFullscreen().catch(() => {});
+    lessonProjectionClock.resume();
+    originalTab?.focus();
+  });
+  modal.addEventListener('keydown', (event) => {
+    const targets = {ArrowLeft: current - 1, ArrowRight: current + 1,
+      PageUp: current - 1, PageDown: current + 1, Home: 0, End: slides.length - 1};
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    showSlide(targets[event.key]);
+  });
+})();
+</script>
+</html>

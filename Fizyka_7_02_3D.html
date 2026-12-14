@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{background:#f1f5f9;color:#162843;font:18px/1.4 system-ui;margin:0 auto;padding:16px;max-width:1600px}header,article,aside,section{background:white;border:1px solid #dbe4ef;border-radius:18px;padding:14px}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}h1,h2{font-size:clamp(20px,1.7vw,30px);margin:0 auto 0 0}small{color:#225bc2;font-weight:700}button,input{font:inherit;font-weight:600;border:none;border-radius:11px;padding:10px 14px;color:inherit;background:#eef3fa;cursor:pointer}button:hover{box-shadow:inset 0 0 0 2px #75a9fa}.on{background:#205fdb;color:white}button:disabled{opacity:.45}nav,section{margin-top:12px}main{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:12px}article,aside{min-width:0}#stage{position:relative;background:linear-gradient(#e4efff,#fcfdff);border-radius:14px;margin:10px 0;height:clamp(290px,39vh,510px);overflow:hidden}canvas{touch-action:none;display:block}#clock{position:absolute;right:12px;top:12px;background:#142842;color:#7df4d2;padding:8px 17px;border-radius:12px;font:bold 29px monospace}#hint{background:#eaf3ff;color:#174997;border-radius:12px;padding:12px;margin:12px 0}input[type=range]{width:100%;padding:0;accent-color:#2163df}table{width:100%;text-align:center;border-spacing:4px}td input{width:100%;min-width:0;text-align:center;padding:7px}td{width:22%}td:first-child{width:10%}tr.active{background:#dbeafe}dialog{max-width:min(550px,95%);border:none;border-radius:16px}li{margin-bottom:8px}#msg{font-weight:bold} @media(max-width:850px){main{display:block}aside{margin-top:10px}body{padding:6px;font-size:16px}button{padding:10px}article,aside,section{padding:8px}#clock{font-size:21px}th{font-size:15px}}
 button,input,select{min-height:44px}#rack button{touch-action:none}#meter{width:100%;height:85px;background:#f4f8fc;border-radius:12px;margin:6px 0}#clock,#count{pointer-events:none} @media(max-width:600px){#count{font-size:13px}#clock{font-size:18px}}</style>
-<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#7" aria-label="До каталогу робіт за 7 клас"><span aria-hidden="true">‹</span> 7 клас</a><div style="margin-right:auto"><small>ФІЗИКА • 7 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 2</small><h1>Вимірювання періоду обертання та обертової частоти</h1></div><button onclick="info.showModal()">Мета й обладнання</button><button onclick="if(confirm('Очистити всі записи й розпочати знову?')) location.reload()">↻ Спочатку</button></header>
+<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#7" aria-label="До каталогу робіт за 7 клас"><span aria-hidden="true">‹</span> 7 клас</a><div style="margin-right:auto"><small>ФІЗИКА • 7 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 2</small><h1>Вимірювання періоду обертання та обертової частоти</h1></div><button type="button" onclick="document.getElementById('stage').scrollIntoView({block:'nearest'})">Симуляція</button><button onclick="info.showModal()">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="if(confirm('Очистити всі записи й розпочати знову?')) location.reload()">↻ Спочатку</button></header>
 <dialog id=info><h2>Мета й обладнання</h2><p>Виміряти період обертання та обертову частоту кульки, яка рівномірно рухається по колу.</p><p>У моделі до кульки прикріплено нитку завдовжки 50 см із петлею на кінці. Під кулькою лежить аркуш із колом радіуса 15 см. Перевірте радіус лінійкою у вигляді згори.</p><p>Верхній кінець нитки нерухомий. Швидкість однакова в усіх дослідах. Секундомір зупиняється автоматично після заданого числа обертів.</p><button class=on onclick="info.close()">До досліду</button></dialog>
 <nav id=tabs></nav><main><article><footer><b style="margin-right:auto">Установка</b><button onclick="view(yaw-.45,pitch)">↶</button><button onclick="view(0,1.57079)">Згори</button><button onclick="view(yaw+.45,pitch)">↷</button><button onclick="view(0,.54)">Огляд</button></footer>
 <div id=stage><div id=clock>0,00 с</div><b id=count style="position:absolute;left:12px;top:12px;background:white;padding:9px;border-radius:10px"></b></div>
@@ -45,6 +45,45 @@ b.onclick=()=>{if(body.classList.contains('bigV')){leave.click();return}setWide(
 leave.onclick=()=>{setWide(false);if(document.fullscreenElement)document.exitFullscreen()}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setWide(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&body.classList.contains('bigV'))leave.click()})
+})();
+</script>
+<script>
+const lessonProjectionClock = (() => {
+  const frames = new Map();
+  let nextId = 0, started = null, offset = 0;
+  const now = () => (started ?? performance.now()) - offset;
+  function schedule(id, entry) {
+    entry.handle = requestAnimationFrame(() => {
+      entry.handle = null;
+      if (started !== null) return;
+      frames.delete(id);
+      entry.callback(now());
+    });
+  }
+  function request(callback) {
+    const id = ++nextId;
+    const entry = { callback, handle: null };
+    frames.set(id, entry);
+    if (started === null) schedule(id, entry);
+    return id;
+  }
+  function cancel(id) {
+    const entry = frames.get(id);
+    if (entry?.handle !== null && entry?.handle !== undefined) cancelAnimationFrame(entry.handle);
+    frames.delete(id);
+  }
+  function pause() {
+    if (started === null) started = performance.now();
+  }
+  function resume() {
+    if (started === null) return;
+    offset += performance.now() - started;
+    started = null;
+    for (const [id, entry] of frames) {
+      if (entry.handle === null) schedule(id, entry);
+    }
+  }
+  return { now, request, cancel, pause, resume };
 })();
 </script>
 <script>
@@ -103,12 +142,160 @@ const fmt=x=>x.toFixed(2).replace('.',',')
 function selectTrial(k){if(running||k>2)return;if(k&& !times[k-1]){hint.textContent='Спочатку завершіть дослід '+k+'.';return}i=k;next.hidden=i===2;[...tabs.children].forEach((b,j)=>{b.className=i===j?'on':'';rows.children[j].className=i===j?'active':''});sync()}
 function sync(){pivot.rotation.y=0;count.textContent='Обертів '+(times[i]?N[i]:0)+' / '+N[i];clock.textContent=fmt(times[i])+' с';statusText.textContent=times[i]?'Завершено':'На старті';hint.textContent=times[i]?'Запишіть покази в рядок '+(i+1)+' і перевірте обчислення.':'Виміряйте час для '+N[i]+' обертів. '+(i?'Швидкість залишається сталою.':'На схемі згори кулька рухається проти годинникової стрілки. Один оберт — повне коло від мітки до мітки.');msg.textContent='';draw()}
 let frozen=false,elapsed=0,baseTime=0,advance
-function hold(){if(!running)return;frozen=!frozen;pauseBtn.textContent=frozen?'Продовжити':'Пауза';if(frozen){cancelAnimationFrame(frame);statusText.textContent='Пауза · час збережено'}else{statusText.textContent='Рух триває';baseTime=performance.now()-elapsed*1000;frame=requestAnimationFrame(advance)}}
-function reset(){frozen=false;elapsed=0;pauseBtn.disabled=true;pauseBtn.textContent='Пауза';cancelAnimationFrame(frame);running=false;start.disabled=false;times[i]=0;sync()}
-function run(){if(running)return;reset();running=start.disabled=true;statusText.textContent='Рух по колу';pauseBtn.disabled=false;baseTime=performance.now();advance=step;let end=period*N[i]
-function step(now){if(frozen||!running)return;let t=elapsed=Math.min(end,Math.max(0,(now-baseTime)/1000));pivot.rotation.y=t/period*2*Math.PI;count.textContent='Обертів '+Math.floor(t/period)+' / '+N[i];clock.textContent=fmt(t)+' с';draw();if(t<end)frame=requestAnimationFrame(step);else{running=start.disabled=false;pauseBtn.disabled=true;times[i]=+end.toFixed(2);sync()}}frame=requestAnimationFrame(step)}
+function hold(){if(!running)return;frozen=!frozen;pauseBtn.textContent=frozen?'Продовжити':'Пауза';if(frozen){lessonProjectionClock.cancel(frame);statusText.textContent='Пауза · час збережено'}else{statusText.textContent='Рух триває';baseTime=lessonProjectionClock.now()-elapsed*1000;frame=lessonProjectionClock.request(advance)}}
+function reset(){frozen=false;elapsed=0;pauseBtn.disabled=true;pauseBtn.textContent='Пауза';lessonProjectionClock.cancel(frame);running=false;start.disabled=false;times[i]=0;sync()}
+function run(){if(running)return;reset();running=start.disabled=true;statusText.textContent='Рух по колу';pauseBtn.disabled=false;baseTime=lessonProjectionClock.now();advance=step;let end=period*N[i]
+function step(now){if(frozen||!running)return;let t=elapsed=Math.min(end,Math.max(0,(now-baseTime)/1000));pivot.rotation.y=t/period*2*Math.PI;count.textContent='Обертів '+Math.floor(t/period)+' / '+N[i];clock.textContent=fmt(t)+' с';draw();if(t<end)frame=lessonProjectionClock.request(step);else{running=start.disabled=false;pauseBtn.disabled=true;times[i]=+end.toFixed(2);sync()}}frame=lessonProjectionClock.request(step)}
 let cv=r.domElement;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};cv.onpointermove=e=>{if(drag)view(Math.max(-.65,Math.min(.65,drag[2]+(e.clientX-drag[0])*.007)),Math.max(.12,Math.min(1.57079,drag[3]+(e.clientY-drag[1])*.007)))};cv.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){let ray=new T.Raycaster(),b=cv.getBoundingClientRect();ray.setFromCamera({x:2*(e.clientX-b.left)/b.width-1,y:1-2*(e.clientY-b.top)/b.height},cam);if(simple||ray.intersectObject(ball).length){if(running)hold();else run()}}drag=null};cv.onpointercancel=()=>drag=null
 rows.oninput=()=>msg.textContent=''
 function check(){let t=times[i],l=N[i],vals=[...rows.children[i].querySelectorAll('input')].map(e=>e.value.trim().replace(',','.'));let j=vals.findIndex((s,k)=>!s||!isFinite(+s)||Math.abs(+s-[t,l,t/l,l/t][k])>[.00501,0,.00501,.00501][k]);msg.textContent=!t?'Спочатку проведіть дослід.':j<0?'✓ Рядок '+(i+1)+' заповнено правильно.':'Перевірте '+['час у секундах.','кількість обертів.','період обертання.','обертову частоту.'][j]}
 selectTrial(0)
-</script></html>
+</script><style>
+#deckScreen .deckModel{display:block;width:100%;height:auto;max-height:42dvh;object-fit:contain;border-radius:12px;background:#edfcff}
+#deckPage table th{font-size:.88em}
+#deckPage .deckQuestion{margin-top:.55em}
+#deckPage .deckCalc{font-size:1.27em;color:#ffd477;font-weight:800;text-align:center}
+#deckPage .deckCalc p+p{margin-top:.2em}
+#deckPage .deckTable td{height:1.8em}
+#deckStepList{font-size:.92em}
+#openLabPresentation{margin-left:1px}
+</style>
+<style>
+#labPresentation {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0e1b2a}
+#labPresentation::backdrop {background:#0e1b2a}
+#deckScreen {width:100%;height:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:10px;background:#0e1b2a;color:#fff;box-sizing:border-box}
+#deckScreen button {font:inherit;font-size:16px;min-height:44px;padding:6px 14px;border:1px solid #6c869d;border-radius:9px;background:#243c55;color:#fff}
+#deckScreen button:focus-visible {outline:3px solid #a3dcff;outline-offset:2px}
+#deckScreen button:disabled {opacity:.4}
+#deckScreen button.deckPrimary {background:#ccecff;color:#102b42}
+#deckTools,#deckNav {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#deckTools strong {margin-right:auto;font-size:18px}
+#deckNav {justify-content:center}
+#deckNav output {color:#fff;min-width:100px;text-align:center}
+#deckStage {display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden}
+#deckSlide {display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+#deckKeys {color:#bfcedd;font-size:14px}
+#labViewTabs {display:flex;flex-wrap:wrap;gap:4px}
+#labViewTabs button {min-height:42px}
+@media(max-width:610px){#deckTools strong {flex-basis:100%}#deckScreen button {padding:6px 9px;font-size:14px}#deckKeys{display:none}}
+@media print{#labViewTabs,#labPresentation{display:none!important}}
+</style>
+<style>
+#deckScreen{background:#0b1c30}#deckStage{overflow:auto;display:block;container-type:inline-size;color:#edf5ff;background:radial-gradient(ellipse at 95% 0%,#203f65,#11243b 64%);border:1px solid #476789;border-radius:16px}
+#deckPage{background:transparent;border:0;box-shadow:none;min-height:100%;box-sizing:border-box;padding:clamp(18px,3.3cqw,55px);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,1.7cqw,26px);font-size:clamp(17px,2.13cqw,38px);line-height:1.35;max-width:1600px;margin:auto}
+#deckPage :is(h2,h3,p,ul,ol){margin:0}#deckPage h2{font-size:clamp(28px,4.4cqw,76px);line-height:1.06;color:#fff;letter-spacing:-.025em}#deckPage h3{font-size:1em;color:#a9dafc;margin-bottom:.48em}
+#slideKicker{font-size:.56em;font-weight:800;letter-spacing:.12em;color:#ffd477;text-transform:uppercase}
+.deckSplit{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(12px,2.6cqw,44px)}.deckHero h2{margin-bottom:.36em!important}.deckCard{padding:.8em;border:1px solid #507098;border-radius:14px;background:#163251}.deckCard li+li,.deckSteps li+li{margin-top:.52em}.deckSteps{padding-left:1.4em}.deckSteps li::marker{color:#ffd477;font-weight:800}.deckCaption{font-size:.72em;color:#cde3fa}.deckPrompt{border-left:4px solid #ffd477;padding-left:.6em}
+.deckFormula{display:flex;gap:.19em;align-items:center;justify-content:center;color:#ffd477;font-size:1.6em}.deckFormula span{display:inline-grid;text-align:center;line-height:.94}.deckFormula b{height:2px;background:currentColor;margin:.10em 0}.deckFormula sub{font-size:.47em;align-self:center;transform:translateY(.36em)}
+#deckPage table{width:100%;border-collapse:collapse;color:#fff;font-size:.92em}#deckPage th,#deckPage td{background:#173656;border:1px solid #83a3c6;text-align:center;padding:.38em}#deckPage thead th{background:#c9e8ff;color:#12304c}
+.labRamp{position:relative;height:clamp(93px,13cqw,220px);margin-bottom:.6em}.labRail{position:absolute;left:8%;right:4%;top:47%;height:9px;background:#a9cce8;border-radius:5px;transform:rotate(10deg)}.labBall{position:absolute;left:13%;bottom:7px;width:clamp(17px,3cqw,44px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 22%,#fff3b6,#eaa740 75%)}.labMark{position:absolute;left:17%;top:0;height:9px;border-left:4px solid #ff9970}.labStop{position:absolute;right:4%;bottom:7px;width:16px;height:27px;border-radius:3px;background:#a0c2e5}.labStand{position:absolute;left:14%;height:67%;bottom:7%;width:7px;background:#7296b3}.labBase{position:absolute;bottom:3%;left:4%;right:0;height:4px;background:#5d7f9f}
+.deckGraph canvas{display:block;width:100%;height:auto;background:#f3f8ff;border-radius:12px}
+@media(max-width:650px){.deckSplit{grid-template-columns:1fr}.deckCard{padding:.65em}#deckPage{justify-content:start}}
+</style><style>
+#labPresentation,#deckScreen{background:#edf3f9;color:#153256}
+#deckTools,#deckNav{background:white;border:1px solid #cfdeed;border-radius:14px;padding:7px 14px}
+#deckScreen button{background:#f1f6ff;color:#164698;border-color:#c3d5ed;font-weight:700}
+#deckScreen button.deckPrimary,#deckScreen #deckFullscreen{background:#165bc9;color:white}
+#deckStage{background:white;color:#183759;border-color:#cfdfee;box-shadow:0 3px 14px #1437640a}
+#deckNav output,#deckKeys{color:#365378}
+#deckPage{font-size:clamp(18px,min(2.12cqw,3.6vh),38px);gap:clamp(12px,2.1vh,26px);padding:clamp(16px,2.4cqw,42px)}
+#deckPage h2{font-size:clamp(26px,min(3.45cqw,6.2vh),68px);color:#102e53;line-height:1.12}
+#deckPage h3,#slideKicker,.deckSteps li::marker,#deckPage .deckCalc{color:#115dc6}
+#slideKicker{font-size:max(15px,.65em);letter-spacing:.06em}
+#deckPage .deckCard,#deckPage td{background:#eff6ff;border-color:#c7dcf5;color:#17365b}
+#deckPage .deckCalc{color:#104eae}
+#deckPage thead th{background:#175abe;color:white}
+#deckPage ol{list-style:none;padding:0;counter-reset:item}
+#deckPage ol li{position:relative;counter-increment:item;padding:.5em .65em .5em 2.65em;border-radius:12px;background:#f0f6ff}
+#deckPage ol li:before{content:counter(item);position:absolute;left:.55em;top:.45em;width:1.5em;line-height:1.5;text-align:center;background:#175fc7;color:white;border-radius:50%;font-weight:bold}
+#deckScreen .deckModel{background:#f5f9fd;border:1px solid #d2e1ef;aspect-ratio:auto}
+#deckPage .deckHero p{border-left:4px solid #1662cb;padding-left:.7em}
+#deckPage .deckResults{overflow:auto}
+#optBoard{touch-action:none}
+#rays{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#rays button{font-size:16px;min-height:42px}
+@media(max-width:650px){#deckPage{justify-content:flex-start}#deckTools,#deckNav{padding:4px}#deckNav{gap:3px}}
+</style><style>@media(min-width:651px){#deckPage .deckSplit ol{font-size:.84em}#deckPage .deckSplit ol li{padding-block:.35em}}#deckPage .deckFormula,#deckPage .deckCaption{color:#154b98}#deckPage .deckPrompt{border-color:#1662cb}#deckPage tbody th{color:#133654;background:#dfedff}#deckPage .deckCalc{overflow-wrap:anywhere}</style><dialog id="labPresentation" aria-label="Інструкція · Лабораторна робота № 2 · 7 клас">
+  <section id="deckScreen" aria-label="Перегляд слайдів">
+    <div id="deckTools">
+      <strong>Лабораторна робота № 2 · 7 клас</strong>
+      <button type="button" id="deckFullscreen">На весь екран</button>
+      <button type="button" id="deckClose">До симуляції</button>
+    </div>
+    <div id="deckStage"><article id="deckPage"></article></div>
+    <div id="deckNav">
+      <button type="button" id="deckPrevious" aria-label="Попередній слайд">← Назад</button>
+      <output id="deckPosition" aria-live="polite"></output>
+      <button type="button" id="deckNext" class="deckPrimary" aria-label="Наступний слайд">Далі →</button>
+      <span id="deckKeys">← → · перемикання слайдів</span>
+    </div>
+  </section>
+</dialog>
+<script>
+(() => {
+  const slides = ["<h2>Вимірювання періоду обертання та обертової частоти</h2><div class=\"deckSplit\"><div><h3>Мета</h3><p>Визначити час одного оберту й кількість обертів за секунду.</p></div><img class=\"deckModel\" src=\"data:image/webp;base64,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\" alt=\"Установка у симуляції. Вимірювання періоду обертання та обертової частоти\"></div>", "<h2>Обладнання</h2><div class=\"deckSplit\"><div class=\"deckCard\"><p>Кулька на нитці, аркуш із колом, лінійка та секундомір.</p></div><img class=\"deckModel\" src=\"data:image/webp;base64,UklGRiAdAABXRUJQVlA4IBQdAADQsQCdASpwA2ABPjkcjESiIaEQefRgIAOEs7dwuI9FRu7YH/dz5tjflsbT+q7vme/en9Tus9tvt/S+yXci+Xfy1/r/ut+en94/7P9y94/9u/y/sIfp//qf7Z+3vvgfq77svMF/NP7L/3P8P7rf/Y/bz3Zf3D1AP6T/XP+r2O3oFfy3/K//b1wv2h+FD9sP2q+An9cf/b7AHoAdWP1r/tHa5/dfyZ8+/wz5j+t/kT5yvjVicfFvrX94/tv7U/3X9zvln/T+G/AF/GP5B/fPyZ/oX7i8lZMh6gvsT88/y39t/df+0ehp/Q+j312/0H2wfYF/Jf6V/n/zh/qvzb/vPDRoAfzX+y/8z/A/lH9MP8f/y/9B/if+T/oPbp+d/4T/qf4z8hPsI/lv9N/2f97/ez/G///6gPXx+1n//90D9Yv/WEg37+O/mH/cQzlXIhsqOpjRA2HbGo7S4gdp5tPSrf/wR6rIy58fnXQxRI7Qllix2s4pU6GB8mJBpXjEL8Ap3TAhlPYhNswTiVKI6rQyYs9KedSAcrFaUkqdNx1ZHaa/FrqxFIRjbImeRPqLCRU8E30uKZqIhuYs2EOF/XgwCqhVIGJvo4BZOHto+qo+WOjODJDHkBCvhD2STGBf0OazL8f7KqVUzvbGGyzyQM/HT+3d3gIFFzj/X6Fz3N/zEMq5TSFdvhVb+WArjHs6gZ1CV5m4p1vXA/WM8XHKIEZKHFRT28cg1i2ornVBbzRbHQpE6jJArYWDfE0MoJOfVRHAUFZ6eFVzBmdRdBteThcdHBvEl+Uky/JMOfMm4q7Gsz6plQdo9MdZt3yFH4en+xw84pUgyi2CjKDOOGL4GqbxHjeQDidmTKlWOU8vacsSFKWHQOToG3AMRbCLUgL7ff8Qd3YVo9sIGvGEE/VoUROI2Jci8Ah3WSG83Zpg3jFQjGQCfuPo2inxir2UeCLxtt1QEIEw/ESRgbkookSen4DSTNoohmDc/KSYa//BLLbbimx+RRVggntjkUVYII83jgJ2RiQrqb95io2HaaptVPQ+Q/jYfqAg54O01TaqfFCzYdrJn0xtnxAbDtNU2qVZ6IWXMDqA7TVNqp8ULNiEj7xDN1bDtNU2qnwnm90DkilfTVNqp8ULNh2nJlGB0+SSUew7TVNqp8J5vdA5IpX01TaqfFCzYdpx7L4UQY38ymqnxQsuYLzAxBw1Nqp8ULNh2mqbamkcQJinymqnxQs2EHQ7ymAGkQMpqp8ULNh2ms7LlTzz5Z0xZsO01TYAb3QOSKV9NU2qnxQs2HacoqWqI6dBTVT4oWbDkiqyEKbqfJpw7xH/9VD9RrVEWD2QVTaqfFCzgiyeeF2/mU1U+KDKy4PmiRhVgv/8/Hx27t2YlmAydgR948EDvBjQXjI2syhWjIA2R34i7p2/mU1U+KFmyQ86ChzG0tGw7TVNqEuFyeRcXrB3hlOWEgbRMVn2dAENca2unT3u10XTPJGHTJGlbv1LnwsQIWbDtNU2qoKbcWI5ull+mqbVT4fhKWu+owqTA+bIw+iJn3+tL5zdHuolpG9DJ1OCqeAZmLf9jV5GBC/mt7iM5e5DJsFMjD071L4FK+mqbVT4oWmsEK9ROc/FOGVGnxQs2HY9PaeivK0Qh4SSMgOSLZOoA5/kneE3KTFAHuxCIdUyKq1YEh0xev00SP/6JawXPdXZCQBrNh2mqbVT1BMEwajHCpDNV9NU2qnxQspwt14qWP3jcOlbZrhCiR1bYDbok5HNXeXqnxQs2Haapxq6LjbIMHT25lNVPihZsPGadY3shOhuIDYdpqm1VBUZj9f0NA7TVNqp8ULNh2mqbVT4oWbDtNU216WviHCpjrURwDdpPhelQ0w7YewfpUNMO2HsH6VDTDth7B+lQ0xAqZtZ+w7mq1iXtOAA/v8M88buZLJc5phkozP3JlwPVdXMnU3654xIrDl+zLU7T0O+Ic6JgpQBS8qgz2bJawvnTDlyZ6dgsyl2hkdNuHaoaqWL8c5qrNwMIUYB6qBxrK84AVrMRFXDPVU11ipCZXfzwu01fdZwiKZDgZ4arTU+gvFtKDutw7kbZXmc8Q2uioO5B4dB8M3bqWfWHQymaEHbjK5hsD/m4EpUdjNbVc1dzpcD0dgNx1nrNAFmhqcv2/dDnv1ckqBls/PMU9PRfITBaqmoad0lfEl/pv89HtGU9LsJK3G7aL80YuWoSxJCLeNm+8I9qNZawlKqykq00YOfQxEaN8Kfpz7wpBrR0VNkgOUu74v+UvtGmAZJgH/1y6WqR7gmnmrAU2np4wnN/pPOiipItzL1B3P+PjXaPROD8rntMitKUZS7cl5kzZfGZ4CrJ4nZ/U3dkMiJe7R2HN3W9xH/7NgxksSNjSPtWAMq9vPIx1ywKYyLUiPMYC9gF0g8lDJ3c9tmeae57+B55L1YFnH2VIfY5eZ8TI0i1fz9JmP87yTFs0zm3gV6dxT0+4W7BYB2Y/7T3DTBhteACl50kwsB7kTht/S/eq8iWzCfUunx4CutCUx1Fq0+pO0tfo6OQJl8BSWNJ5etvCIIw6ZMRSIF5Sc3RX8sokt3aEBzYxNXKtr2wK2b4Pw0/pOA+L9GGtAlYq/rWN5bMvh2rg7dAABBI/t3QS66/MFjYBumq4ssdTzr14alD8OtfSfLd6GgsKP5kaG3Tp7jhOpsGLO3lROf5BvRtH2/ggD/WYxiRpevGnvbhA8DTpyaWofJnAGn7M/GBmx2M2r1pQMgBl9VjOc/FJh/dYSJNwY9JH8VZZZvnA8ga7pJhYD3L+VhD+rBHW5b7WxwAzxZl7QCzB5H7of32/2RWBL6LSXMU3tGft9GJHFhpwyGdLUpuHtItXW+fW5SMKtiAqC+Gt3Q0m5yW8hziyS7SWBh0d1s2Jk6KnH3HNNBBESyfD9eZ6OyQX0zICbpv5td2ojXhQoPvNIVjEYvppV8+O1UPDGJN641V8SdLNVky/NS2YzUiqun+72TVn62pmAfBOqADwdO3AnQ5lFAo3sLMNJnSxv1dlUhkPSfMD/ap713OsvVPMfIn3vl5ipWGyS80TUa7R2a7lsgAWN2RT85rXAMUp3CfQZOOOivNprRtkORZtieTa5v4TMnBYZLeElGnPFXo0Kmo15842H684Zoi/b2OZ2i6MqeYcmpgzQ2oqYA7iv143/N9nVQ52CemVgN7p7fVTENr+m+RRQ9RxIOsTcM8eSAN2OoIl1ySAX9Rbdgxt9BfWj+S9epFbUYJILyYmwrvBn92WdTBSVp1+eS/9fTCHvcSsGHgMv/w86gdYT0GumhsHcKDkTY/MBo4GWbHgt+da4OcK8jEEptvVxSOXVJLtVFabIK62q57545dXuhxf5JzIjQRCxODUsPmkxbm6cu56JMbppD+nRlf91gNICX/4Qu2Y3na2FzbmXkEEpQChm8NEGWnacV+DlnUAOkHng2KK06WI2DuEe8gI6WvwgnONiy4TF9nsspes2UH8oGln1ItYAS3TsbccFzM7brYR7wRqfNAPpe9fVb1C9j8UPLNd/zT6CmCjATxQQAGlZof1o6z0FQHV5fjDHxyG/+a/rBNqpOQO22v9NmDc/EMusmgbf/izm8oLTSRDgjIS8By3gpD/C8su33VVT+jhOA8/PjcMfgDcpJElBaa42eyllHihHwNSPtn/Pn08Azpk+JHnHWR835PcHVWv7i8DYf0GsfgEVmbguiPwK4/7pRiHCeTpvqh/I2eJ9jo4vao42Q6qYC1vwk7fduG0GrEsAjRY0RDaUi0Kdvr//d4hnb9j0qr+vJz0rr38/nXlsoJLGf7hSSB96K26xRwGxmn3K1BS2kkXUw56ullYdB3gt+TvNALXWjefQTPU97q570OCMgCDHKs9Fia1hoO373+/YTh8esVn1nkMW02WMpeZqsBaj7idlbBZ43Z5oW3e7npWfIg3jDQVNenvfUfXjkqS5k8YLOFXHsfm475N1aqb2HE+/sCDpU4nWzjyV/Zm/BfNakcb5aOULb2VeoKMhDZaP4gPgZVDFuyCxtya3mWnm04WueLZB56NooOlVSzbujZ4ESZYvy17vUOrBr31I7RP9RPlIPwqDRxJFMmYYY8ta3PoyME8g+ZDBsufK4sCE2pb8Xb+ICq8USVNL+vaRB6KtSIhS6/bU6HZ6FQINbtnrLhgLNUvG6XTjkLwAFvAchdSm/2h1DCkuxUfKigqVD17JfgzO/VS+zh1fXol5fab6eR+w6/Dczp6rgyMIQhyCQU5iYh6fx+kGE5t2mzPPdfrvgilZYoOOev3Vv5b98i4Nd6gSB0IG4s0gE7+3tcOGouDTki6qIa7EcOR0gb3egy5BXYpshj/6kUGTW0d3UNIZGRnvp2kGeBnTDeIX5ra9Mhtt9s/owVPXDlDkef2X/xNFxAFqShhK7KVu0IPMTgx6N/9XGJU8VpZf1Xiywx2zzjAaWVLYp1UBmD+nLQlhYIUef3Y8LclgXVmcgxqikMddWRIQr4NCViJ4rd39wfBx9CXh8RcDMWaBEkfTRli48nsTp8VvU9vvVeQ0J3KGsiidai185eJUoHvv72VbOTOoQBHa75Rn7XPJTHTp1ZpLiDlYQhnmiybE5twrZQ19lDAtgE++0FySpjnbKkJPzj/Aui04mosYOSyKPzj7JSM76J2P/Jg0vIBr5pwUidzLal34mIj4U32QmxoAEaGLDmqHMxpvlyJbPyQA8puQF+LlljxDpcduObx196ywUCNreOFkwhmmnNHf7fUs/pQE4VrmSczHBZH4Q3lIQ7P65Iaw9CE36vfNfQcBWVQy7EtPTQSw3WMIcSrsQgZd8DXV/fmCo7WHtr3f8Eaq4KkSH1Po64qGHAZTOz2YZ6e40YnoD1KBBeBfdT9KAFt0bVdjRmcODXYIOYOYR7tGmdGeBqFBq4QlnJPU3UBj/CRTDqFzbC8dW8FrnoKYfAvdzRewKLdUnc1t/S4JqSBuEVoyoUUcksCSzeWt+YKIWw3ZbUA6nTQwExqrrhxHxoiO72kmlbf7kP/uSbk88JnvZ57OkTls5SZ7Sh7eBdLr3qcXTguaRMR2rUlOwXR+ZTgBdERQV67tPfsH9xzO4+WSubttSLnj251BhUh8VhqpSlFAGrZeT1UA2XBkidQtkNpboadWi1MrWSaWHk+83+EjChbmIk/aPlDkvZuYtGMPT67yqGIOGQzcDtMsyKIOwYRogzrI40aRbfM4v/MYUCNeNTTt2rRQ4atwWx4cm/QnT/hXFqA6keC8+UWr5we7GWJ6qoGf/r08SVV35xg8FuKTys8dCIYMXkE7e4EXKTAPzhTLgSzr87IqTrKq1Poib/IBkrccdHMwAYgTU5YibXgCwjsVCaYn/Y8UmIJ40nzIBr1nB5+61/jYXHuKwWQglamssYVcX0lY1A1RL/v10IkwpgW4pKuKzh5bjuhBkeduNr8Wi/5zQpB/F+9khBsetIno8M3BunSZsgG0kltaSlzVbTE4rTJMNKo59Yfjqa59irWxge19xHVdNnE3iRmb9dDDNmmP7CdD0+S7rTzbGicyrGzWYItAnPMtRoz4F5nU36in0gK8ycSCUXcAoGTWNnqxicPlU4ouOaCPrOZ9qtjOoxa81iAcpFDU94Qn8HJ0J4EccKm/mOGkkA+/WdN4M4B8/sGSBF5jafafammDuQJC0wpi2+lAwjK49B/Q4vl62oas8sFoDSjPBlzYxA/kqtjscc39o2949MpHVu28UFvDY/Ues+/RoUCvsCXDMm59Uxhwl+8AKQy6c/wKwwFUO1+2jkJvygEFQY5sJNvt9OlZYarzLJjkjDYyEmlTmDN691nV+tjRRtxW/xeZElxEEmo46slk5cP/KUmyMin+DOdzu18IQc1OzzE+IEAaRRIeCut8jeuDFXH77702xNqWXpN7g0z2ZSKE1tV7MDVSMW9Qye+bd4blYjZ9y2PtVLQKM5yEzoLeaRPXbpFqoV0DHQn+FuTLRdH8Pubk1BcU11cyEGgYy/tu4Tyf9KJm500xESUR10MksEiBXD3zCca7mFuoRaUdjEsX2QAABVZ0c7aF1bmBIwmQ2moQnSGxJH9BijbbYl9Lfj+yAAAAD/RkyRZtzx45/MKfG864+ABtzjdsErcJ0AMFwe9ty8baNlr0HKBM3UbgP+mmAFvDKfKbD78+GCG+/kNX/21AFyjSloRPFAWwiauKSxzAB6rehYinYBFoBgun7UDQ6MgDFyyFKp+NhjhFD7ByAwjBZBYnPqAJC1jIhQh6hxG/IkWgL1rPT4SCxkBSUbqvpEwSQJQYWaf/c1xQDuogSqQa1ERAwaA8i1JOiQR5oyIjUnehXTn6c8gBWGveCEP11R+nIslc/GPFnXWzFgr0yDIX0dLcFoHMNKdWgDL+ok9XtS684E/cWjXzyoYe5ZjOkll0O7TbJli13InKjqsS822QAeeSJNzAlP7eZli7zxPVwEgOAL+vBpZEQuiCR63XlSa6JQDnsD/kc0WY92WXLjHGBbc5mowZfpYV8hOyhBum8UE9/ZLucSdsN/AIjl8PI5gYRBrUMOcl1OogZQnFUtyXJTWPv+Osr/5+VLvLUpS3+Yc4ZRwxZHMSZKKScIKc/YKI1wM698w7dFxFT7By/hjjm4rOdC1Y3WNW3X+6Dqc4LrjvR/3LHNUSO672sDHoIeFEO72qgAJe3ZH3OXl0lZOuzsNVkV9n4XBry9a5YlBmmyc1Qr3c+7/sayVguNkFjxVzJo8UW2g0Od/1rh3t7PX2KyM3Kn8D1q++J8tqzEdsbenrHPIKJ33vOP6qOeir9aOK3xMag8dbMMh3UXOWkwqc+qDQlJMqy2ArNUdnswhPMamxhxIZfFrmMdpMV5ddBYLgYxpTMNEYy8MgjrtgdhlZOD8lLko4Bnpba/JbME6Mj7ZFxisT/891S+myMKyXXRxLOy8HJHZQVc/gBqXX8ioQXlIE/4fIKFRZ1YQWMKYBf2P6kj7Ndt5W+xSEihipEqmr38hLRApgG6OC75lpX4sY03xFGorpj0IsAkRHPqxe4aCDta/KFCCT+04gMjXXRf0/pP/Oxufu94w6a8y2ctx/FQOmQXiVuJO5d77I4nYACpUM7bNq+cOYh3mzXZ4tfvJ3jzizJ4tDnYYUgJKS/INVfFLWf5TfHfJ72aagxfxDN11Ugby7BMcAhLR5rRpELC6lzvI7KWKgtIGhgoJe/L6MZUbs5cr6pssMfHYHcRQEw5nBpgigDnkraMHGXsUUN1lCOfqEmdjlhu6YQzJlqMwSPEyYAF+bLR0DMGYuh+F1wAFElZPKx2J3UXKFzsJ1oOcRKITZHGUqyRxC4QwKOxQiCv4aIslRdZrcfvUhRnhJal9rhXxyuaBwyGd6MRZviITqHXLX6lcpBozLhdqBjqt1G+t3Zt6jEkOsdQEnTF7gBCsUXp0vp8JwNRTTX/9P5MgRbg3v5SHyjalf9KKJagCD4SgybZ13yI7wciJobckdpdNl/8Oc1wogtmDtPz7l21vtQTEryA/m4ZSCNgrp6ZxuA8iBGf3xM2zjiayx8trebQR/39+ePKPlYX1H+bU6MkQ3dcjzGtiuiGS8QmdKWjLqNcnkhpm4s0E+1PoNn88ApWZ9kfI53r6Np48/QgQvQDVvJudQkKnpm3l8oPvEwS2pJc5RP3x2qcVtFCrABFIpyESvqmaHRJheMh0nInXVbfDpdD8MQFQ2aHaIKB+5tSIVAXliDhbmuGoxNNNm3Zwja13yUibgaUl32NmX+9raG8ZBxdAlFITeWYYWucfr5yDCJ/9urrQyKGuYmYoTI9r40iNsejw6wovB8qh8VS0OQtRd6ZNXv3aNt3gqLK+SpvTBbadBPRqmcRA5e8Rlw/O0rWe5UIJPjh/oULzGAp7uNKhkn+Ry3kz/3v+Fd9/3j9a2nYyYw1v/fb3w+dhYt+lAvKLd5ds3oVk+WL5KJdgPZKEnn6unAfXjfG3fisz1YfzXBPoS8y5hzHj99oJur9b5FnDyGMNEV6nQGzH8ziJVGQogk4DtAlIHL5OCJdY6+QbBmAQ4YVYCWwDkyOrz1dfAVRGnxSVtB2pckvK4WKTBIED/okVl+uLzO2r+xAYrfj2iBga5eep4H/O9BvcmJ3+fWIG54ic+CtARRf+VXLekFut/EYVEZgK2rQYHpv7FUf6FVPx9QAlfH0DbMFxw5XHBplpXgqN2eflVoDx/v8vuKFtYH5dbhuw30XU7TPkXKksz09SPdX3Mb9kDO40VT1R0bIFg+if2YZF1f5R+2Up6IYKW/yPSh39ywhllu1D4mGB/bB30qFWoq/IprX7bAMXnw7Ml4wjKS4Ot9QkTW+uPvtnzurp/VPUO0hdAZchIc/sRU0yX5vzzMhWcz5CcNzEPhwjtpV9k3dFa48uJU9fkFITYPY+Qe8T7j+swL56Bm/uydQ9dQ2zAMjyJTDSB10qTaXBDhhag4pOUjRhuvUBkeG8s0sRXkG6C/VUYmYVACqVHH4+oBQB/hfyAgMCI0QDepP4i5IraGXkNMmZ9zK0Qh+kimuv38kXxCS2jM/FhrueTD+USGXDpSDgcGd5K1JisSFg3yK0suaG+DYwy+dn+VYWSx8/LNxVlAfSDKd4gISbPWPhsQrR6LVPC+LpydIOs4zRPfD2Rs5CzuMt6lbSe5glMQnIwp7JdmDwcN56atndSDwb90FWZ+H6HGjlS3GmA7EzmfrxRa8HyU6iyQmIpyiSGsbVpD2olMXnIJcxMjMkeOZGFMk6CrJH2TZdmPVHEfPuBCKvzMjo1rC4K8tz/gLyQswSafogAxdkV2P8LySKUzP+3BHiaObU7HJ1viO0esMWfhMLDHx2B3hwbXivL/I4Lg7n1k3idryA+sKEKdtYH4jNnH8zd9+HnCqr1UrD+GiZ0YdSn3aM4lcMDYxx3vz2v71GYO3KeGn/dZj+O3wJUZ2xsoSwS+V6Cp5AK5fBScamwS973/ZEg0dA3Jn5M5AR9FlKxKUrmfd8/2cCXri2avMo8Ixx7WRc16q7Vg+v4KRO++j74fOPpJe/s4C3uH8WM2r+3tDnqdwT3OL9+P5F7Bnl2U32FYW37ItCDEtHgp09C7Uc+Rna092HiBLs+sUAFVzsva8JSAKMup46Cerk+EBh+yItgpBF12ekYmimQHaP/qaPSb4H7OK7qtwKBqdnhE0Kccm/6wVuZU/F9DVZFoDTonv8VkJ1UxSpEztSJDIJGpjphDBrsKd87j55Zni9Vp08OxYI6CSwN+l1FynyTOobuMzMQFXuupIIS/UWKIm+/kbS1BIfJRN2kd/j3CNEDf8Q2zgwmqR4old8HFrsrZ04PyUuSjT3947IYbp0g/8xTzhnY8wxXPwniWa+muWEjpmaaKBTtMJe73BD5q8dOsrjXiJa7D0Jx8fRLICXmgeZ/reY0w5StSKtQJliMQnlnkAqc73ugWs3kg9ABRDF103AiUp6HzlBj9yotJqEOdW1sH5C+hEh8qw2+MAfCGkp9M8Zoi2JgP8pXgGj/Jsk7xkNgKNdxmM4JYzrM9s1Nlqg/4rSAK4BMVKquHMXn7XyvQt4LXMAhuk6QQmecolAuDA9mREnNZXqdLBELPK8n6QZrJ7lCZjd4j7VeRRtxPRlYr27UddDyiaD1SnwI4WeDoz7WKUU1Nv9bVedGur60nU6G9KHK3ZYTxYQFYzzoFHzHoBNL6oigsh2mJIsAoZvKsDpocR/irCYQIjwshnBT6RQUfG0RLFS/LvLfNksp/OpFsBV5pY3kQAAAAAlqSFVU2oTzQWuAmw4nVxRsAAAGUIg6HBxKqDwzCxJJeuZ0pmwrUsSjPuGnBVeOYLSuHcYI72+wphPzhYfwPyBkiTiRU81oppsmgNBbjF5AAAAAAAAEInDUhNNEEAUbhJtOQieNxlbt4CFXYnLdD6VNQNInpE1tXpSBpBvvY4rNLIkUQoAAA\" alt=\"Установка у симуляції. Вимірювання періоду обертання та обертової частоти\"></div>", "<h2>Хід роботи</h2><ol class=\"deckSteps\" id=\"deckStepList\"><li>Перейдіть у режим «Згори» й перевірте, що радіус кола дорівнює 15 см.</li><li>Знайдіть початкове положення кульки. Повний оберт закінчується, коли вона знову проходить цю точку.</li><li>Проведіть три досліди на 10, 15 і 20 обертів. Після запуску зчитайте час із секундоміра, коли лічильник досягне потрібного числа.</li></ol>", "<h2>Вимірювання й розрахунки</h2><div class=\"deckCalc\"><p>T = t / N</p><p>n = N / t = 1 / T</p></div><table class=\"deckTable\"><thead><tr><th scope=\"col\">№</th><th scope=\"col\">Обертів N</th><th scope=\"col\">Час t, с</th><th scope=\"col\">Період T, с</th><th scope=\"col\">Частота n, об/с</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td></td><td></td><td></td><td></td></tr><tr><th scope=\"row\">2</th><td></td><td></td><td></td><td></td></tr><tr><th scope=\"row\">3</th><td></td><td></td><td></td><td></td></tr></tbody></table>", "<h2>Висновок</h2><div class=\"deckCard\"><p>Порівняйте період і частоту в трьох дослідах. Що має залишатися однаковим, якщо кулька обертається з тією самою швидкістю?</p></div>", "<h2>Контрольні запитання</h2><div class=\"deckCard\"><ol class=\"deckSteps\" id=\"deckStepList\"><li>Дзиґа робить чотири оберти за секунду. Скільки триває один оберт?</li><li>Переведіть 105 об/хв в об/с. На який кут повернеться Земля за дві години, якщо повний оберт триває 24 години?</li></ol></div>", "<h2>Творче завдання</h2><div class=\"deckCard\"><p>Позначте точку на колесі іграшкового автомобіля. Виміряйте час 10 повних обертів колеса за двох швидкостей руху й порівняйте частоти.</p></div>", "<h2>Домашнє завдання</h2><div class=\"deckCard\"><p><strong>Повторіть § 12.</strong></p></div>"];
+  const names = ["7 клас · Лабораторна робота № 2", "Підготовка", "Експеримент", "Результати", "Обговорення", "Перевірте себе", "Додаткова вправа", "До наступного уроку"];
+  const get = (id) => document.getElementById(id);
+  const modal = get('labPresentation');
+  const screen = get('deckScreen');
+  const toggleFullscreen = get('deckFullscreen');
+  const previous = get('deckPrevious');
+  const nextSlide = get('deckNext');
+  const opener = get('openLabPresentation');
+  let current = 0;
+  let originalTab = null;
+
+  function showSlide(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    const page = get('deckPage');
+    page.innerHTML = '<div id="slideKicker">' + names[current] + '</div>' + slides[current];
+    get('deckStage').scrollTop = 0;
+    get('deckPosition').textContent = 'Слайд ' + (current + 1) + ' / ' + slides.length;
+    previous.disabled = current === 0;
+    nextSlide.disabled = current === slides.length - 1;
+  }
+
+  opener.addEventListener('click', () => {
+    originalTab = document.activeElement;
+    lessonProjectionClock.pause();
+    showSlide(current);
+    modal.showModal();
+    get('deckClose').focus();
+  });
+  previous.addEventListener('click', () => showSlide(current - 1));
+  nextSlide.addEventListener('click', () => showSlide(current + 1));
+  get('deckClose').addEventListener('click', () => modal.close());
+
+  toggleFullscreen.addEventListener('click', async () => {
+    if (document.fullscreenElement === screen) {
+      await document.exitFullscreen();
+      return;
+    }
+    try {
+      await screen.requestFullscreen();
+    } catch {
+      get('deckKeys').textContent = 'Слайд розгорнуто в межах вікна';
+      toggleFullscreen.hidden = true;
+    }
+  });
+  toggleFullscreen.hidden = !document.fullscreenEnabled;
+  document.addEventListener('fullscreenchange', () => {
+    toggleFullscreen.textContent = document.fullscreenElement === screen
+      ? 'Згорнути екран' : 'На весь екран';
+  });
+
+  modal.addEventListener('close', () => {
+    if (document.fullscreenElement === screen) document.exitFullscreen().catch(() => {});
+    lessonProjectionClock.resume();
+    originalTab?.focus();
+  });
+  modal.addEventListener('keydown', (event) => {
+    const targets = {ArrowLeft: current - 1, ArrowRight: current + 1,
+      PageUp: current - 1, PageDown: current + 1, Home: 0, End: slides.length - 1};
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    showSlide(targets[event.key]);
+  });
+})();
+</script>
+</html>
