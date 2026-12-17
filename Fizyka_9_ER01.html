@@ -5,7 +5,7 @@
 <style>#stage{height:clamp(320px,44vh,540px)}#tabs button{font-size:16px;padding:9px 12px}#scroll table{min-width:640px!important}#scroll th:first-child{width:23%}#scroll td:first-child{font-weight:600;font-size:16px}#scroll input:disabled{background:none}#controls footer{margin:10px 0}#plot{margin:auto}#stage svg{touch-action:pan-y}#stage.large{height:68vh}#stage canvas{cursor:grab}#stage svg{cursor:pointer}@media(max-width:600px){#stage{height:235px}#tabs button{font-size:14px}}</style><style>
 [hidden]{display:none!important}#stage{height:clamp(270px,37vh,480px);margin:10px 0;position:relative}#stage svg{width:100%;height:100%}#reads{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#reads b{background:#162f50;color:#9bffdf;border-radius:10px;padding:8px 13px;font-size:20px;font-variant-numeric:tabular-nums}#status{background:#fff0cf;color:#77460b;padding:9px;border-radius:10px;margin:8px 0}#status.ok{background:#d8f8ec;color:#005d45}#formula{background:#f1f6fc;padding:10px;border-left:4px solid #2c69d1;margin-top:12px}#actions button{flex:auto}#controls label{display:block;font-weight:600;margin-top:10px}#controls input{margin:5px 0;height:25px}#controls output{color:#1956b8}#scroll{overflow:auto}table{table-layout:fixed}td,td:first-child{width:auto}th{font-size:16px}td:first-child,th:first-child{width:13%}td input.bad{outline:2px solid #c34826}#msg{color:#174997;padding:7px}dialog{width:min(1100px,97%);max-width:98%;max-height:94vh;background:#e9eef6;padding:9px}dialog footer{position:sticky;top:0;background:white;padding:8px;border-radius:10px}dialog img{aspect-ratio:595/842;width:100%;display:block;margin:10px 0}#pages{overflow:auto}#pages img:first-child{aspect-ratio:595/779}#pages.big img{width:150%}textarea{display:block;width:100%;font:inherit;background:#f5f8fc;border:1px solid #c7d4e8;border-radius:9px;padding:10px;resize:vertical;margin:6px 0 12px}details summary{font-weight:bold;cursor:pointer;padding:10px 0;color:#174e9a}#notes label{font-weight:600}#pad{width:100%;aspect-ratio:3;background:linear-gradient(#dfe8f3 1px,transparent 1px),linear-gradient(90deg,#dfe8f3 1px,transparent 1px);background-size:20px 20px;border:1px solid #aac1dc;margin-top:10px}#hint{margin:8px 0}#caption{font-weight:600;color:#315779}#printout{display:none}#stage.large{height:62vh}#topbar{margin-bottom:8px}#topbar button{font-size:16px}#toolbar button{padding:9px 12px}aside{font-size:17px}#unit{font-size:16px;color:#425e80}#feedback{font-size:16px;margin-top:7px}#guide{background:#f0f5fc;border-radius:12px;margin:10px 0;padding:6px 12px}#guide p{margin:8px 0}body{font-family:system-ui,sans-serif}#stamp{font-size:14px;letter-spacing:.07em}#paper{background:white} @media(max-width:650px){nav button,footer button,header button{font-size:15px;padding:9px 8px}#stage{height:258px}#reads b{font-size:16px}#topbar button{font-size:14px}#toolbar b{width:100%}}@media print{body{background:white;padding:0;font-size:12px}header button,nav,main,section,dialog{display:none!important}#printout{display:block;white-space:pre-wrap}#printout img{width:100%}header{border:none}h1{font-size:20px}}
 </style>
-<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#9" aria-label="До каталогу робіт за 9 клас"><span aria-hidden="true">‹</span> 9 клас</a><div style="margin-right:auto;max-width:900px"><small id=stamp>ФІЗИКА • 9 КЛАС　 /　 ЕКСПЕРИМЕНТАЛЬНА РОБОТА № 1</small><h1>Дослідження звукових коливань різноманітних джерел звуку за допомогою сучасних цифрових засобів</h1></div><footer id=topbar><button class=on id="openLabAim" aria-haspopup="dialog">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="report()">Друк звіту</button><button onclick="if(confirm('Очистити досліди й записи цієї роботи?'))location.reload()">↻ Спочатку</button></footer></header>
+<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#9" aria-label="До каталогу робіт за 9 клас"><span aria-hidden="true">‹</span> 9 клас</a><div style="margin-right:auto;max-width:900px"><small id=stamp>ФІЗИКА 3D 3.0 • 9 КЛАС　 /　 ЕКСПЕРИМЕНТАЛЬНА РОБОТА № 1</small><h1>Дослідження звукових коливань різноманітних джерел звуку за допомогою сучасних цифрових засобів</h1></div><footer id=topbar><button class=on id="openLabAim" aria-haspopup="dialog">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="report()">Друк звіту</button><button onclick="if(confirm('Очистити досліди й записи цієї роботи?'))location.reload()">↻ Спочатку</button></footer></header>
 <dialog id="labAim" aria-labelledby="labAimTitle"><h2 id="labAimTitle">Мета й обладнання</h2><p>Пов’язати гучність і висоту звуку з вимірюваннями голосу та коливань лінійки.</p><h3>Обладнання</h3><ul class="deckSteps"><li>Мікрофон і цифровий реєстратор</li><li>джерело голосу або модель сигналу</li><li>металева лінійка та стіл</li></ul><form method="dialog"><button class="on">До досліду</button></form></dialog>
 <nav id=tabs></nav>
 <style>
@@ -16,8 +16,8 @@
 @media(max-width:660px){#stage{grid-template-columns:100%;grid-template-rows:48% 52%;height:470px}#scope svg{height:100%;min-height:0}#scope{min-height:0}}
 </style><main><article><footer id=toolbar><b style="margin-right:auto">Установка</b><button id=leftBtn onclick="view(yaw-.32)">↶</button><button id=homeBtn onclick="view(0)">Огляд</button><button id=rightBtn onclick="view(yaw+.32)">↷</button><button onclick="stage.classList.toggle('large')">Масштаб ±</button></footer><div id=stage><div id=soundRig><span id=soundNote></span></div><div id=scope></div></div><div id=reads></div><footer id=actions></footer><div id=status role=status></div></article>
 <aside><h2>Хід роботи</h2><div id=hint></div><div id=controls></div><div id=formula></div><details id=guide><summary>Мета й умови моделі</summary><p id=aim></p></details><footer><button id=next class=on onclick="choose(idx+1)">Далі →</button><button onclick="repeat()">↻ Повторити</button></footer></aside></main>
-<section><footer><h2 id=tableTitle>Результати вимірювань</h2><button onclick="check(false)">Перевірити рядок</button><button class=on onclick="check(true)">Перевірити все</button></footer><div id=msg role=status></div><div id=scroll><table><thead id=headings></thead><tbody id=rows></tbody></table></div><div id=unit>Десяткові дроби можна записувати через кому або крапку. Результати обчислень округлюйте до сотих. Якщо для величини вказано іншу точність, дотримуйтеся її.</div></section>
-<section><footer><h2>Звіт про роботу</h2><button id="deckQuestions" aria-haspopup="dialog">Запитання й завдання</button></footer><div id=notes></div><details><summary>Креслення та схеми</summary><footer><button onclick="undo()">Скасувати штрих</button><button onclick="addSketch()">Зберегти рисунок</button></footer><canvas id=pad width=1500 height=500></canvas><div id=sketches></div></details><p id=feedback>Записи зберігаються, доки сторінка відкрита. Для збереження результатів виберіть «Друк звіту» й друк у PDF.</p></section><div id=printout></div>
+<section><footer><h2 id=tableTitle>Результати вимірювань</h2></footer><div id=msg role=status></div><div id=scroll><table><thead id=headings></thead><tbody id=rows></tbody></table></div><div id=unit>Десяткові дроби можна записувати через кому або крапку. Результати обчислень округлюйте до сотих. Якщо для величини вказано іншу точність, дотримуйтеся її.</div></section>
+<section><footer><h2>Звіт про роботу</h2></footer><div id=notes></div><details><summary>Креслення та схеми</summary><footer><button onclick="undo()">Скасувати штрих</button><button onclick="addSketch()">Зберегти рисунок</button></footer><canvas id=pad width=1500 height=500></canvas><div id=sketches></div></details><p id=feedback>Записи зберігаються, доки сторінка відкрита. Для збереження результатів виберіть «Друк звіту» й друк у PDF.</p></section><div id=printout></div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -102,7 +102,10 @@ if(window.THREE)installLabCanvasFallback(THREE)</script><script>
 const lessonProjectionClock = (() => {
   const frames = new Map();
   let nextId = 0, started = null, offset = 0;
-  const now = () => (started ?? performance.now()) - offset;
+  let rate=1, anchorReal=0, anchorModel=0;
+  const elapsed=()=>(started ?? performance.now())-offset;
+  const now=()=>anchorModel+(elapsed()-anchorReal)*rate;
+  function setRate(next){const t=elapsed();anchorModel+=(t-anchorReal)*rate;anchorReal=t;rate=next;}
   function schedule(id, entry) {
     entry.handle = requestAnimationFrame(() => {
       entry.handle = null;
@@ -134,7 +137,7 @@ const lessonProjectionClock = (() => {
       if (entry.handle === null) schedule(id, entry);
     }
   }
-  return { now, request, cancel, pause, resume };
+  return { now, request, cancel, pause, resume, setRate };
 })();
 </script>
 <script>const lab=0,$=s=>document.getElementById(s),fmt=x=>Number(x.toFixed(4)).toString().replace('.',','),txt=(el,t)=>el.textContent=t
@@ -151,7 +154,7 @@ function setActive(j){active=j;[...rows.rows].forEach((r,q)=>r.className=q===j?'
 function invalidate(){msg.textContent='';if($('plot'))$('plot').replaceChildren();if(rows.rows[idx]){let row=rows.rows[idx];row.cells[0].textContent=tabsList[idx];row.querySelectorAll('input').forEach(a=>{a.className='';a.value=''})}}
 function table(){headings.replaceChildren();rows.replaceChildren();let tr=headings.insertRow();for(let t of ['Дослід',...columns]){let th=document.createElement('th');th.textContent=t;tr.append(th)}rows.parentNode.style.minWidth=Math.max(540,columns.length*113+160)+'px'
 tabsList.forEach((n,j)=>{let r=rows.insertRow();r.insertCell().textContent=n;columns.forEach((s,k)=>{let a=document.createElement('input');a.inputMode=word(j,k)?'text':'decimal';if(skip(j,k)){a.disabled=true;a.placeholder='—'};a.setAttribute('aria-label',n+' · '+s);a.onfocus=()=>setActive(j);a.oninput=()=>{if($('plot'))$('plot').replaceChildren();a.className='';msg.textContent='';r.cells[0].textContent=n};r.insertCell().append(a)})})}
-function check(all){let err='';[...rows.rows].forEach((r,j)=>{if(!all&&active!==j)return;let ans=key(j);if(!ans){err||=tabsList[j]+' — '+requirement(j);return}let ok=true;r.querySelectorAll('input').forEach((a,k)=>{let s=a.value.trim().replace(',','.'),v=ans[k],valid=v==null||s!==''&&(typeof v==='string'?v.toLowerCase().split('|').includes(s.toLowerCase()):Number.isFinite(+s)&&Math.abs(+s-v)<=tolerance(j,k));a.className=valid?'':'bad';if(!valid){ok=false;err||=tabsList[j]+' — перевірте «'+columns[k]+'».'}});r.cells[0].textContent=tabsList[j]+(ok?' ✓':'')});msg.textContent=err||(all?'✓ Усі результати правильні.':'✓ Рядок заповнено правильно.')}
+function check(all){let err='';[...rows.rows].forEach((r,j)=>{if(!all&&active!==j)return;let ans=key(j);if(!ans){err||=tabsList[j]+' — '+requirement(j);return}let ok=true;r.querySelectorAll('input').forEach((a,k)=>{let s=a.value.trim().replace(/^[−–]/,'-').replace(',','.'),v=ans[k],valid=v==null||s!==''&&(typeof v==='string'?v.toLowerCase().split('|').includes(s.toLowerCase()):Number.isFinite(+s)&&Math.abs(+s-v)<=tolerance(j,k));a.className=valid?'':'bad';if(!valid){ok=false;err||=tabsList[j]+' — перевірте «'+columns[k]+'».'}});r.cells[0].textContent=tabsList[j]+(ok?' ✓':'')});msg.textContent=err||(all?'✓ Усі результати правильні.':'✓ Рядок заповнено правильно.')}
 function choose(j){if(lab===0)release();stop();idx=j;setActive(j);[...tabs.children].forEach((b,t)=>b.className=t===j?'on':'');next.hidden=j===tabsList.length-1;msg.textContent='';actions.replaceChildren();controls.replaceChildren();setup();update()}
 function repeat(){models[idx]=structuredClone(defaults[idx]);invalidate();choose(idx)}
 function init(){configure();defaults=structuredClone(models);table();tabsList.forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>choose(j);tabs.append(b)})
@@ -170,7 +173,7 @@ const skip=(j,k)=>lab===0&&(j<2&&k===1||j>=2&&j<9&&!k)||lab===5&&j<8&&k===1||lab
 const tolerance=(j,k)=>lab===3?.000051:lab===2&&k===5?.00051:lab===7?.006:.005001
 function options(names,fn){let f=document.createElement('footer');controls.append(f);names.forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>fn(j);f.append(b)})}
 function addons(){if(![1,3,7].includes(lab))return;let box=document.createElement('div'),b=document.createElement('button');box.id='plot';box.style.maxWidth='780px';unit.after(b,box);b.textContent=lab===7?'Обчислити середнє за таблицею':'Побудувати графік за таблицею'
-b.onclick=()=>{let pts=[...rows.rows].map(r=>[...r.querySelectorAll('input')].map(a=>a.value.trim()===''?NaN:Number(a.value.replace(',','.'))));if(lab===3)pts=pts.filter(t=>t.every(Number.isFinite));if(lab===3&&pts.length<7){box.textContent='Потрібні щонайменше сім пар вимірювань.';return}if(pts.flat().some(v=>!isFinite(v)||v<0)){box.textContent='Заповніть числові поля таблиці.';return}
+b.onclick=()=>{let pts=[...rows.rows].map(r=>[...r.querySelectorAll('input')].map(a=>a.value.trim()===''?NaN:Number(a.value.replace(/^[−–]/,'-').replace(',','.'))));if(lab===3)pts=pts.filter(t=>t.every(Number.isFinite));if(lab===3&&pts.length<7){box.textContent='Потрібні щонайменше сім пар вимірювань.';return}if(pts.flat().some(v=>!isFinite(v)||v<0)){box.textContent='Заповніть числові поля таблиці.';return}
 if(lab===7){box.textContent='Середнє значення n ≈ '+fmt(+(pts.reduce((a,b)=>a+b[2],0)/3).toFixed(3));return}
 pts.sort((a,b)=>a[0]-b[0]);let xmax=Math.max(...pts.map(a=>a[0]),lab===1?80:.8),ymax=Math.max(...pts.map(a=>a[1]),lab===1?14:.3)*1.08
 let X=x=>76+x*568/xmax,Y=y=>320-y*272/ymax,svg='<svg viewBox="0 0 730 390" font-size="16" fill="#15345b">'
@@ -341,8 +344,8 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
 </dialog>
 <script>
 (() => {
-  const slides = ["<div class=\"deckSplit deckHero\"><div><h2>Дослідження звукових коливань різноманітних джерел звуку за допомогою сучасних цифрових засобів</h2><p>Пов’язати гучність і висоту звуку з вимірюваннями голосу та коливань лінійки.</p></div><img class=\"deckModel\" src=\"data:image/webp;base64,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\" alt=\"Дослідження звукових коливань різноманітних джерел звуку за допомогою сучасних цифрових засобів\"></div>", "<h2>Мета й обладнання</h2><div class=\"deckSplit\"><p>Пов’язати гучність і висоту звуку з вимірюваннями голосу та коливань лінійки.</p><div class=\"deckCard\"><ul class=\"deckSteps\"><li>Мікрофон і цифровий реєстратор</li><li>джерело голосу або модель сигналу</li><li>металева лінійка та стіл</li></ul></div></div>", "<h2>Хід роботи</h2><ol class=\"deckSteps\"><li>Порівняйте рівні тихого та гучного голосу за однакової відстані до мікрофона.</li><li>Послідовно дослідіть сім нот і запишіть їхні частоти.</li><li>Порівняйте два відхилення лінійки при незмінній довжині. Потім укоротіть вільну частину з 10–12 до 6–8 см і повторіть перше відхилення.</li></ol>", "<h2>Як пояснити спостереження?</h2><div class=\"deckCard deckCalc\"><p>Частота ν = 1/T</p><p>рівень звуку — у дБ</p></div><p>Частота показує кількість коливань за секунду. Для власного мікрофона шкала дБFS відносна. Порівнюйте записи за однакової відстані й чутливості.</p>", "<h2>Що записати в таблицю?</h2><div class=\"deckResults\"><table class=\"deckTable\"><thead><tr><th>Джерело й умови</th><th>Рівень (модель — дБ, мікрофон — дБFS)</th><th>Частота, Гц</th></tr></thead><tbody><tr><td>　</td><td>　</td><td>　</td></tr><tr><td>　</td><td>　</td><td>　</td></tr></tbody></table></div><p>Заносьте покази кожного досліду в окремий рядок таблиці в симуляції.</p>", "<h2>Обговорення результатів</h2><div class=\"deckCard\"><p>Що змінилося при сильнішому відхиленні кінця лінійки? А при вкороченні вільної частини? Підкріпіть кожну відповідь парою вимірювань.</p></div>", "<h2>Контрольні запитання</h2><ol class=\"deckSteps\"><li>Чи може тихий звук мати вищий тон, ніж гучний?</li><li>Яка ознака графіка допомагає розрізнити дві ноти за однакової амплітуди?</li></ol>", "<h2>Творче завдання</h2><div class=\"deckCard\"><p>Заплануйте порівняння матеріалів, що послаблюють звук. Вкажіть, де стоятимуть джерело та мікрофон і що змінюватимете між вимірюваннями.</p></div>"];
-  const names = ["9 клас · Експериментальна робота № 1", "Перед дослідом", "Експеримент", "Обчислення", "Вимірювання", "Висновок", "Перевірте себе", "Додаткова вправа"];
+  const slides = ["<h2>Хід роботи</h2><ol class=\"deckSteps\"><li>Порівняйте рівні тихого та гучного голосу за однакової відстані до мікрофона.</li><li>Послідовно дослідіть сім нот і запишіть їхні частоти.</li><li>Порівняйте два відхилення лінійки при незмінній довжині. Потім укоротіть вільну частину з 10–12 до 6–8 см і повторіть перше відхилення.</li></ol>", "<h2>Як пояснити спостереження?</h2><div class=\"deckCard deckCalc\"><p>Частота ν = 1/T</p><p>рівень звуку — у дБ</p></div><p>Частота показує кількість коливань за секунду. Для власного мікрофона шкала дБFS відносна. Порівнюйте записи за однакової відстані й чутливості.</p>", "<h2>Що записати в таблицю?</h2><div class=\"deckResults\"><table class=\"deckTable\"><thead><tr><th>Джерело й умови</th><th>Рівень (модель — дБ, мікрофон — дБFS)</th><th>Частота, Гц</th></tr></thead><tbody><tr><td>　</td><td>　</td><td>　</td></tr><tr><td>　</td><td>　</td><td>　</td></tr></tbody></table></div><p>Заносьте покази кожного досліду в окремий рядок таблиці в симуляції.</p>", "<h2>Що має містити висновок?</h2><div class=\"deckCard\"><p>Що змінилося при сильнішому відхиленні кінця лінійки? А при вкороченні вільної частини? Підкріпіть кожну відповідь парою вимірювань.</p><p>Наведіть власні результати з одиницями та поясніть можливі причини похибки.</p></div>", "<h2>Контрольні запитання</h2><ol class=\"deckSteps\"><li>Чи може тихий звук мати вищий тон, ніж гучний?</li><li>Яка ознака графіка допомагає розрізнити дві ноти за однакової амплітуди?</li></ol>", "<h2>Творче завдання</h2><div class=\"deckCard\"><p>Заплануйте порівняння матеріалів, що послаблюють звук. Вкажіть, де стоятимуть джерело та мікрофон і що змінюватимете між вимірюваннями.</p></div>"];
+  const names = ["Експеримент", "Обчислення", "Вимірювання", "Висновок", "Перевірте себе", "Додаткова вправа"];
   const get = (id) => document.getElementById(id);
   const modal = get('labPresentation');
   const screen = get('deckScreen');
@@ -370,8 +373,8 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
     modal.showModal();
     get('deckClose').focus();
   }
-  opener.addEventListener('click', () => openDeck(current));
-  get('deckQuestions').addEventListener('click', () => openDeck(6));
+  opener.addEventListener('click', () => openDeck(0));
+
   previous.addEventListener('click', () => showSlide(current - 1));
   nextSlide.addEventListener('click', () => showSlide(current + 1));
   get('deckClose').addEventListener('click', () => modal.close());
@@ -408,4 +411,165 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
   });
 })();
 </script>
-</html>
+<style media="screen">
+:root{--sheet:#fff;--ink:#153451;--base:#edf3f9;--line:#c5d8e9;--soft:#e6f1fe;--link:#155caa}
+
+body{background:var(--base);color:var(--ink)}
+body>header,body>main,body>section,body main>article,body main>aside,body>.tools,body main a[data-g],body dialog:not(#labPresentation),#deckScreen,#deckStage,#deckTools,#deckNav{background:var(--sheet);color:var(--ink);border-color:var(--line)}
+body>main:has(>article),body>main:has(>a){background:transparent}
+body>header{position:relative;padding-right:62px}
+#themeSwitch{position:absolute;right:10px;top:10px;width:44px;height:44px;font:26px/1 system-ui;border-radius:50%;background:var(--soft);color:var(--link);padding:0;border:1px solid var(--line)}
+body>header h1,body small,body>header p,body>header strong,body #deckPage h2,body #deckPage h3,body #deckKeys,body #deckPosition{color:var(--ink)}
+body .subject,body #slideKicker,body .go,body #deckPage .deckCalc{color:var(--link)}
+body .deckCard,body #deckPage ol li,body #deckPage td,body #deckPage th[scope=row]{background:var(--soft);color:var(--ink);border-color:var(--line)}
+body #deckScreen{background:var(--base)}
+body #deckStage{background:var(--sheet)}
+body>header button,body #tabs button,body aside button,body .tools button,body #deckScreen button,body .viewSettings button{background:var(--soft);color:var(--ink);border:1px solid var(--line);min-height:44px}
+body button.on,body #tabs button.on,body #deckScreen .deckPrimary,body button[aria-expanded=true],body .tools button[aria-pressed=true]{background:#185eb6;color:white}
+.viewSettings{padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--sheet);color:var(--ink)}
+.viewSettings summary{cursor:pointer;font-size:17px;font-weight:650;min-height:36px;color:var(--link)}
+.viewSettings button{margin:3px}
+#stage{isolation:isolate}
+body #hint,body #status,body #formula,body #msg:not(:empty),body .meta,body .row,body footer,body #unit,body #feedback,body #optHelp{color:var(--ink)}
+
+
+
+body #deckPage .deckModel{background:#eaf4ff}
+body .labHome{color:#154d8e}
+body #stage{color:#172d47;color-scheme:light}
+@media(prefers-reduced-motion:no-preference){.labCue{animation:labCue .65s ease-out}@keyframes labCue{from{box-shadow:inset 4px 0 #f3ae34;background-color:#ddac5740}to{box-shadow:inset 0 0 transparent}}}
+</style><script>(()=>{const by=id=>document.getElementById(id)
+
+const aside=document.querySelector('main aside')||document.querySelector('main')||document.body
+const settings=document.createElement('details')
+settings.className='viewSettings'
+settings.innerHTML='<summary>Керування установкою</summary>'
+aside.append(settings)
+const buttons=[...document.querySelectorAll('button')]
+const camera=buttons.filter(b=>b.closest('#toolbar')||/^(↶|↷|Огляд|Згори|Масштаб ±|Шкала|Прямо|Спереду)$/.test(b.textContent.trim()))
+for(const b of camera){
+ if(b.id!=='pauseBtn'&&b.id!=='exitV')settings.append(b)
+}
+const reset=buttons.find(b=>b.getAttribute('onclick')?.includes('location.reload'))
+const replay=buttons.find(b=>/Повторити|Очистити шальки/.test(b.textContent))
+if(reset && replay){
+ reset.onclick=()=>{if(confirm('Повторити поточний дослід?'))replay.click()}
+ reset.textContent='↻ Повторити дослід'
+}else if(reset)reset.textContent='↻ Почати роботу заново'
+if(reset)settings.append(reset)
+for(const id of ['hint','status','msg']){
+ const field=by(id)
+ if(!field)continue
+ let previous=field.textContent
+ new MutationObserver(()=>{
+ if(previous===field.textContent)return
+ previous=field.textContent
+ field.classList.remove('labCue')
+ requestAnimationFrame(()=>field.classList.add('labCue'))
+ }).observe(field,{childList:true,subtree:true,characterData:true})
+}
+const print=buttons.find(b=>b.getAttribute('onclick')==='report()')
+if(print && by('notes')){
+ const section=by('notes').closest('section')
+ section.append(print)
+ const remaining=document.createElement('small')
+ print.before(remaining)
+ const ready=()=>{
+ const empty=[...document.querySelectorAll('#rows input:enabled,#notes textarea')].filter(e=>!e.value.trim()).length
+ print.disabled=empty>0
+ remaining.textContent=empty?'Незаповнених полів: '+empty+'　':'✓ Звіт заповнено　'
+ }
+ document.addEventListener('input',ready)
+ document.addEventListener('click',()=>queueMicrotask(ready))
+ ready()
+}
+for(const button of buttons.filter(b=>b.textContent.trim()==='Мета й обладнання'||b.id==='openLabPresentation')){
+ button.classList.remove('on')
+ const dialog=button.id==='openLabPresentation'?by('labPresentation'):by('labAim')||by('info')
+ if(dialog)new MutationObserver(()=>button.setAttribute('aria-expanded',String(dialog.open))).observe(dialog,{attributes:true,attributeFilter:['open']})
+}
+})()</script><style media="screen">
+:root{color-scheme:light}
+body>header{padding:8px 12px;gap:8px}
+body>header h1{font-size:clamp(19px,1.7vw,28px);line-height:1.15;margin:3px 0}
+body>main{align-items:start}
+#deskNav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+#deskNav button,.panelPaging button{font:600 15px system-ui;min-height:44px;padding:6px 12px;border:1px solid #bdd1e6;background:white;color:#153450;border-radius:9px}
+#deskNav button[aria-pressed=true]{background:#165cb6;color:white}
+#deskPanel{min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;height:auto;max-height:var(--usable,58vh);box-sizing:border-box;padding:2px}
+#deskPanel>.inactiveGroup{display:none!important}
+#deskPanel>details.viewSettings,#deskPanel>#viewOptions{padding:4px;border:0;margin:0}
+#deskPanel>details.viewSettings>summary,#deskPanel>#viewOptions>summary{display:none}
+.panelPaging{display:flex;align-items:center;justify-content:space-between;margin-top:4px;font:600 15px system-ui}
+.panelPaging[hidden]{display:none!important}
+@media(min-width:760px){body>main:has(#deskNav){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(305px,1fr);gap:10px;margin-top:6px}
+body main>aside:has(#deskNav){display:block;position:sticky;top:4px;margin:0;padding:8px;min-width:0}
+body main>article:has(#stage){position:sticky;top:4px;align-self:start;padding:8px;min-width:0}
+body #stage:not(.large){height:clamp(185px,var(--sceneHeight,43vh),520px);min-height:0}
+body #tabs{margin:4px 0;gap:4px}
+body #tabs button{padding:5px 9px;min-height:40px}
+}
+@media(max-width:759px){body>main:has(#deskNav){display:flex;flex-direction:column;gap:4px;margin:4px 0}
+body main>article:has(#stage),body main>aside:has(#deskNav){width:100%;box-sizing:border-box;padding:5px;margin:0}
+body #stage:not(.large){height:clamp(150px,25dvh,260px);min-height:0;margin:2px 0}
+body main>article:has(#stage){position:sticky;top:0;z-index:3;background:white}
+#deskPanel{max-height:min(30dvh,240px)}
+}
+</style><script>
+(()=>{
+ const side=document.querySelector('main>aside'), stage=document.getElementById('stage')
+ const settings=document.querySelector('.viewSettings,#viewOptions')
+ if(!side||!stage||!settings)return
+ const article=stage.closest('article'),panel=document.createElement('div'),nav=document.createElement('div')
+ panel.id='deskPanel';nav.id='deskNav'
+ const children=[...side.children]
+ const groups={work:[],help:[],view:[settings]}
+ const special=document.getElementById('stepBox')
+ for(const node of children){
+ if(node===settings)continue
+ if(node.matches('h2'))continue
+ const help=node.matches('#hint,#guide,#formula,#note,#tip,#tips,#optHelp,#meterNote,p,ol')
+ groups[help?'help':'work'].push(node)
+ }
+ // Keep the original controls and their listeners attached to the same nodes.
+ const act=article.querySelector(':scope>#actions')
+ if(act&&!special)groups.work.unshift(act)
+ for(const node of article.querySelectorAll(':scope>#tools0,:scope>#tools7,:scope>#pauseBtn,:scope>#holdMotion,:scope>footer')){
+ if(node.id==='toolbar'||node.querySelector('canvas'))continue
+ if(node.matches('button')||node.querySelector('button:not([hidden]),input,select'))groups.work.unshift(node)
+ }
+ for(const node of side.querySelectorAll(':scope>h2'))node.hidden=true
+ side.prepend(nav,panel)
+ for(const [key,nodes] of Object.entries(groups)){
+ for(const node of nodes){panel.append(node);node.dataset.desk=key}
+ }
+ settings.open=true
+ const pager=document.createElement('div');pager.className='panelPaging'
+ const previous=document.createElement('button'),next=document.createElement('button'),position=document.createElement('span')
+ previous.textContent='↑ Вище';next.textContent='Нижче ↓';pager.append(previous,position,next);panel.after(pager)
+ function advance(direction){panel.scrollBy({top:direction*Math.max(70,panel.clientHeight-45),behavior:'instant'});layout()}
+ previous.onclick=()=>advance(-1);next.onclick=()=>advance(1)
+ function layout(){
+ const top=side.getBoundingClientRect().top
+ const height=Math.max(145,innerHeight-Math.max(4,top)-112)
+ side.style.setProperty('--usable',height+'px')
+ stage.style.setProperty('--sceneHeight',Math.min(innerHeight*.47,Math.max(185,innerHeight-Math.max(stage.getBoundingClientRect().top,4)-110))+'px')
+ const max=panel.scrollHeight-panel.clientHeight
+ pager.hidden=max<4;previous.disabled=panel.scrollTop<2;next.disabled=panel.scrollTop>=max-2
+ position.textContent=max<4?'':Math.min(100,Math.round(100*panel.scrollTop/max))+' %'
+ }
+ function select(key){
+ for(const node of panel.children)node.classList.toggle('inactiveGroup',node.dataset.desk!==key)
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.key===key))
+ panel.scrollTop=0;layout()
+ }
+ for(const [key,label] of [['work','Дослід'],['view','Вигляд'],['help','Підказки']]){
+ if(!groups[key].length)continue
+ const b=document.createElement('button');b.textContent=label;b.dataset.key=key;b.onclick=()=>select(key);nav.append(b)
+ }
+ select('work');addEventListener('resize',layout);panel.addEventListener('scroll',layout)
+ new ResizeObserver(layout).observe(panel)
+ for(const node of panel.children)new ResizeObserver(layout).observe(node)
+ addEventListener('load',layout)
+})()
+</script></html>

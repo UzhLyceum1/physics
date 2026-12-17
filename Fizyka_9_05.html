@@ -5,13 +5,13 @@
 <style>#stage{height:clamp(320px,44vh,540px)}#tabs button{font-size:16px;padding:9px 12px}#scroll table{min-width:640px!important}#scroll th:first-child{width:23%}#scroll td:first-child{font-weight:600;font-size:16px}#scroll input:disabled{background:none}#controls footer{margin:10px 0}#plot{margin:auto}#stage svg{touch-action:pan-y}#stage.large{height:68vh}#stage canvas{cursor:grab}#stage svg{cursor:pointer}@media(max-width:600px){#stage{height:235px}#tabs button{font-size:14px}}</style><style>
 [hidden]{display:none!important}#stage{height:clamp(270px,37vh,480px);margin:10px 0;position:relative}#stage svg{width:100%;height:100%}#reads{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#reads b{background:#162f50;color:#9bffdf;border-radius:10px;padding:8px 13px;font-size:20px;font-variant-numeric:tabular-nums}#status{background:#fff0cf;color:#77460b;padding:9px;border-radius:10px;margin:8px 0}#status.ok{background:#d8f8ec;color:#005d45}#formula{background:#f1f6fc;padding:10px;border-left:4px solid #2c69d1;margin-top:12px}#actions button{flex:auto}#controls label{display:block;font-weight:600;margin-top:10px}#controls input{margin:5px 0;height:25px}#controls output{color:#1956b8}#scroll{overflow:auto}table{table-layout:fixed}td,td:first-child{width:auto}th{font-size:16px}td:first-child,th:first-child{width:13%}td input.bad{outline:2px solid #c34826}#msg{color:#174997;padding:7px}dialog{width:min(1100px,97%);max-width:98%;max-height:94vh;background:#e9eef6;padding:9px}dialog footer{position:sticky;top:0;background:white;padding:8px;border-radius:10px}dialog img{aspect-ratio:595/842;width:100%;display:block;margin:10px 0}#pages{overflow:auto}#pages img:first-child{aspect-ratio:595/779}#pages.big img{width:150%}textarea{display:block;width:100%;font:inherit;background:#f5f8fc;border:1px solid #c7d4e8;border-radius:9px;padding:10px;resize:vertical;margin:6px 0 12px}details summary{font-weight:bold;cursor:pointer;padding:10px 0;color:#174e9a}#notes label{font-weight:600}#pad{width:100%;aspect-ratio:3;background:linear-gradient(#dfe8f3 1px,transparent 1px),linear-gradient(90deg,#dfe8f3 1px,transparent 1px);background-size:20px 20px;border:1px solid #aac1dc;margin-top:10px}#hint{margin:8px 0}#caption{font-weight:600;color:#315779}#printout{display:none}#stage.large{height:62vh}#topbar{margin-bottom:8px}#topbar button{font-size:16px}#toolbar button{padding:9px 12px}aside{font-size:17px}#unit{font-size:16px;color:#425e80}#feedback{font-size:16px;margin-top:7px}#guide{background:#f0f5fc;border-radius:12px;margin:10px 0;padding:6px 12px}#guide p{margin:8px 0}body{font-family:system-ui,sans-serif}#stamp{font-size:14px;letter-spacing:.07em}#paper{background:white} @media(max-width:650px){nav button,footer button,header button{font-size:15px;padding:9px 8px}#stage{height:258px}#reads b{font-size:16px}#topbar button{font-size:14px}#toolbar b{width:100%}}@media print{body{background:white;padding:0;font-size:12px}header button,nav,main,section,dialog{display:none!important}#printout{display:block;white-space:pre-wrap}#printout img{width:100%}header{border:none}h1{font-size:20px}}
 </style>
-<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#9" aria-label="До каталогу робіт за 9 клас"><span aria-hidden="true">‹</span> 9 клас</a><div style="margin-right:auto;max-width:900px"><small id=stamp>ФІЗИКА • 9 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 5</small><h1>Дослідження явища електромагнітної індукції</h1></div><footer id=topbar><button class=on id="openLabAim" aria-haspopup="dialog">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="report()">Друк звіту</button><button onclick="if(confirm('Очистити досліди й записи цієї роботи?'))location.reload()">↻ Спочатку</button></footer></header>
+<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#9" aria-label="До каталогу робіт за 9 клас"><span aria-hidden="true">‹</span> 9 клас</a><div style="margin-right:auto;max-width:900px"><small id=stamp>ФІЗИКА 3D 3.0 • 9 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 5</small><h1>Дослідження явища електромагнітної індукції</h1></div><footer id=topbar><button class=on id="openLabAim" aria-haspopup="dialog">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="report()">Друк звіту</button><button onclick="if(confirm('Очистити досліди й записи цієї роботи?'))location.reload()">↻ Спочатку</button></footer></header>
 <dialog id="labAim" aria-labelledby="labAimTitle"><h2 id="labAimTitle">Мета й обладнання</h2><p>Виявити індукційний струм у котушці й з’ясувати, що визначає його напрям і величину.</p><h3>Обладнання</h3><ul class="deckSteps"><li>Котушка</li><li>міліамперметр із нулем посередині</li><li>два смугові магніти</li><li>проводи</li></ul><form method="dialog"><button class="on">До досліду</button></form></dialog>
 <nav id=tabs></nav>
 <main><article><footer id=toolbar><b style="margin-right:auto">Установка</b><button id=leftBtn onclick="view(yaw-.32)">↶</button><button id=homeBtn onclick="view(0)">Огляд</button><button id=rightBtn onclick="view(yaw+.32)">↷</button><button onclick="stage.classList.toggle('large')">Масштаб ±</button><button id=pauseBtn disabled onclick="pauseRun()" >Пауза</button></footer><div id=stage></div><div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;font-weight:650;margin-bottom:7px"><span style="color:#b52b21"><b>━</b> Вивід 1</span><span style="color:#174885"><b>━</b> Вивід 2</span></div><div id=reads></div><footer id=actions></footer><div id=status role=status></div></article>
 <aside><h2>Хід роботи</h2><div id=hint></div><div id=controls></div><div id=formula></div><details id=guide><summary>Мета й умови моделі</summary><p id=aim></p></details><footer><button id=next class=on onclick="choose(idx+1)">Далі →</button><button onclick="repeat()">↻ Повторити</button></footer></aside></main>
-<section><footer><h2 id=tableTitle>Результати вимірювань</h2><button onclick="check(false)">Перевірити рядок</button><button class=on onclick="check(true)">Перевірити все</button></footer><div id=msg role=status></div><div id=scroll><table><thead id=headings></thead><tbody id=rows></tbody></table></div><div id=unit>Десяткові дроби можна записувати через кому або крапку. Результати обчислень округлюйте до сотих. Якщо для величини вказано іншу точність, дотримуйтеся її.</div></section>
-<section><footer><h2>Звіт про роботу</h2><button id="deckQuestions" aria-haspopup="dialog">Запитання й завдання</button></footer><div id=notes></div><details><summary>Креслення та схеми</summary><footer><button onclick="undo()">Скасувати штрих</button><button onclick="addSketch()">Зберегти рисунок</button></footer><canvas id=pad width=1500 height=500></canvas><div id=sketches></div></details><p id=feedback>Записи зберігаються, доки сторінка відкрита. Для збереження результатів виберіть «Друк звіту» й друк у PDF.</p></section><div id=printout></div>
+<section><footer><h2 id=tableTitle>Результати вимірювань</h2></footer><div id=msg role=status></div><div id=scroll><table><thead id=headings></thead><tbody id=rows></tbody></table></div><div id=unit>Десяткові дроби можна записувати через кому або крапку. Результати обчислень округлюйте до сотих. Якщо для величини вказано іншу точність, дотримуйтеся її.</div></section>
+<section><footer><h2>Звіт про роботу</h2></footer><div id=notes></div><details><summary>Креслення та схеми</summary><footer><button onclick="undo()">Скасувати штрих</button><button onclick="addSketch()">Зберегти рисунок</button></footer><canvas id=pad width=1500 height=500></canvas><div id=sketches></div></details><p id=feedback>Записи зберігаються, доки сторінка відкрита. Для збереження результатів виберіть «Друк звіту» й друк у PDF.</p></section><div id=printout></div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -96,7 +96,10 @@ if(window.THREE)installLabCanvasFallback(THREE)</script><script>
 const lessonProjectionClock = (() => {
   const frames = new Map();
   let nextId = 0, started = null, offset = 0;
-  const now = () => (started ?? performance.now()) - offset;
+  let rate=1, anchorReal=0, anchorModel=0;
+  const elapsed=()=>(started ?? performance.now())-offset;
+  const now=()=>anchorModel+(elapsed()-anchorReal)*rate;
+  function setRate(next){const t=elapsed();anchorModel+=(t-anchorReal)*rate;anchorReal=t;rate=next;}
   function schedule(id, entry) {
     entry.handle = requestAnimationFrame(() => {
       entry.handle = null;
@@ -128,7 +131,7 @@ const lessonProjectionClock = (() => {
       if (entry.handle === null) schedule(id, entry);
     }
   }
-  return { now, request, cancel, pause, resume };
+  return { now, request, cancel, pause, resume, setRate };
 })();
 </script>
 <script>const hot9=0xc52d22,cold9=0x174885,p9=0x00826c,m9=0x793aba
@@ -153,7 +156,7 @@ function setActive(j){active=j;[...rows.rows].forEach((r,q)=>r.className=q===j?'
 function invalidate(){msg.textContent='';if($('plot'))$('plot').replaceChildren();if(rows.rows[idx]){let row=rows.rows[idx];row.cells[0].textContent=tabsList[idx];row.querySelectorAll('input').forEach(a=>{a.className='';a.value=''})}}
 function table(){headings.replaceChildren();rows.replaceChildren();let tr=headings.insertRow();for(let t of ['Дослід',...columns]){let th=document.createElement('th');th.textContent=t;tr.append(th)}rows.parentNode.style.minWidth=Math.max(540,columns.length*113+160)+'px'
 tabsList.forEach((n,j)=>{let r=rows.insertRow();r.insertCell().textContent=n;columns.forEach((s,k)=>{let a=document.createElement('input');a.inputMode=word(j,k)?'text':'decimal';if(skip(j,k)){a.disabled=true;a.placeholder='—'};a.setAttribute('aria-label',n+' · '+s);a.onfocus=()=>setActive(j);a.oninput=()=>{if($('plot'))$('plot').replaceChildren();a.className='';msg.textContent='';r.cells[0].textContent=n};r.insertCell().append(a)})})}
-function check(all){let err='';[...rows.rows].forEach((r,j)=>{if(!all&&active!==j)return;let ans=key(j);if(!ans){err||=tabsList[j]+' — '+requirement(j);return}let ok=true;r.querySelectorAll('input').forEach((a,k)=>{let s=a.value.trim().replace(',','.'),v=ans[k],valid=v==null||s!==''&&(typeof v==='string'?v.toLowerCase().split('|').includes(s.toLowerCase()):Number.isFinite(+s)&&Math.abs(+s-v)<=tolerance(j,k));a.className=valid?'':'bad';if(!valid){ok=false;err||=tabsList[j]+' — перевірте «'+columns[k]+'».'}});r.cells[0].textContent=tabsList[j]+(ok?' ✓':'')});msg.textContent=err||(all?'✓ Усі результати правильні.':'✓ Рядок заповнено правильно.')}
+function check(all){let err='';[...rows.rows].forEach((r,j)=>{if(!all&&active!==j)return;let ans=key(j);if(!ans){err||=tabsList[j]+' — '+requirement(j);return}let ok=true;r.querySelectorAll('input').forEach((a,k)=>{let s=a.value.trim().replace(/^[−–]/,'-').replace(',','.'),v=ans[k],valid=v==null||s!==''&&(typeof v==='string'?v.toLowerCase().split('|').includes(s.toLowerCase()):Number.isFinite(+s)&&Math.abs(+s-v)<=tolerance(j,k));a.className=valid?'':'bad';if(!valid){ok=false;err||=tabsList[j]+' — перевірте «'+columns[k]+'».'}});r.cells[0].textContent=tabsList[j]+(ok?' ✓':'')});msg.textContent=err||(all?'✓ Усі результати правильні.':'✓ Рядок заповнено правильно.')}
 function choose(j){drag=null;if(lab===0)release();stop();idx=j;setActive(j);[...tabs.children].forEach((b,t)=>b.className=t===j?'on':'');next.hidden=j===tabsList.length-1;msg.textContent='';actions.replaceChildren();controls.replaceChildren();setup();hint.append(" Перетягніть магніт або котушку до кінця ходу. Жест задає положення, швидкість моделі визначає вкладка. Поділка — 1 мА. Для нового жесту натисніть «Повторити».");update()}
 function repeat(){models[idx]=structuredClone(defaults[idx]);invalidate();choose(idx)}
 function init(){configure();defaults=structuredClone(models);table();tabsList.forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>choose(j);tabs.append(b)})
@@ -172,7 +175,7 @@ const skip=(j,k)=>lab===0&&(j<2&&k===1||j>=2&&j<9&&!k)||lab===5&&j<8&&k===1||lab
 const tolerance=(j,k)=>lab===3?.000051:lab===2&&k===5?.00051:lab===7?.006:.005001
 function options(names,fn){let f=document.createElement('footer');controls.append(f);names.forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>fn(j);f.append(b)})}
 function addons(){if(![1,3,7].includes(lab))return;let box=document.createElement('div'),b=document.createElement('button');box.id='plot';box.style.maxWidth='780px';unit.after(b,box);b.textContent=lab===7?'Обчислити середнє за таблицею':'Побудувати графік за таблицею'
-b.onclick=()=>{let pts=[...rows.rows].map(r=>[...r.querySelectorAll('input')].map(a=>a.value.trim()===''?NaN:Number(a.value.replace(',','.'))));if(lab===3)pts=pts.filter(t=>t.every(Number.isFinite));if(lab===3&&pts.length<7){box.textContent='Потрібні щонайменше сім пар вимірювань.';return}if(pts.flat().some(v=>!isFinite(v)||v<0)){box.textContent='Заповніть числові поля таблиці.';return}
+b.onclick=()=>{let pts=[...rows.rows].map(r=>[...r.querySelectorAll('input')].map(a=>a.value.trim()===''?NaN:Number(a.value.replace(/^[−–]/,'-').replace(',','.'))));if(lab===3)pts=pts.filter(t=>t.every(Number.isFinite));if(lab===3&&pts.length<7){box.textContent='Потрібні щонайменше сім пар вимірювань.';return}if(pts.flat().some(v=>!isFinite(v)||v<0)){box.textContent='Заповніть числові поля таблиці.';return}
 if(lab===7){box.textContent='Середнє значення n ≈ '+fmt(+(pts.reduce((a,b)=>a+b[2],0)/3).toFixed(3));return}
 pts.sort((a,b)=>a[0]-b[0]);let xmax=Math.max(...pts.map(a=>a[0]),lab===1?80:.8),ymax=Math.max(...pts.map(a=>a[1]),lab===1?14:.3)*1.08
 let X=x=>76+x*568/xmax,Y=y=>320-y*272/ymax,svg='<svg viewBox="0 0 730 390" font-size="16" fill="#15345b">'
@@ -402,8 +405,8 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
 </dialog>
 <script>
 (() => {
-  const slides = ["<div class=\"deckSplit deckHero\"><div><h2>Дослідження явища електромагнітної індукції</h2><p>Виявити індукційний струм у котушці й з’ясувати, що визначає його напрям і величину.</p></div><img class=\"deckModel\" src=\"data:image/webp;base64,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\" alt=\"Дослідження явища електромагнітної індукції\"></div>", "<h2>Мета й обладнання</h2><div class=\"deckSplit\"><p>Виявити індукційний струм у котушці й з’ясувати, що визначає його напрям і величину.</p><div class=\"deckCard\"><ul class=\"deckSteps\"><li>Котушка</li><li>міліамперметр із нулем посередині</li><li>два смугові магніти</li><li>проводи</li></ul></div></div>", "<h2>Хід роботи</h2><ol class=\"deckSteps\"><li>З’єднайте котушку з міліамперметром. Перевірте нуль стрілки.</li><li>Введіть магніт, зупиніть і вийміть його. Повторіть іншим полюсом, потім рухайте котушку відносно магніту.</li><li>Порівняйте максимальні відхилення за повільного та швидкого руху, з одним і двома однаково орієнтованими магнітами.</li></ol>", "<h2>Як пояснити спостереження?</h2><div class=\"deckCard deckCalc\"><p>Змінюється магнітний потік через замкнену котушку → виникає струм</p></div><p>Записуйте бік відхилення та найбільший показ під час руху. Окремо зафіксуйте показ під час зупинки.</p>", "<h2>Що записати в таблицю?</h2><div class=\"deckResults\"><table class=\"deckTable\"><thead><tr><th>Полюс і рух</th><th>Відхилення стрілки</th><th>I, мА</th></tr></thead><tbody><tr><td>　</td><td>　</td><td>　</td></tr><tr><td>　</td><td>　</td><td>　</td></tr></tbody></table></div><p>Заносьте покази кожного досліду в окремий рядок таблиці в симуляції.</p>", "<h2>Обговорення результатів</h2><div class=\"deckCard\"><p>Порівняйте введення та виймання одного полюса. Що змінюється, якщо зберегти напрям руху, а змінити його швидкість?</p></div>", "<h2>Контрольні запитання</h2><ol class=\"deckSteps\"><li>Чому стрілка повертається до нуля, коли магніт завмер усередині?</li><li>Чи можна отримати струм, залишивши магніт нерухомим?</li></ol>", "<h2>Творче завдання</h2><div class=\"deckCard\"><p>Передбачте відхилення, якщо одночасно змінити полюс магніту й напрям руху. Перевірте за двома рядками спостережень.</p></div>"];
-  const names = ["9 клас · Лабораторна робота № 5", "Перед дослідом", "Експеримент", "Обчислення", "Вимірювання", "Висновок", "Перевірте себе", "Додаткова вправа"];
+  const slides = ["<h2>Хід роботи</h2><ol class=\"deckSteps\"><li>З’єднайте котушку з міліамперметром. Перевірте нуль стрілки.</li><li>Введіть магніт, зупиніть і вийміть його. Повторіть іншим полюсом, потім рухайте котушку відносно магніту.</li><li>Порівняйте максимальні відхилення за повільного та швидкого руху, з одним і двома однаково орієнтованими магнітами.</li></ol>", "<h2>Як пояснити спостереження?</h2><div class=\"deckCard deckCalc\"><p>Змінюється магнітний потік через замкнену котушку → виникає струм</p></div><p>Записуйте бік відхилення та найбільший показ під час руху. Окремо зафіксуйте показ під час зупинки.</p>", "<h2>Що записати в таблицю?</h2><div class=\"deckResults\"><table class=\"deckTable\"><thead><tr><th>Полюс і рух</th><th>Відхилення стрілки</th><th>I, мА</th></tr></thead><tbody><tr><td>　</td><td>　</td><td>　</td></tr><tr><td>　</td><td>　</td><td>　</td></tr></tbody></table></div><p>Заносьте покази кожного досліду в окремий рядок таблиці в симуляції.</p>", "<h2>Що має містити висновок?</h2><div class=\"deckCard\"><p>Порівняйте введення та виймання одного полюса. Що змінюється, якщо зберегти напрям руху, а змінити його швидкість?</p><p>Наведіть власні результати з одиницями та поясніть можливі причини похибки.</p></div>", "<h2>Контрольні запитання</h2><ol class=\"deckSteps\"><li>Чому стрілка повертається до нуля, коли магніт завмер усередині?</li><li>Чи можна отримати струм, залишивши магніт нерухомим?</li></ol>", "<h2>Творче завдання</h2><div class=\"deckCard\"><p>Передбачте відхилення, якщо одночасно змінити полюс магніту й напрям руху. Перевірте за двома рядками спостережень.</p></div>"];
+  const names = ["Експеримент", "Обчислення", "Вимірювання", "Висновок", "Перевірте себе", "Додаткова вправа"];
   const get = (id) => document.getElementById(id);
   const modal = get('labPresentation');
   const screen = get('deckScreen');
@@ -431,8 +434,8 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
     modal.showModal();
     get('deckClose').focus();
   }
-  opener.addEventListener('click', () => openDeck(current));
-  get('deckQuestions').addEventListener('click', () => openDeck(6));
+  opener.addEventListener('click', () => openDeck(0));
+
   previous.addEventListener('click', () => showSlide(current - 1));
   nextSlide.addEventListener('click', () => showSlide(current + 1));
   get('deckClose').addEventListener('click', () => modal.close());
@@ -469,4 +472,175 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
   });
 })();
 </script>
-</html>
+<style media="screen">
+:root{--sheet:#fff;--ink:#153451;--base:#edf3f9;--line:#c5d8e9;--soft:#e6f1fe;--link:#155caa}
+
+body{background:var(--base);color:var(--ink)}
+body>header,body>main,body>section,body main>article,body main>aside,body>.tools,body main a[data-g],body dialog:not(#labPresentation),#deckScreen,#deckStage,#deckTools,#deckNav{background:var(--sheet);color:var(--ink);border-color:var(--line)}
+body>main:has(>article),body>main:has(>a){background:transparent}
+body>header{position:relative;padding-right:62px}
+#themeSwitch{position:absolute;right:10px;top:10px;width:44px;height:44px;font:26px/1 system-ui;border-radius:50%;background:var(--soft);color:var(--link);padding:0;border:1px solid var(--line)}
+body>header h1,body small,body>header p,body>header strong,body #deckPage h2,body #deckPage h3,body #deckKeys,body #deckPosition{color:var(--ink)}
+body .subject,body #slideKicker,body .go,body #deckPage .deckCalc{color:var(--link)}
+body .deckCard,body #deckPage ol li,body #deckPage td,body #deckPage th[scope=row]{background:var(--soft);color:var(--ink);border-color:var(--line)}
+body #deckScreen{background:var(--base)}
+body #deckStage{background:var(--sheet)}
+body>header button,body #tabs button,body aside button,body .tools button,body #deckScreen button,body .viewSettings button{background:var(--soft);color:var(--ink);border:1px solid var(--line);min-height:44px}
+body button.on,body #tabs button.on,body #deckScreen .deckPrimary,body button[aria-expanded=true],body .tools button[aria-pressed=true]{background:#185eb6;color:white}
+.viewSettings{padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--sheet);color:var(--ink)}
+.viewSettings summary{cursor:pointer;font-size:17px;font-weight:650;min-height:36px;color:var(--link)}
+.viewSettings button{margin:3px}
+#stage{isolation:isolate}
+body #hint,body #status,body #formula,body #msg:not(:empty),body .meta,body .row,body footer,body #unit,body #feedback,body #optHelp{color:var(--ink)}
+
+
+
+body #deckPage .deckModel{background:#eaf4ff}
+body .labHome{color:#154d8e}
+body #stage{color:#172d47;color-scheme:light}
+@media(prefers-reduced-motion:no-preference){.labCue{animation:labCue .65s ease-out}@keyframes labCue{from{box-shadow:inset 4px 0 #f3ae34;background-color:#ddac5740}to{box-shadow:inset 0 0 transparent}}}
+</style><script>(()=>{const by=id=>document.getElementById(id)
+
+const aside=document.querySelector('main aside')||document.querySelector('main')||document.body
+const settings=document.createElement('details')
+settings.className='viewSettings'
+settings.innerHTML='<summary>Керування установкою</summary>'
+aside.append(settings)
+const buttons=[...document.querySelectorAll('button')]
+const camera=buttons.filter(b=>b.closest('#toolbar')||/^(↶|↷|Огляд|Згори|Масштаб ±|Шкала|Прямо|Спереду)$/.test(b.textContent.trim()))
+for(const b of camera){
+ if(b.id!=='pauseBtn'&&b.id!=='exitV')settings.append(b)
+}
+const reset=buttons.find(b=>b.getAttribute('onclick')?.includes('location.reload'))
+const replay=buttons.find(b=>/Повторити|Очистити шальки/.test(b.textContent))
+if(reset && replay){
+ reset.onclick=()=>{if(confirm('Повторити поточний дослід?'))replay.click()}
+ reset.textContent='↻ Повторити дослід'
+}else if(reset)reset.textContent='↻ Почати роботу заново'
+if(reset)settings.append(reset)
+const speed=document.createElement('button')
+settings.append(speed)
+speed.textContent='Сповільнити рух ×2'
+speed.setAttribute('aria-pressed','false')
+speed.onclick=()=>{
+ const slow=speed.getAttribute('aria-pressed')==='false'
+ lessonProjectionClock.setRate(slow?.5:1)
+ speed.setAttribute('aria-pressed',String(slow))
+ speed.textContent=slow?'Відновити звичайну швидкість':'Сповільнити рух ×2'
+}
+for(const id of ['hint','status','msg']){
+ const field=by(id)
+ if(!field)continue
+ let previous=field.textContent
+ new MutationObserver(()=>{
+ if(previous===field.textContent)return
+ previous=field.textContent
+ field.classList.remove('labCue')
+ requestAnimationFrame(()=>field.classList.add('labCue'))
+ }).observe(field,{childList:true,subtree:true,characterData:true})
+}
+const print=buttons.find(b=>b.getAttribute('onclick')==='report()')
+if(print && by('notes')){
+ const section=by('notes').closest('section')
+ section.append(print)
+ const remaining=document.createElement('small')
+ print.before(remaining)
+ const ready=()=>{
+ const empty=[...document.querySelectorAll('#rows input:enabled,#notes textarea')].filter(e=>!e.value.trim()).length
+ print.disabled=empty>0
+ remaining.textContent=empty?'Незаповнених полів: '+empty+'　':'✓ Звіт заповнено　'
+ }
+ document.addEventListener('input',ready)
+ document.addEventListener('click',()=>queueMicrotask(ready))
+ ready()
+}
+for(const button of buttons.filter(b=>b.textContent.trim()==='Мета й обладнання'||b.id==='openLabPresentation')){
+ button.classList.remove('on')
+ const dialog=button.id==='openLabPresentation'?by('labPresentation'):by('labAim')||by('info')
+ if(dialog)new MutationObserver(()=>button.setAttribute('aria-expanded',String(dialog.open))).observe(dialog,{attributes:true,attributeFilter:['open']})
+}
+})()</script><style media="screen">
+:root{color-scheme:light}
+body>header{padding:8px 12px;gap:8px}
+body>header h1{font-size:clamp(19px,1.7vw,28px);line-height:1.15;margin:3px 0}
+body>main{align-items:start}
+#deskNav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+#deskNav button,.panelPaging button{font:600 15px system-ui;min-height:44px;padding:6px 12px;border:1px solid #bdd1e6;background:white;color:#153450;border-radius:9px}
+#deskNav button[aria-pressed=true]{background:#165cb6;color:white}
+#deskPanel{min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;height:auto;max-height:var(--usable,58vh);box-sizing:border-box;padding:2px}
+#deskPanel>.inactiveGroup{display:none!important}
+#deskPanel>details.viewSettings,#deskPanel>#viewOptions{padding:4px;border:0;margin:0}
+#deskPanel>details.viewSettings>summary,#deskPanel>#viewOptions>summary{display:none}
+.panelPaging{display:flex;align-items:center;justify-content:space-between;margin-top:4px;font:600 15px system-ui}
+.panelPaging[hidden]{display:none!important}
+@media(min-width:760px){body>main:has(#deskNav){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(305px,1fr);gap:10px;margin-top:6px}
+body main>aside:has(#deskNav){display:block;position:sticky;top:4px;margin:0;padding:8px;min-width:0}
+body main>article:has(#stage){position:sticky;top:4px;align-self:start;padding:8px;min-width:0}
+body #stage:not(.large){height:clamp(185px,var(--sceneHeight,43vh),520px);min-height:0}
+body #tabs{margin:4px 0;gap:4px}
+body #tabs button{padding:5px 9px;min-height:40px}
+}
+@media(max-width:759px){body>main:has(#deskNav){display:flex;flex-direction:column;gap:4px;margin:4px 0}
+body main>article:has(#stage),body main>aside:has(#deskNav){width:100%;box-sizing:border-box;padding:5px;margin:0}
+body #stage:not(.large){height:clamp(150px,25dvh,260px);min-height:0;margin:2px 0}
+body main>article:has(#stage){position:sticky;top:0;z-index:3;background:white}
+#deskPanel{max-height:min(30dvh,240px)}
+}
+</style><script>
+(()=>{
+ const side=document.querySelector('main>aside'), stage=document.getElementById('stage')
+ const settings=document.querySelector('.viewSettings,#viewOptions')
+ if(!side||!stage||!settings)return
+ const article=stage.closest('article'),panel=document.createElement('div'),nav=document.createElement('div')
+ panel.id='deskPanel';nav.id='deskNav'
+ const children=[...side.children]
+ const groups={work:[],help:[],view:[settings]}
+ const special=document.getElementById('stepBox')
+ for(const node of children){
+ if(node===settings)continue
+ if(node.matches('h2'))continue
+ const help=node.matches('#hint,#guide,#formula,#note,#tip,#tips,#optHelp,#meterNote,p,ol')
+ groups[help?'help':'work'].push(node)
+ }
+ // Keep the original controls and their listeners attached to the same nodes.
+ const act=article.querySelector(':scope>#actions')
+ if(act&&!special)groups.work.unshift(act)
+ for(const node of article.querySelectorAll(':scope>#tools0,:scope>#tools7,:scope>#pauseBtn,:scope>#holdMotion,:scope>footer')){
+ if(node.id==='toolbar'||node.querySelector('canvas'))continue
+ if(node.matches('button')||node.querySelector('button:not([hidden]),input,select'))groups.work.unshift(node)
+ }
+ for(const node of side.querySelectorAll(':scope>h2'))node.hidden=true
+ side.prepend(nav,panel)
+ for(const [key,nodes] of Object.entries(groups)){
+ for(const node of nodes){panel.append(node);node.dataset.desk=key}
+ }
+ settings.open=true
+ const pager=document.createElement('div');pager.className='panelPaging'
+ const previous=document.createElement('button'),next=document.createElement('button'),position=document.createElement('span')
+ previous.textContent='↑ Вище';next.textContent='Нижче ↓';pager.append(previous,position,next);panel.after(pager)
+ function advance(direction){panel.scrollBy({top:direction*Math.max(70,panel.clientHeight-45),behavior:'instant'});layout()}
+ previous.onclick=()=>advance(-1);next.onclick=()=>advance(1)
+ function layout(){
+ const top=side.getBoundingClientRect().top
+ const height=Math.max(145,innerHeight-Math.max(4,top)-112)
+ side.style.setProperty('--usable',height+'px')
+ stage.style.setProperty('--sceneHeight',Math.min(innerHeight*.47,Math.max(185,innerHeight-Math.max(stage.getBoundingClientRect().top,4)-110))+'px')
+ const max=panel.scrollHeight-panel.clientHeight
+ pager.hidden=max<4;previous.disabled=panel.scrollTop<2;next.disabled=panel.scrollTop>=max-2
+ position.textContent=max<4?'':Math.min(100,Math.round(100*panel.scrollTop/max))+' %'
+ }
+ function select(key){
+ for(const node of panel.children)node.classList.toggle('inactiveGroup',node.dataset.desk!==key)
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.key===key))
+ panel.scrollTop=0;layout()
+ }
+ for(const [key,label] of [['work','Дослід'],['view','Вигляд'],['help','Підказки']]){
+ if(!groups[key].length)continue
+ const b=document.createElement('button');b.textContent=label;b.dataset.key=key;b.onclick=()=>select(key);nav.append(b)
+ }
+ select('work');addEventListener('resize',layout);panel.addEventListener('scroll',layout)
+ new ResizeObserver(layout).observe(panel)
+ for(const node of panel.children)new ResizeObserver(layout).observe(node)
+ addEventListener('load',layout)
+})()
+</script></html>

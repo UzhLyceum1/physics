@@ -5,7 +5,7 @@
 <style>
 [hidden]{display:none!important}#stage{height:clamp(270px,37vh,480px);margin:10px 0;position:relative}#stage svg{width:100%;height:100%}#reads{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#reads b{background:#162f50;color:#9bffdf;border-radius:10px;padding:8px 13px;font-size:20px;font-variant-numeric:tabular-nums}#status{background:#fff0cf;color:#77460b;padding:9px;border-radius:10px;margin:8px 0}#status.ok{background:#d8f8ec;color:#005d45}#formula{background:#f1f6fc;padding:10px;border-left:4px solid #2c69d1;margin-top:12px}#actions button{flex:auto}#controls label{display:block;font-weight:600;margin-top:10px}#controls input{margin:5px 0;height:25px}#controls output{color:#1956b8}#scroll{overflow:auto}table{table-layout:fixed}td,td:first-child{width:auto}th{font-size:16px}td:first-child,th:first-child{width:13%}td input.bad{outline:2px solid #c34826}#msg{color:#174997;padding:7px}dialog{width:min(1100px,97%);max-width:98%;max-height:94vh;background:#e9eef6;padding:9px}dialog footer{position:sticky;top:0;background:white;padding:8px;border-radius:10px}dialog img{aspect-ratio:595/842;width:100%;display:block;margin:10px 0}textarea{display:block;width:100%;font:inherit;background:#f5f8fc;border:1px solid #c7d4e8;border-radius:9px;padding:10px;resize:vertical;margin:6px 0 12px}details summary{font-weight:bold;cursor:pointer;padding:10px 0;color:#174e9a}#notes label{font-weight:600}#pad{width:100%;aspect-ratio:3;background:linear-gradient(#dfe8f3 1px,transparent 1px),linear-gradient(90deg,#dfe8f3 1px,transparent 1px);background-size:20px 20px;border:1px solid #aac1dc;margin-top:10px}#hint{margin:8px 0}#caption{font-weight:600;color:#315779}#printout{display:none}#stage.large{height:62vh}#topbar{margin-bottom:8px}#topbar button{font-size:16px}#toolbar button{padding:9px 12px}aside{font-size:17px}#unit{font-size:16px;color:#425e80}#feedback{font-size:16px;margin-top:7px}#guide{background:#f0f5fc;border-radius:12px;margin:10px 0;padding:6px 12px}#guide p{margin:8px 0}body{font-family:system-ui,sans-serif}#stamp{font-size:14px;letter-spacing:.07em}#paper{background:white} @media(max-width:650px){nav button,footer button,header button{font-size:15px;padding:9px 8px}#stage{height:258px}#reads b{font-size:16px}#topbar button{font-size:14px}#toolbar b{width:100%}}@media print{body{background:white;padding:0;font-size:12px}header button,nav,main,section,dialog{display:none!important}#printout{display:block;white-space:pre-wrap}#printout img{width:100%}header{border:none}h1{font-size:20px}}
 </style>
-<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#8" aria-label="До каталогу робіт за 8 клас"><span aria-hidden="true">‹</span> 8 клас</a><div style="margin-right:auto;max-width:900px"><small id=stamp>ФІЗИКА • 8 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 1</small><h1>Вивчення умови рівноваги важеля</h1></div><footer id=topbar><button class=on id="openLabAim" aria-haspopup="dialog">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="report()">Друк звіту</button><button onclick="if(confirm('Очистити досліди й записи цієї роботи?'))location.reload()">↻ Спочатку</button></footer></header>
+<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#8" aria-label="До каталогу робіт за 8 клас"><span aria-hidden="true">‹</span> 8 клас</a><div style="margin-right:auto;max-width:900px"><small id=stamp>ФІЗИКА 3D 3.0 • 8 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 1</small><h1>Вивчення умови рівноваги важеля</h1></div><footer id=topbar><button class=on id="openLabAim" aria-haspopup="dialog">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="report()">Друк звіту</button><button onclick="if(confirm('Очистити досліди й записи цієї роботи?'))location.reload()">↻ Спочатку</button></footer></header>
 <dialog id="labAim" aria-labelledby="labAimTitle">
       <h2 id="labAimTitle">Мета й обладнання</h2>
       <p>Перевірити правило моментів сил і визначити умови рівноваги важеля.</p>
@@ -16,8 +16,8 @@
 <nav id=tabs></nav>
 <main><article><footer id=toolbar><b style="margin-right:auto">Установка</b><button aria-label="Поворот ліворуч" id=leftBtn onclick="view(yaw-.32)">↶</button><button id=homeBtn onclick="view(0)">Прямо</button><button aria-label="Поворот праворуч" id=rightBtn onclick="view(yaw+.32)">↷</button><button onclick="stage.classList.toggle('large')">Масштаб ±</button></footer><div id=stage></div><canvas id=gauge style="width:100%;height:72px;border-radius:12px;background:#f0f6fc;touch-action:pan-y" aria-label="Фронтальна шкала приладу"></canvas><div id=reads></div><footer id=actions></footer><button hidden id=pauseBtn class=on onclick="togglePause()">Ⅱ Пауза</button><div id=status role=status></div></article>
 <aside><h2>Хід роботи</h2><div id=hint></div><small>Дотик до поділки змінює плече, а до динамометра у третьому досліді — силу на 0,1 Н. Перетягуйте тло для повороту.</small><div id=controls></div><div id=formula></div><details id=guide><summary>Мета й умови моделі</summary><p id=aim></p></details><footer><button id=next class=on onclick="choose(idx+1)">Далі →</button><button onclick="repeat()">↻ Повторити</button></footer></aside></main>
-<section><footer><h2 id=tableTitle>Результати вимірювань</h2><button onclick="check(false)">Перевірити рядок</button><button class=on onclick="check(true)">Перевірити все</button></footer><div id=msg role=status></div><div id=scroll><table><thead id=headings></thead><tbody id=rows></tbody></table></div><div id=unit>Десяткові дроби можна записувати через кому або крапку. Результати обчислень округлюйте до сотих. Якщо для величини вказано іншу точність, дотримуйтеся її.</div></section>
-<section><footer><h2>Звіт про роботу</h2><button id="deckQuestions" aria-haspopup="dialog">Запитання й завдання</button></footer><div id=notes></div><details><summary>Креслення та схеми</summary><footer><button onclick="undo()">Скасувати штрих</button><button onclick="addSketch()">Зберегти рисунок</button></footer><canvas id=pad width=1500 height=500></canvas><div id=sketches></div></details><p id=feedback>Записи зберігаються, доки сторінка відкрита. Для збереження результатів виберіть «Друк звіту» й друк у PDF.</p></section><div id=printout></div>
+<section><footer><h2 id=tableTitle>Результати вимірювань</h2></footer><div id=msg role=status></div><div id=scroll><table><thead id=headings></thead><tbody id=rows></tbody></table></div><div id=unit>Десяткові дроби можна записувати через кому або крапку. Результати обчислень округлюйте до сотих. Якщо для величини вказано іншу точність, дотримуйтеся її.</div></section>
+<section><footer><h2>Звіт про роботу</h2></footer><div id=notes></div><details><summary>Креслення та схеми</summary><footer><button onclick="undo()">Скасувати штрих</button><button onclick="addSketch()">Зберегти рисунок</button></footer><canvas id=pad width=1500 height=500></canvas><div id=sketches></div></details><p id=feedback>Записи зберігаються, доки сторінка відкрита. Для збереження результатів виберіть «Друк звіту» й друк у PDF.</p></section><div id=printout></div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -102,7 +102,10 @@ if(window.THREE)installLabCanvasFallback(THREE)</script><script>
 const lessonProjectionClock = (() => {
   const frames = new Map();
   let nextId = 0, started = null, offset = 0;
-  const now = () => (started ?? performance.now()) - offset;
+  let rate=1, anchorReal=0, anchorModel=0;
+  const elapsed=()=>(started ?? performance.now())-offset;
+  const now=()=>anchorModel+(elapsed()-anchorReal)*rate;
+  function setRate(next){const t=elapsed();anchorModel+=(t-anchorReal)*rate;anchorReal=t;rate=next;}
   function schedule(id, entry) {
     entry.handle = requestAnimationFrame(() => {
       entry.handle = null;
@@ -134,7 +137,7 @@ const lessonProjectionClock = (() => {
       if (entry.handle === null) schedule(id, entry);
     }
   }
-  return { now, request, cancel, pause, resume };
+  return { now, request, cancel, pause, resume, setRate };
 })();
 </script><script>const lab=1,$=s=>document.getElementById(s),fmt=x=>Number(x.toFixed(4)).toString().replace('.',','),txt=(el,t)=>el.textContent=t
 let idx=0,active=0,models=[],tabsList=[],columns=[],defaults=[],busy=false,frame,yaw=0,graphics=null,saved=[],strokes=[],drawing=false
@@ -150,7 +153,7 @@ function setActive(j){active=j;[...rows.rows].forEach((r,q)=>r.className=q===j?'
 function invalidate(){msg.textContent='';if(lab===6)$('plot').replaceChildren();if(rows.rows[idx]){let row=rows.rows[idx];row.cells[0].textContent=tabsList[idx];row.querySelectorAll('input').forEach(a=>{a.className='';a.value=''})}}
 function table(){headings.replaceChildren();rows.replaceChildren();let tr=headings.insertRow();for(let t of ['Дослід',...columns]){let th=document.createElement('th');th.textContent=t;tr.append(th)}rows.parentNode.style.minWidth=Math.max(540,columns.length*113+160)+'px'
 tabsList.forEach((n,j)=>{let r=rows.insertRow();r.insertCell().textContent=n;columns.forEach((s,k)=>{let a=document.createElement('input');a.inputMode='decimal';a.setAttribute('aria-label',n+' · '+s);a.onfocus=()=>setActive(j);a.oninput=()=>{a.className='';msg.textContent='';r.cells[0].textContent=n};r.insertCell().append(a)})})}
-function check(all){let err='';[...rows.rows].forEach((r,j)=>{if(!all&&active!==j)return;let ans=key(j);if(!ans){err||=tabsList[j]+' — '+requirement(j);return}let ok=true;r.querySelectorAll('input').forEach((a,k)=>{let s=a.value.trim().replace(',','.'),valid=s!==''&&Number.isFinite(+s)&&Math.abs(+s-ans[k])<=(lab===8&&j===2&&k===3?.000051:.0050001);a.className=valid?'':'bad';if(!valid){ok=false;err||=tabsList[j]+' — перевірте «'+columns[k]+'».'}});r.cells[0].textContent=tabsList[j]+(ok?' ✓':'')});msg.textContent=err||(all?'✓ Усі результати правильні.':'✓ Рядок заповнено правильно.')}
+function check(all){let err='';[...rows.rows].forEach((r,j)=>{if(!all&&active!==j)return;let ans=key(j);if(!ans){err||=tabsList[j]+' — '+requirement(j);return}let ok=true;r.querySelectorAll('input').forEach((a,k)=>{let s=a.value.trim().replace(/^[−–]/,'-').replace(',','.'),valid=s!==''&&Number.isFinite(+s)&&Math.abs(+s-ans[k])<=(lab===8&&j===2&&k===3?.000051:.0050001);a.className=valid?'':'bad';if(!valid){ok=false;err||=tabsList[j]+' — перевірте «'+columns[k]+'».'}});r.cells[0].textContent=tabsList[j]+(ok?' ✓':'')});msg.textContent=err||(all?'✓ Усі результати правильні.':'✓ Рядок заповнено правильно.')}
 function choose(j){if(idx===j&&busy)return;if(busy&&lab===2){state().run=0;state().mode=0}if(busy&&state().u!==undefined)state().u=0;stop();idx=j;setActive(j);[...tabs.children].forEach((b,t)=>b.className=t===j?'on':'');next.hidden=j===tabsList.length-1;msg.textContent='';actions.replaceChildren();controls.replaceChildren();setup();update()}
 function repeat(){for(let k in saved)if(k.startsWith("["+idx+","))delete saved[k];stop();models[idx]=structuredClone(defaults[idx]);invalidate();choose(idx)}
 function init(){configure();defaults=structuredClone(models);table();tabsList.forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>choose(j);tabs.append(b)})
@@ -338,8 +341,8 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
 </dialog>
 <script>
 (() => {
-  const slides = ["<div class=\"deckSplit deckHero\"><div><h2>Вивчення умови рівноваги важеля</h2><p>Перевірити правило моментів сил і визначити умови рівноваги важеля.</p></div><img class=\"deckModel\" src=\"data:image/webp;base64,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\" alt=\"Вигляд установки в симуляції. Вивчення умови рівноваги важеля\"></div>", "<h2>Мета й обладнання</h2><div class=\"deckSplit\"><div><h3>Мета</h3><p>Перевірити правило моментів сил і визначити умови рівноваги важеля.</p><p class=\"deckPrompt deckQuestion\">У симуляції вага одного тягарця — 1 Н. Плече сили вимірюють від осі до лінії дії сили.</p></div><div class=\"deckCard\"><h3>Що знадобиться</h3><ul class=\"deckSteps\"><li>Важіль зі шкалою</li><li>штатив з опорою</li><li>лінійка</li><li>тягарці по 100 г</li><li>динамометр</li></ul></div></div>", "<h2>Хід роботи</h2><ol class=\"deckSteps\"><li>Переконайтеся, що важіль без навантаження горизонтальний.</li><li>Розташуйте тягарці зліва та справа. Змінюйте плечі, поки важіль не зрівноважиться. Повторіть з іншим набором тягарців.</li><li>У третьому досліді одну із сил створює динамометр. Запишіть показ і плече кожної сили.</li></ol>", "<h2>Формули для розрахунків</h2><div class=\"deckCard deckCalc\"><p>M₁ = F₁d₁,  M₂ = F₂d₂</p><p>У рівновазі M₁ = M₂</p></div><p>Плечі сил виразіть у метрах. Одиниця моменту сили — Н·м.</p>", "<h2>Що записати в таблицю?</h2><div class=\"deckResults\"><table class=\"deckTable\"><thead><tr><th scope=\"col\">№</th><th scope=\"col\">F₁, Н</th><th scope=\"col\">d₁, м</th><th scope=\"col\">F₂, Н</th><th scope=\"col\">d₂, м</th><th scope=\"col\">M₁, Н·м</th><th scope=\"col\">M₂, Н·м</th></tr></thead><tbody><tr><th scope=\"row\">Варіант 1</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope=\"row\">Варіант 2</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope=\"row\">Динамометр</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><p class=\"deckCaption\">Використайте повну таблицю в симуляції для запису й перевірки результатів.</p>", "<h2>Обговорення результатів</h2><div class=\"deckCard\"><p>Порівняйте моменти сил і відношення F₁ / F₂ та d₂ / d₁. Чому більша сила може зрівноважити меншу?</p></div>", "<h2>Контрольні запитання</h2><div class=\"deckCard\"><ol class=\"deckSteps\"><li>Зліва на плече 30 см діє сила 2 Н. Яке плече потрібне справа для сили 3 Н?</li><li>Як зміниться момент сили, якщо зберегти силу й збільшити плече вдвічі?</li></ol></div>", "<h2>Творче завдання</h2><div class=\"deckCard\"><p>Запропонуйте два способи відновити рівновагу після того, як до правого боку додали тягарець. Перевірте в моделі.</p></div>"];
-  const names = ["8 клас · Лабораторна робота № 1", "Перед дослідом", "Експеримент", "Обчислення", "Вимірювання", "Висновок", "Перевірте себе", "Додаткова вправа"];
+  const slides = ["<h2>Хід роботи</h2><ol class=\"deckSteps\"><li>Переконайтеся, що важіль без навантаження горизонтальний.</li><li>Розташуйте тягарці зліва та справа. Змінюйте плечі, поки важіль не зрівноважиться. Повторіть з іншим набором тягарців.</li><li>У третьому досліді одну із сил створює динамометр. Запишіть показ і плече кожної сили.</li></ol>", "<h2>Формули для розрахунків</h2><div class=\"deckCard deckCalc\"><p>M₁ = F₁d₁,  M₂ = F₂d₂</p><p>У рівновазі M₁ = M₂</p></div><p>Плечі сил виразіть у метрах. Одиниця моменту сили — Н·м.</p>", "<h2>Що записати в таблицю?</h2><div class=\"deckResults\"><table class=\"deckTable\"><thead><tr><th scope=\"col\">№</th><th scope=\"col\">F₁, Н</th><th scope=\"col\">d₁, м</th><th scope=\"col\">F₂, Н</th><th scope=\"col\">d₂, м</th><th scope=\"col\">M₁, Н·м</th><th scope=\"col\">M₂, Н·м</th></tr></thead><tbody><tr><th scope=\"row\">Варіант 1</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope=\"row\">Варіант 2</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope=\"row\">Динамометр</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><p class=\"deckCaption\">Використайте повну таблицю в симуляції для запису результатів.</p>", "<h2>Що має містити висновок?</h2><div class=\"deckCard\"><p>Порівняйте моменти сил і відношення F₁ / F₂ та d₂ / d₁. Чому більша сила може зрівноважити меншу?</p><p>Наведіть власні результати з одиницями та поясніть можливі причини похибки.</p></div>", "<h2>Контрольні запитання</h2><div class=\"deckCard\"><ol class=\"deckSteps\"><li>Зліва на плече 30 см діє сила 2 Н. Яке плече потрібне справа для сили 3 Н?</li><li>Як зміниться момент сили, якщо зберегти силу й збільшити плече вдвічі?</li></ol></div>", "<h2>Творче завдання</h2><div class=\"deckCard\"><p>Запропонуйте два способи відновити рівновагу після того, як до правого боку додали тягарець. Перевірте в моделі.</p></div>"];
+  const names = ["Експеримент", "Обчислення", "Вимірювання", "Висновок", "Перевірте себе", "Додаткова вправа"];
   const get = (id) => document.getElementById(id);
   const modal = get('labPresentation');
   const screen = get('deckScreen');
@@ -367,8 +370,8 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
     modal.showModal();
     get('deckClose').focus();
   }
-  opener.addEventListener('click', () => openDeck(current));
-  get('deckQuestions').addEventListener('click', () => openDeck(6));
+  opener.addEventListener('click', () => openDeck(0));
+
   previous.addEventListener('click', () => showSlide(current - 1));
   nextSlide.addEventListener('click', () => showSlide(current + 1));
   get('deckClose').addEventListener('click', () => modal.close());
@@ -405,4 +408,165 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
   });
 })();
 </script>
-</html>
+<style media="screen">
+:root{--sheet:#fff;--ink:#153451;--base:#edf3f9;--line:#c5d8e9;--soft:#e6f1fe;--link:#155caa}
+
+body{background:var(--base);color:var(--ink)}
+body>header,body>main,body>section,body main>article,body main>aside,body>.tools,body main a[data-g],body dialog:not(#labPresentation),#deckScreen,#deckStage,#deckTools,#deckNav{background:var(--sheet);color:var(--ink);border-color:var(--line)}
+body>main:has(>article),body>main:has(>a){background:transparent}
+body>header{position:relative;padding-right:62px}
+#themeSwitch{position:absolute;right:10px;top:10px;width:44px;height:44px;font:26px/1 system-ui;border-radius:50%;background:var(--soft);color:var(--link);padding:0;border:1px solid var(--line)}
+body>header h1,body small,body>header p,body>header strong,body #deckPage h2,body #deckPage h3,body #deckKeys,body #deckPosition{color:var(--ink)}
+body .subject,body #slideKicker,body .go,body #deckPage .deckCalc{color:var(--link)}
+body .deckCard,body #deckPage ol li,body #deckPage td,body #deckPage th[scope=row]{background:var(--soft);color:var(--ink);border-color:var(--line)}
+body #deckScreen{background:var(--base)}
+body #deckStage{background:var(--sheet)}
+body>header button,body #tabs button,body aside button,body .tools button,body #deckScreen button,body .viewSettings button{background:var(--soft);color:var(--ink);border:1px solid var(--line);min-height:44px}
+body button.on,body #tabs button.on,body #deckScreen .deckPrimary,body button[aria-expanded=true],body .tools button[aria-pressed=true]{background:#185eb6;color:white}
+.viewSettings{padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--sheet);color:var(--ink)}
+.viewSettings summary{cursor:pointer;font-size:17px;font-weight:650;min-height:36px;color:var(--link)}
+.viewSettings button{margin:3px}
+#stage{isolation:isolate}
+body #hint,body #status,body #formula,body #msg:not(:empty),body .meta,body .row,body footer,body #unit,body #feedback,body #optHelp{color:var(--ink)}
+
+
+
+body #deckPage .deckModel{background:#eaf4ff}
+body .labHome{color:#154d8e}
+body #stage{color:#172d47;color-scheme:light}
+@media(prefers-reduced-motion:no-preference){.labCue{animation:labCue .65s ease-out}@keyframes labCue{from{box-shadow:inset 4px 0 #f3ae34;background-color:#ddac5740}to{box-shadow:inset 0 0 transparent}}}
+</style><script>(()=>{const by=id=>document.getElementById(id)
+
+const aside=document.querySelector('main aside')||document.querySelector('main')||document.body
+const settings=document.createElement('details')
+settings.className='viewSettings'
+settings.innerHTML='<summary>Керування установкою</summary>'
+aside.append(settings)
+const buttons=[...document.querySelectorAll('button')]
+const camera=buttons.filter(b=>b.closest('#toolbar')||/^(↶|↷|Огляд|Згори|Масштаб ±|Шкала|Прямо|Спереду)$/.test(b.textContent.trim()))
+for(const b of camera){
+ if(b.id!=='pauseBtn'&&b.id!=='exitV')settings.append(b)
+}
+const reset=buttons.find(b=>b.getAttribute('onclick')?.includes('location.reload'))
+const replay=buttons.find(b=>/Повторити|Очистити шальки/.test(b.textContent))
+if(reset && replay){
+ reset.onclick=()=>{if(confirm('Повторити поточний дослід?'))replay.click()}
+ reset.textContent='↻ Повторити дослід'
+}else if(reset)reset.textContent='↻ Почати роботу заново'
+if(reset)settings.append(reset)
+for(const id of ['hint','status','msg']){
+ const field=by(id)
+ if(!field)continue
+ let previous=field.textContent
+ new MutationObserver(()=>{
+ if(previous===field.textContent)return
+ previous=field.textContent
+ field.classList.remove('labCue')
+ requestAnimationFrame(()=>field.classList.add('labCue'))
+ }).observe(field,{childList:true,subtree:true,characterData:true})
+}
+const print=buttons.find(b=>b.getAttribute('onclick')==='report()')
+if(print && by('notes')){
+ const section=by('notes').closest('section')
+ section.append(print)
+ const remaining=document.createElement('small')
+ print.before(remaining)
+ const ready=()=>{
+ const empty=[...document.querySelectorAll('#rows input:enabled,#notes textarea')].filter(e=>!e.value.trim()).length
+ print.disabled=empty>0
+ remaining.textContent=empty?'Незаповнених полів: '+empty+'　':'✓ Звіт заповнено　'
+ }
+ document.addEventListener('input',ready)
+ document.addEventListener('click',()=>queueMicrotask(ready))
+ ready()
+}
+for(const button of buttons.filter(b=>b.textContent.trim()==='Мета й обладнання'||b.id==='openLabPresentation')){
+ button.classList.remove('on')
+ const dialog=button.id==='openLabPresentation'?by('labPresentation'):by('labAim')||by('info')
+ if(dialog)new MutationObserver(()=>button.setAttribute('aria-expanded',String(dialog.open))).observe(dialog,{attributes:true,attributeFilter:['open']})
+}
+})()</script><style media="screen">
+:root{color-scheme:light}
+body>header{padding:8px 12px;gap:8px}
+body>header h1{font-size:clamp(19px,1.7vw,28px);line-height:1.15;margin:3px 0}
+body>main{align-items:start}
+#deskNav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+#deskNav button,.panelPaging button{font:600 15px system-ui;min-height:44px;padding:6px 12px;border:1px solid #bdd1e6;background:white;color:#153450;border-radius:9px}
+#deskNav button[aria-pressed=true]{background:#165cb6;color:white}
+#deskPanel{min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;height:auto;max-height:var(--usable,58vh);box-sizing:border-box;padding:2px}
+#deskPanel>.inactiveGroup{display:none!important}
+#deskPanel>details.viewSettings,#deskPanel>#viewOptions{padding:4px;border:0;margin:0}
+#deskPanel>details.viewSettings>summary,#deskPanel>#viewOptions>summary{display:none}
+.panelPaging{display:flex;align-items:center;justify-content:space-between;margin-top:4px;font:600 15px system-ui}
+.panelPaging[hidden]{display:none!important}
+@media(min-width:760px){body>main:has(#deskNav){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(305px,1fr);gap:10px;margin-top:6px}
+body main>aside:has(#deskNav){display:block;position:sticky;top:4px;margin:0;padding:8px;min-width:0}
+body main>article:has(#stage){position:sticky;top:4px;align-self:start;padding:8px;min-width:0}
+body #stage:not(.large){height:clamp(185px,var(--sceneHeight,43vh),520px);min-height:0}
+body #tabs{margin:4px 0;gap:4px}
+body #tabs button{padding:5px 9px;min-height:40px}
+}
+@media(max-width:759px){body>main:has(#deskNav){display:flex;flex-direction:column;gap:4px;margin:4px 0}
+body main>article:has(#stage),body main>aside:has(#deskNav){width:100%;box-sizing:border-box;padding:5px;margin:0}
+body #stage:not(.large){height:clamp(150px,25dvh,260px);min-height:0;margin:2px 0}
+body main>article:has(#stage){position:sticky;top:0;z-index:3;background:white}
+#deskPanel{max-height:min(30dvh,240px)}
+}
+</style><script>
+(()=>{
+ const side=document.querySelector('main>aside'), stage=document.getElementById('stage')
+ const settings=document.querySelector('.viewSettings,#viewOptions')
+ if(!side||!stage||!settings)return
+ const article=stage.closest('article'),panel=document.createElement('div'),nav=document.createElement('div')
+ panel.id='deskPanel';nav.id='deskNav'
+ const children=[...side.children]
+ const groups={work:[],help:[],view:[settings]}
+ const special=document.getElementById('stepBox')
+ for(const node of children){
+ if(node===settings)continue
+ if(node.matches('h2'))continue
+ const help=node.matches('#hint,#guide,#formula,#note,#tip,#tips,#optHelp,#meterNote,p,ol')
+ groups[help?'help':'work'].push(node)
+ }
+ // Keep the original controls and their listeners attached to the same nodes.
+ const act=article.querySelector(':scope>#actions')
+ if(act&&!special)groups.work.unshift(act)
+ for(const node of article.querySelectorAll(':scope>#tools0,:scope>#tools7,:scope>#pauseBtn,:scope>#holdMotion,:scope>footer')){
+ if(node.id==='toolbar'||node.querySelector('canvas'))continue
+ if(node.matches('button')||node.querySelector('button:not([hidden]),input,select'))groups.work.unshift(node)
+ }
+ for(const node of side.querySelectorAll(':scope>h2'))node.hidden=true
+ side.prepend(nav,panel)
+ for(const [key,nodes] of Object.entries(groups)){
+ for(const node of nodes){panel.append(node);node.dataset.desk=key}
+ }
+ settings.open=true
+ const pager=document.createElement('div');pager.className='panelPaging'
+ const previous=document.createElement('button'),next=document.createElement('button'),position=document.createElement('span')
+ previous.textContent='↑ Вище';next.textContent='Нижче ↓';pager.append(previous,position,next);panel.after(pager)
+ function advance(direction){panel.scrollBy({top:direction*Math.max(70,panel.clientHeight-45),behavior:'instant'});layout()}
+ previous.onclick=()=>advance(-1);next.onclick=()=>advance(1)
+ function layout(){
+ const top=side.getBoundingClientRect().top
+ const height=Math.max(145,innerHeight-Math.max(4,top)-112)
+ side.style.setProperty('--usable',height+'px')
+ stage.style.setProperty('--sceneHeight',Math.min(innerHeight*.47,Math.max(185,innerHeight-Math.max(stage.getBoundingClientRect().top,4)-110))+'px')
+ const max=panel.scrollHeight-panel.clientHeight
+ pager.hidden=max<4;previous.disabled=panel.scrollTop<2;next.disabled=panel.scrollTop>=max-2
+ position.textContent=max<4?'':Math.min(100,Math.round(100*panel.scrollTop/max))+' %'
+ }
+ function select(key){
+ for(const node of panel.children)node.classList.toggle('inactiveGroup',node.dataset.desk!==key)
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.key===key))
+ panel.scrollTop=0;layout()
+ }
+ for(const [key,label] of [['work','Дослід'],['view','Вигляд'],['help','Підказки']]){
+ if(!groups[key].length)continue
+ const b=document.createElement('button');b.textContent=label;b.dataset.key=key;b.onclick=()=>select(key);nav.append(b)
+ }
+ select('work');addEventListener('resize',layout);panel.addEventListener('scroll',layout)
+ new ResizeObserver(layout).observe(panel)
+ for(const node of panel.children)new ResizeObserver(layout).observe(node)
+ addEventListener('load',layout)
+})()
+</script></html>

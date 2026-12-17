@@ -5,13 +5,13 @@
 <style>#stage{height:clamp(320px,44vh,540px)}#tabs button{font-size:16px;padding:9px 12px}#scroll table{min-width:640px!important}#scroll th:first-child{width:23%}#scroll td:first-child{font-weight:600;font-size:16px}#scroll input:disabled{background:none}#controls footer{margin:10px 0}#plot{margin:auto}#stage svg{touch-action:pan-y}#stage.large{height:68vh}#stage canvas{cursor:grab}#stage svg{cursor:pointer}@media(max-width:600px){#stage{height:235px}#tabs button{font-size:14px}} #scroll table{min-width:910px!important}</style><style>
 [hidden]{display:none!important}#stage{height:clamp(270px,37vh,480px);margin:10px 0;position:relative}#stage svg{width:100%;height:100%}#reads{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#reads b{background:#162f50;color:#9bffdf;border-radius:10px;padding:8px 13px;font-size:20px;font-variant-numeric:tabular-nums}#status{background:#fff0cf;color:#77460b;padding:9px;border-radius:10px;margin:8px 0}#status.ok{background:#d8f8ec;color:#005d45}#formula{background:#f1f6fc;padding:10px;border-left:4px solid #2c69d1;margin-top:12px}#actions button{flex:auto}#controls label{display:block;font-weight:600;margin-top:10px}#controls input{margin:5px 0;height:25px}#controls output{color:#1956b8}#scroll{overflow:auto}table{table-layout:fixed}td,td:first-child{width:auto}th{font-size:16px}td:first-child,th:first-child{width:13%}td input.bad{outline:2px solid #c34826}#msg{color:#174997;padding:7px}dialog{width:min(1100px,97%);max-width:98%;max-height:94vh;background:#e9eef6;padding:9px}dialog footer{position:sticky;top:0;background:white;padding:8px;border-radius:10px}dialog img{aspect-ratio:595/842;width:100%;display:block;margin:10px 0}#pages{overflow:auto}#pages img:first-child{aspect-ratio:595/779}#pages.big img{width:150%}textarea{display:block;width:100%;font:inherit;background:#f5f8fc;border:1px solid #c7d4e8;border-radius:9px;padding:10px;resize:vertical;margin:6px 0 12px}details summary{font-weight:bold;cursor:pointer;padding:10px 0;color:#174e9a}#notes label{font-weight:600}#pad{width:100%;aspect-ratio:3;background:linear-gradient(#dfe8f3 1px,transparent 1px),linear-gradient(90deg,#dfe8f3 1px,transparent 1px);background-size:20px 20px;border:1px solid #aac1dc;margin-top:10px}#hint{margin:8px 0}#caption{font-weight:600;color:#315779}#printout{display:none}#stage.large{height:62vh}#topbar{margin-bottom:8px}#topbar button{font-size:16px}#toolbar button{padding:9px 12px}aside{font-size:17px}#unit{font-size:16px;color:#425e80}#feedback{font-size:16px;margin-top:7px}#guide{background:#f0f5fc;border-radius:12px;margin:10px 0;padding:6px 12px}#guide p{margin:8px 0}body{font-family:system-ui,sans-serif}#stamp{font-size:14px;letter-spacing:.07em}#paper{background:white} @media(max-width:650px){nav button,footer button,header button{font-size:15px;padding:9px 8px}#stage{height:258px}#reads b{font-size:16px}#topbar button{font-size:14px}#toolbar b{width:100%}}@media print{body{background:white;padding:0;font-size:12px}header button,nav,main,section,dialog{display:none!important}#printout{display:block;white-space:pre-wrap}#printout img{width:100%}header{border:none}h1{font-size:20px}}
 </style>
-<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#9" aria-label="До каталогу робіт за 9 клас"><span aria-hidden="true">‹</span> 9 клас</a><div style="margin-right:auto;max-width:900px"><small id=stamp>ФІЗИКА • 9 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 2</small><h1>Визначення електрохімічного еквівалента речовини</h1></div><footer id=topbar><button class=on id="openLabAim" aria-haspopup="dialog">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="report()">Друк звіту</button><button onclick="if(confirm('Очистити досліди й записи цієї роботи?'))location.reload()">↻ Спочатку</button></footer></header>
+<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#9" aria-label="До каталогу робіт за 9 клас"><span aria-hidden="true">‹</span> 9 клас</a><div style="margin-right:auto;max-width:900px"><small id=stamp>ФІЗИКА 3D 3.0 • 9 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 2</small><h1>Визначення електрохімічного еквівалента речовини</h1></div><footer id=topbar><button class=on id="openLabAim" aria-haspopup="dialog">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="report()">Друк звіту</button><button onclick="if(confirm('Очистити досліди й записи цієї роботи?'))location.reload()">↻ Спочатку</button></footer></header>
 <dialog id="labAim" aria-labelledby="labAimTitle"><h2 id="labAimTitle">Мета й обладнання</h2><p>Визначити масу міді, яка осідає на катоді при проходженні одиничного електричного заряду.</p><h3>Обладнання</h3><ul class="deckSteps"><li>Розчин купрум(ІІ) сульфату й електроди</li><li>терези</li><li>джерело, ключ, реостат і амперметр</li><li>секундомір</li></ul><form method="dialog"><button class="on">До досліду</button></form></dialog>
 <nav id=tabs></nav>
 <main><article><footer id=toolbar><b style="margin-right:auto">Установка</b><button id=leftBtn onclick="view(yaw-.32)">↶</button><button id=homeBtn onclick="view(0)">Огляд</button><button id=rightBtn onclick="view(yaw+.32)">↷</button><button onclick="stage.classList.toggle('large')">Масштаб ±</button><button id=pauseBtn disabled onclick="pauseRun()" >Пауза</button></footer><div id=stage></div><div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;font-weight:650;margin-bottom:7px"><span style="color:#b52b21"><b>━</b> Анод (+)</span><span style="color:#174885"><b>━</b> Катод (−)</span></div><div id=reads></div><footer id=actions></footer><div id=status role=status></div></article>
 <aside><h2>Хід роботи</h2><div id=hint></div><div id=controls></div><div id=formula></div><details id=guide><summary>Мета й умови моделі</summary><p id=aim></p></details><footer><button id=next class=on onclick="choose(idx+1)">Далі →</button><button onclick="repeat()">↻ Повторити</button></footer></aside></main>
-<section><footer><h2 id=tableTitle>Результати вимірювань</h2><button onclick="check(false)">Перевірити рядок</button><button class=on onclick="check(true)">Перевірити все</button></footer><div id=msg role=status></div><div id=scroll><table><thead id=headings></thead><tbody id=rows></tbody></table></div><div id=unit>Десяткові дроби можна записувати через кому або крапку. Результати обчислень округлюйте до сотих. Якщо для величини вказано іншу точність, дотримуйтеся її.</div></section>
-<section><footer><h2>Звіт про роботу</h2><button id="deckQuestions" aria-haspopup="dialog">Запитання й завдання</button></footer><div id=notes></div><details><summary>Креслення та схеми</summary><footer><button onclick="undo()">Скасувати штрих</button><button onclick="addSketch()">Зберегти рисунок</button></footer><canvas id=pad width=1500 height=500></canvas><div id=sketches></div></details><p id=feedback>Записи зберігаються, доки сторінка відкрита. Для збереження результатів виберіть «Друк звіту» й друк у PDF.</p></section><div id=printout></div>
+<section><footer><h2 id=tableTitle>Результати вимірювань</h2></footer><div id=msg role=status></div><div id=scroll><table><thead id=headings></thead><tbody id=rows></tbody></table></div><div id=unit>Десяткові дроби можна записувати через кому або крапку. Результати обчислень округлюйте до сотих. Якщо для величини вказано іншу точність, дотримуйтеся її.</div></section>
+<section><footer><h2>Звіт про роботу</h2></footer><div id=notes></div><details><summary>Креслення та схеми</summary><footer><button onclick="undo()">Скасувати штрих</button><button onclick="addSketch()">Зберегти рисунок</button></footer><canvas id=pad width=1500 height=500></canvas><div id=sketches></div></details><p id=feedback>Записи зберігаються, доки сторінка відкрита. Для збереження результатів виберіть «Друк звіту» й друк у PDF.</p></section><div id=printout></div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -96,7 +96,10 @@ if(window.THREE)installLabCanvasFallback(THREE)</script><script>
 const lessonProjectionClock = (() => {
   const frames = new Map();
   let nextId = 0, started = null, offset = 0;
-  const now = () => (started ?? performance.now()) - offset;
+  let rate=1, anchorReal=0, anchorModel=0;
+  const elapsed=()=>(started ?? performance.now())-offset;
+  const now=()=>anchorModel+(elapsed()-anchorReal)*rate;
+  function setRate(next){const t=elapsed();anchorModel+=(t-anchorReal)*rate;anchorReal=t;rate=next;}
   function schedule(id, entry) {
     entry.handle = requestAnimationFrame(() => {
       entry.handle = null;
@@ -128,7 +131,7 @@ const lessonProjectionClock = (() => {
       if (entry.handle === null) schedule(id, entry);
     }
   }
-  return { now, request, cancel, pause, resume };
+  return { now, request, cancel, pause, resume, setRate };
 })();
 </script>
 <script>const hot9=0xc52d22,cold9=0x174885,p9=0x00826c,m9=0x793aba
@@ -153,7 +156,7 @@ function setActive(j){active=j;[...rows.rows].forEach((r,q)=>r.className=q===j?'
 function invalidate(){msg.textContent='';if($('plot'))$('plot').replaceChildren();if(rows.rows[idx]){let row=rows.rows[idx];row.cells[0].textContent=tabsList[idx];row.querySelectorAll('input').forEach(a=>{a.className='';a.value=''})}}
 function table(){headings.replaceChildren();rows.replaceChildren();let tr=headings.insertRow();for(let t of ['Дослід',...columns]){let th=document.createElement('th');th.textContent=t;tr.append(th)}rows.parentNode.style.minWidth=Math.max(540,columns.length*113+160)+'px'
 tabsList.forEach((n,j)=>{let r=rows.insertRow();r.insertCell().textContent=n;columns.forEach((s,k)=>{let a=document.createElement('input');a.inputMode=word(j,k)?'text':'decimal';if(skip(j,k)){a.disabled=true;a.placeholder='—'};a.setAttribute('aria-label',n+' · '+s);a.onfocus=()=>setActive(j);a.oninput=()=>{if($('plot'))$('plot').replaceChildren();a.className='';msg.textContent='';r.cells[0].textContent=n};r.insertCell().append(a)})})}
-function check(all){let err='';[...rows.rows].forEach((r,j)=>{if(!all&&active!==j)return;let ans=key(j);if(!ans){err||=tabsList[j]+' — '+requirement(j);return}let ok=true;r.querySelectorAll('input').forEach((a,k)=>{let s=a.value.trim().replace(',','.'),v=ans[k],valid=v==null||s!==''&&(typeof v==='string'?v.toLowerCase().split('|').includes(s.toLowerCase()):Number.isFinite(+s)&&Math.abs(+s-v)<=tolerance(j,k));a.className=valid?'':'bad';if(!valid){ok=false;err||=tabsList[j]+' — перевірте «'+columns[k]+'».'}});r.cells[0].textContent=tabsList[j]+(ok?' ✓':'')});msg.textContent=err||(all?'✓ Усі результати правильні.':'✓ Рядок заповнено правильно.')}
+function check(all){let err='';[...rows.rows].forEach((r,j)=>{if(!all&&active!==j)return;let ans=key(j);if(!ans){err||=tabsList[j]+' — '+requirement(j);return}let ok=true;r.querySelectorAll('input').forEach((a,k)=>{let s=a.value.trim().replace(/^[−–]/,'-').replace(',','.'),v=ans[k],valid=v==null||s!==''&&(typeof v==='string'?v.toLowerCase().split('|').includes(s.toLowerCase()):Number.isFinite(+s)&&Math.abs(+s-v)<=tolerance(j,k));a.className=valid?'':'bad';if(!valid){ok=false;err||=tabsList[j]+' — перевірте «'+columns[k]+'».'}});r.cells[0].textContent=tabsList[j]+(ok?' ✓':'')});msg.textContent=err||(all?'✓ Усі результати правильні.':'✓ Рядок заповнено правильно.')}
 function choose(j){drag=null;if(lab===0)release();stop();idx=j;setActive(j);[...tabs.children].forEach((b,t)=>b.className=t===j?'on':'');next.hidden=j===tabsList.length-1;msg.textContent='';actions.replaceChildren();controls.replaceChildren();setup();hint.append(" Торкніться катода або натискайте кнопки за порядком. Товщину осаду збільшено.");update()}
 function repeat(){models[idx]=structuredClone(defaults[idx]);invalidate();choose(idx)}
 function init(){configure();defaults=structuredClone(models);table();tabsList.forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>choose(j);tabs.append(b)})
@@ -172,7 +175,7 @@ const skip=(j,k)=>lab===0&&(j<2&&k===1||j>=2&&j<9&&!k)||lab===5&&j<8&&k===1||lab
 const tolerance=(j,k)=>lab===3?.000051:lab===2&&k===5?.00051:lab===7?.006:.005001
 function options(names,fn){let f=document.createElement('footer');controls.append(f);names.forEach((n,j)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>fn(j);f.append(b)})}
 function addons(){if(![1,3,7].includes(lab))return;let box=document.createElement('div'),b=document.createElement('button');box.id='plot';box.style.maxWidth='780px';unit.after(b,box);b.textContent=lab===7?'Обчислити середнє за таблицею':'Побудувати графік за таблицею'
-b.onclick=()=>{let pts=[...rows.rows].map(r=>[...r.querySelectorAll('input')].map(a=>a.value.trim()===''?NaN:Number(a.value.replace(',','.'))));if(lab===3)pts=pts.filter(t=>t.every(Number.isFinite));if(lab===3&&pts.length<7){box.textContent='Потрібні щонайменше сім пар вимірювань.';return}if(pts.flat().some(v=>!isFinite(v)||v<0)){box.textContent='Заповніть числові поля таблиці.';return}
+b.onclick=()=>{let pts=[...rows.rows].map(r=>[...r.querySelectorAll('input')].map(a=>a.value.trim()===''?NaN:Number(a.value.replace(/^[−–]/,'-').replace(',','.'))));if(lab===3)pts=pts.filter(t=>t.every(Number.isFinite));if(lab===3&&pts.length<7){box.textContent='Потрібні щонайменше сім пар вимірювань.';return}if(pts.flat().some(v=>!isFinite(v)||v<0)){box.textContent='Заповніть числові поля таблиці.';return}
 if(lab===7){box.textContent='Середнє значення n ≈ '+fmt(+(pts.reduce((a,b)=>a+b[2],0)/3).toFixed(3));return}
 pts.sort((a,b)=>a[0]-b[0]);let xmax=Math.max(...pts.map(a=>a[0]),lab===1?80:.8),ymax=Math.max(...pts.map(a=>a[1]),lab===1?14:.3)*1.08
 let X=x=>76+x*568/xmax,Y=y=>320-y*272/ymax,svg='<svg viewBox="0 0 730 390" font-size="16" fill="#15345b">'
@@ -408,8 +411,8 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
 </dialog>
 <script>
 (() => {
-  const slides = ["<div class=\"deckSplit deckHero\"><div><h2>Визначення електрохімічного еквівалента речовини</h2><p>Визначити масу міді, яка осідає на катоді при проходженні одиничного електричного заряду.</p></div><img class=\"deckModel\" src=\"data:image/webp;base64,UklGRhoiAABXRUJQVlA4IA4iAACwvACdASpZAx0BPj0ejUUiIaERGTyYIAPEs7d8BVoFbMTwe9eqd/9sX9XjCbsX/3MTH84pkU/eozX8P/LflJ/ZPgc5b8ovQvj75TsZrt/995lfMn+n/sP5X/Nz/Sf8r/Fe6v9BewB+qX+o+3T6Mej/+2/+H1C/y3+//9v/a+9h/pf3O903+A/bz3Bf6b/eutU/vnqQ/yb/Yest/3/27+Hb+1f8v/x/8v2h/+/2cHTf9af8t3G/5T8pevw9g+yPyZ3y/p/BH+UfdH89+aXxZ7Kfif5FfAL+Sfzb++fmZxKOf+YL6xfSv+D/h/Yp+M/0/op81vuAfqx/jvzP/rHQWfcP+d7A38g/uP/T/xP909zD/j/1no5+rf/f/ofgP/m39s/5P9+7THopftgIdH6emmbKklG5tmheNtwp8TewAy2zAQOJiwxifCPu6bcuZFbjMDPy87SjdDBeU3qztDZe5LwBY9p3u9KAQiblGWL5nEkYG/Qnptl5TQwvMCEcKH5ikERgLBMco5wLVr912Fq+qMu6Pqho9KVYDWQks616V69mnNSt1/bS3O0DoEV+iNqS+mzOsBXXz7owGjkPKkQ2ACT+PQXVTdD6r/VFSMPi7+eg9dQmC6XaqsXplMbe3nLfZxxloBNZioVgEi9XYKuLWQBeAHL3V+p4WfjXaM2UdiE+T+rDob3TMqbyl0Ws7A+KjDcf6rZdPfuSjKLHU6sOXzZiQoxb+cCn2I9e0L0OLtZy4JxrNXSPFpV2DwfaQgWevHqvo0rmEJqO37A1mcuqsLF00LzuI4D9S/Sf/FSMrPFtgTpmt1938q1Xxfy1d5oO11bEZr2hlzxKQ3K1RcPIifdCT8cS7dnBUFHlpC/C/HO2dO9Yxe2O6UL1lEhOI53HisEKgbFXnr6agTCmjcnThkRdqaVmKpbyD4zJUYGooBo0/XptAJFcdW7SiV5YCIaMfHl7eNLyW/zmEBzeQS8wcmEaecQW1c0P7BUF81k11RVrHjeluEucben51HDzAxCpL5QdPSokzrCX4JVGceI6dGtgsxFp2dxDWkO3t4JLTU2dEUpJfJFCi8mBQj77D7chEzwyOoC/fL1BU+PBXQRerO4Yo4dTz3e6LGVAzAfvDv41koX8gXUxytM1+Uk4SDlAmpCvaXcVEQrt6CFpMBH3Eb6WZ6JxOcmSPBomlmDrP7xuq8eYt1VvHQfnnP/u/g5StrjyPBH9nzzYK79NyoklLGu+tmtC6jmBRB+Erlkl8hxttnnQ6h7nkseYX4NjhH7+CW21VMQj9xQ+bu7rdyW9xVhobEpPTfOJLxnuiGsPbeY3mBmqkTtMS9r0u042o6nRb0MdKsElCO8bZ1SSSiQTpUmwj2hK9ab0vtecP3eIaaOeC8UpVhABv9Ku48JEH9ByJNPobpWPHaGz3iR+CSL75KqhzutWaEKiBCqCOr4Us1DPodAIFq17AwXmBNvXFGbCV03x4b5DlrBNlRkTN3PyX2ByPv+2Dn48ZWyGcdo8bHT8ieghnCsX0yLH2vCZBjfWs/muDNDAYssJIxIOfftLlElX9f3MUuZBoGHbUX2ulSl5/WnCRsu7qAxOHHipq5fl+lEWKzC364lEtMFDJrKPPwO3lyS5cTM3JS8OmEHtw4JdH8YPUiwlt0qi+ACJXDzs/wMvOgpMg3EuovPKaSeZcWv2ypoesoDuTx+kpSBUbgC7os9H4ZHi39kee8zgXIMdZWI+b8Guf73J0GRHwBqAerieQ+pWHfiPI0aP6D47dcSX7XCvzFIi8/N0yMSuChsHW6KFg3euArWsgNMJ6DYmkZL1/Xb/QXZONvG0MJcqLUGN3ARoVoW/uKaBXnO/Y2htEUvX1/SKqBNk4acSIwkkHL6boZZ68tJoftechyF+A7Qy3zTHNXSkmOtj8PrmUjUAsllCvBx8TumMx3L7lymfv+zzkbbUhGh4PNhZ539fTyGtRSbDM2mf3O+8pHVsRmvaHxkpHVsRmvacuOwwwfR9h98bZOOGSxCmzqkko2IgQwAA/v7dWAQqsggnAGlHzIyVH9ELxf6Z0Kw7WUHQWGb4tGqHcGwF4Wh7dToPT3wgekSwK8W4xSd3QBcAKdUcj0Jt6RkA6MmGdCPKxpwDZsib8gjb6hE7pKpkWs7y8X0BDvkVbxGKzrDy6+Uj3JInWHqdUb0IuMnjMwG4CrnIMYiRLHgNYfl8A8Wi1bOKfhs8RYMJSTJaX6znalvjnxpn1LXxbhqFYJk93AAAU5dYNRt36pJZRIS1kUoFivHc63hGUw4wBmT16JcSmfXms27V+A8cfr2RpVMphWua/tCgUfuqScLOQjPR1hxy82tYDzXN+UDjKSNsG35LMrvCbMWGAGEK4EZMtq8HqgvfK+E5MgKRf6zgBmA235GcP1rf0SarXnt1MSqY+sOcVm17CQ95SQxg/8b/6xBI0QnOCv5CBIf6lFiD3BHNsTGWTXSS2exJhiNy7MRDeO2g6X9Y/I0ScNnLh+2X9rE8KQAACCo8wM0nW3AdZGBwiI/1MOlEtrMANKTqG0ip3a/RyA+l7pkQEDTIRlQhHRXx4Zet3cgMM6M2l20oXF/2MeoN2kSDUfhLe9cpbqHxG20XF8aPy+NFZyM5jXRsf3BB6g1XMCSjvIb6xYF+DsJAqzfSVeodOxH3tsWXtblI0vTK6jPi1C2NioP1LegIkFKRmf19SX1a2f1U9CNKlp2N/2YTO9yAcR9bvbxjFWTJYjytqRfM+Qj2bf706Rm1O7JUtoV6uZLgwj517FoRitP/XcD4G+21PqKmUtSDcz2bBpBUusBuZAE+5qplYQXuW6JSeqxIoR7oRTH/f+FFK5nn8dhxDnkT2qgyo5FHsuyAHb30Xi7mq7OG28lfXRJPxB03fvZ4vy3SiMLPCApPb/Q4QMGhLEaVhj95Da9XVPGcLV7a8+fPeNaTR3y5uHSaaMh51wBU+18Q1EkkJZvPbjeY/TOys3EZCfmN6Oz+RA1Aya/Mok//Lm04A9aYmh2RF/I9X1/90AeBMDf7he2V8jfu8Rb3YRP0AzQpGt8FH3YDZyTlaqwxOPA1V0EWWAoUKxNOZ+55ZsJT7H+VoiK3PyVSY2/rG/MDe1PZjQ7ey6Qw0KA/rr/T4bV9S6wvkmVON/xP8vPFpK8TzUh/T7Ii4k1hARyIVju44zHuAoiFnlKUTSlFEw0yUj+CsAaJACbNP+SwCBAWTiMhx1pI6yurU44kFFyza/uTYFknrf5HrZUKfTfGaX5sallLpAmLDd2Df0phXtHL0OtCb1BaiYU01WyG+2YUZDMzgMQ+/ID0Q7kUdgi+gOq1Pz7mAfP2mdU075j7SEq3dEuDx5deaB//mnZ5d4EogssLh3ezm8vScjjVHRSdf0ol+XUNuQThEamDE02A/0LdQTPY0QVSPIkZH21LGKeTEhOw9CI+3NaCSN6m0mjH4jNph3CH9dzwtLqAumUHbA8ZSCeaTvtVEoXT1PKt+2LVtN7Yh9egPKX6nruDkzufoie0Lv2k5+u++P/1vZFRyHI8/n4kGGg+ZEqdrMUfZ8ynn1xYWJqYn6x0WzL0VWeVCRgpqNrzJmjf3HzJCGDvHL8FIZf9v4FjFR4uZsN/fhgx7HYNoDiHqRc/owtbVf2oFhoW57MKGM3lILauI7nhZHZNVRlfDz/7bQMeW08Ym1ZBibBNE8c8K+pyo+TcSycXgBqNj2qFGlvS7fz0AVpjY02YgfHui5dTxvkiZMaRKjfu7MzpqHbm3Aa+K/9uSkuHrHGs2r+Zw5sNTRIiu46ZcmGxZIjgO6lYRsHAdde66AWJgxBWA29ImOP5hIKUtUiZfnH+jjfeW/7F7dsT18PZ/oTYOX5NiS8DSEQywVbfhurKXxLcMi1Wm9MnCnqBp22CF0CikApQcWksByeqYn8AK0ijleIXjz6jiRJAATivLZF5t/HvmsdhBUM+ktdkATE4iSVf5IEBcxvVxuYYDLA8em0Gebktc7EWhxgFdd6JGvbLFi7qOt+6iqm3z0X8mnlV5T/lORaze+nOKt9/NDaJOHbcgkcQooglgPo9X8PeQGIWcUrygO3S/NaaIix8jIEt+08gRsblGgpEFJw5C2FWY1dZdNB1zIMAE9c1FR3wFk8z4YI594asMA73rf5mLc6lcshcCWi5/lGvVDcsE+C5qyOR5HkCcWqYNpHj9JtMjODXr8tFIUjER1EQIHB5IwaAo6uPBSRKd8LUS7EOwwuiaH57R9LIuJf7RPKdO4u46mBld62t5mdbaggrG0Y9gYX3lFB/vLe71GI91U9NNgGyIZUsRSJvrIDBXT6BSLeJYsTb2+zl4Vv/ZOThB+EDqHiA+C+0y6/cPNZ0LG74x0Rj5BcfOWqCNCIwKe6ld0vDnsVEyRc08TyCcb/7MIlFWObEi6Rvv3AH4iRbzUR90KR4b9ULPEGdvrfVku1g+N/j70P2kUrbvYvS5uEAJxDpzdTYTyOCu0Cv/Xt+wxkMLPZhJ1/wXHkA9Me/L/fosu21RXeKIt/8Z45VpKdeWUAUqDVtYOxzTkl0I+iPr923YKrXIdRED+wpz1YCqYriLb6JZdXT1Frn1kfn04zsnLszvGv7OxVAHVn9KnYgQl3o199V3WCUTOdzqSG7Jwlzj/YTbNYhm3JxkMIdB639vIhXGnd0jx2VQe1Akidw1njr9HQ7hfEELXVtVWHAYyHUL/Wo00zf4Pg7WgWNWzWjv66FFLTt/IQN9qG/1RY79ShbqROEN/tRC2rjuAEpIGfI7Wa7xsf9vuce/gtrizhoE/mPfug+VHGzz0ZAg10Wjhtz07yjKGoapTlVYGn5J+7tRZqjXx8aM3U+zy740Sksr2JtRvdZ5BDEiQGAiJxiSrEcWTV4ZONpGNxz9sxmlNb+FDn3E5lIouk88D5m81xUQpXuNJ7tzVPhrqM2YMQ9pPhV98QYEFTfpOYI17qWXffV+iGKFVPAuKt7rPIBPmzUWX8dEW/YwrFrFBEeCQOtnYEoaiuhPetYGfAyRWPxJBQhhHXpmK9R5odf76TF2eM+UpizLc/+aYlc+iVsD6ZwUwqYVhucvucoVdErphdMINCPcwKJxlZxpToe88I8f0aQXh8oqeOMrZpTjvDeQ4pAKEPpvd3KyISSlijm9EI8xvSp9ScbndfUgG/7QXkLfm3aayTfbcvwAy02BCErwZQvTiXLaHKcviQSaacJ3Xs8I8gABgYPKCVWO/oxXy8+WMhLWqkV6dcTO8gLvk0LVDF876Z+Uk50OKbZVVn1T08tEWP1qQ425+3IJmgcvVYp6xY5gW9FhaD22AwVTxP7aBDqWhEzadBFGiGbgQ6lC2oCeAj/qnZAWu2RVz7B+PKX0kM8N8cQ7j3qvSozWQSG8aXzvns1ukw5Z/6kJRt+8gh6jB/qVVCu19fS9m/2EdOeyPxIoJvUp8gOYB5zU/nfVrRjWwPHE/bI7spNrrJRgfeticmk1d7g/P3VFII16gDQip+j7C9eH8VFkPitWfWjbfzfALr8+OHkrXyuoosF/xadIG64KQPQf7ya6EHFXSPpc9ECEb/D68rrXwUmsGu54qodgpaiowfeApvFvwahnB5Gdxrs+6zpqI+DAzUuWcsm7k3M/B76lB5K9n7eQ5zl1eDJdsAjKqCb/rIsVJ7CM13LDPWX5HyFMfy+GLSP2o8pLiMC+w3jmE0qy5jqLsDXXZ/lX+eZHAltLEsqPspnQfloPwq7ldOXo9jrZGh/r5WMHLHewhdTzcEgjmv6k5Rw9JKFRIcD+fQHGs17aYUKH72MbuY2VDkPxK3oLplrrzSFml6i2oudkRaPOHuqRiL/SEDarUmnUpCv1jZKrVNvp4cuycqGx/kupan+nA31/P7F8JcWfF+IAIvs0l4zlS/AvEfaW9e/VqzKKpnLDX6yZ5naBkBKSfGQ7ngmkybcKxvE69dAq/Wx1b2qySL8TAtS1fxT58e6jHcLzCaK+qqRXGxZhg3ag+JBIhuQh21kWVg6zT+DRnEd4zPNiuQOj/wj6/NWYt1Ykg5eUoHiFKFcXSxMbf4Y8CMVq3zrqJkwWbTGrSElBoWDAVA1r2diYPjr5g7o3wKu3O8Pz4hHifk/RuIwE83cpvMZRXH1ZU7b0vGPNIj5lrLTV9Xz/kwncH658SNEmT5VapyQjNcghk46cWDjw2QZwAUsFfaZ/dtouxvgTsiRhRC+FQ2gASxepkWVdqiGbT3MorfTrFZfZccA9FForRrKPftm2R23HtZyN/gar41byfpM+zrnO2wlKbjxWFTSczrzH6+Xj3hrrGSCTzpD88lQNXrpAI6OgFHCIlMzmYahVYLBGrVoqlAPfI8nvFY4KSHNi1HxlQR/0KuRLlrYp/PBMBm82wStkSpLVHzHJYaiuNfj0P9/qLh4942n0J0zDJine9a3YWI7yLFppbb5IGXPxIFL+NIM+jNRFuMpIm2ICVxWpzTRxvgOshIJ7Tjd2yBoe5Qm6BpoPjCx4LyC7MFVm93ab1t7BPEEun9hYcC7oNye1Ubf7LqJG7mStTet8TviPaCRD2moTkLzCvT3zv7Z4Wc11bv1gHX3rxZZwBofwnLXuG7uwxFnT0lVOMwoQBUXxwXygFMykYOaEB5QWxyAGcCNhwhVs2o7uyJp/6jN8UGcgK5ACyKKudlZraAC9sMJ7fgHTvNDo34+JFn5OSlUw+p2arOBeuOZg8uyOdmlKRbLFaT8wpBF9XyyozzvMUcm9eJEUHggMceeds5YnIH0XB3A2KxUZv0LVP0pwh7yTlnhBtVd8YGOz4Xwo4khPDQ77uG4N01bVlklN30KablefPKYv7dF7+IQSWKUVsd2btkf2VDU2Pcfc8W4++sei59cfbD7CLVyP8dY5vAFgmCgwNEFg+MT7IH+psXqY+vfoPqpvnwEjTx3aB4DwJAqTDUPIwsnGv1Ow5I2zaywjEaWbRGPROIX67RswthGbok7BOnrMM6AG1ZRu3n6N//5Ym1mIwVu0Eq/7BnQ6INbrNYtV5I91CgRwEcvAHWqX9lS37ioliIWeq2J1RjTk272Y2gjGbHPhLxwbBS2F8LbznSUI8P1fj2AemiyH/LApLziBCNiKBgjNaor833dkD+ZpRGLGgUI34CDQRh9g7wGFnnFz+pXNLNo8yX0g0MSSY6vXfbmwiDUCHTlDyaKAHZEe9mGwSQLHx8ntTMFWO5UYN3IZH4Se15UvBwZTEJUGsmyYJLQwuSXgAfhLCQ/hY+pkChgLolF1TxT2httYbH1/kr8Uuq1AGsdzZxu7g9s2bUv09Ujufc49N19OrX2/FP9ZYB29wnLnl1ChIQwCdx0nx+ctxShljh9budHYijbB9i720M6PB7YYpmAoyzj8/SzvT+1zwBJ05vlb7wVdeuMFUTnNBc9HMc+pj9gJot/kAf6x66nAoYdfy+0oboI5TXsTYxxopS2/2UEhXeMzxJkM7BOzVP0JvCoTzwWf6GnImdjBi03ErK7ghKd0pJTc/Wf3cVzJEl0ZoGUKmXTT0YGrRHfh6uSgUDlRwD/CTgeZQTRq5CKWCRSeQ2eWRn6MhQ7XUKgvG+hXcktwQmmls9LX6UkhA8ekSoJWLfr6uDoPCqehwazgG5EqCVqiD8F+vg8VxNZ6tP5sL0owBvPbp9qq7c+gl4mI0qRUjcAckun49/TRyWail6gxXP6PZV8WuMwrssrUV3KqkgGg+pyJvI65g4qocE3LhjLgfgSgzRB65z5qFIdOME9dxoUYfPiQ9r/nKua12EfLF3w53qeKxwKf+HF4CIqPT8LyZj7X1ZeZsmyQ3EAaekr6EZpZbTmg7PWhnIBkMtyHYlsIHM7oD1LKuaCJoOAKSS6XS3sI/mRtpNbE9skzqIhQ9BcG+IZFrucJjaZeKvo21cVZTcVGzZ7dGIqZtRfNCLlitQIQ5YVF+J/pEPzzTXf3YrP6MC0EOE8Jc1xoWPJEhddpfATRoldxnLi1b9pYanE87A8VicsSpPfK+m7FSm2YqueTrKR0EQ+uEncIiyPSSMwMbdx6ay3PR3zj785HYt7z7UjixI5cmKp1CJ+uos15m/zqHlBLo0qBoqoKc3buoH/K1aNcUFgfhMtceeOa8YQta8CZNExf695cP/8pCy1uMBYUF6CKBaxi1G0bpjGz85azP1XZgMkTyyFweGPG6tDmOoqxBnA6GLBAISTJQCggafc6me23KlJVRi9bWbT0/h2TqWTAB/65jRDnKfzZsqoxd8QDJnkcWnMSCLo4X3/g1Oup2LgRXs93/7c/xHtnJxcsmUulTWvMijEdVqx1KpPXZOsBfeOwSXnd3cMwGR3ZgZrdINZAdERbBR9K8Fm170ZfieydC1bvNVYCyavf/CJLAEp9A1pfEjWWcZIl2akWc5JhEbcwCgryXomhgwL90oty1jMOLA0bUVU9SyjFMj0FHzAJ8KgprxxXZvkIMa0lKGznWKcHE9O8qmBKz7IZJQEY8hTmbUySZQ1U3GHFet6xSJXCmocG/W027kPQGZPrzFoQhflzntuB1jPpriPWvShVg0DBuX8lf1T9oHTc61FmcuPM9RjGpMX9PO08foIJwk0FsFcKHHbwNl3UQZ6E84Mwf54L40N/qGyUB/TeEQvlekiivlYayC3Wyt1mAgbrvXxJ0nwmeKexLRLeWMq443nH9q4RGe0VgjWqxdg6Opr1Y3UNe+6vjeZ4oezd6j7feiJ4C+F872Wx8+EheKpBbRuP1MUB0VbD02ESi4jk2jnwbUzqisjwv9QplID3eFDUrAy0XK8ii1GXEHbS2oFH8ersIh0p1O9838mlAnKS5LnUTg6k/9Kc+eveRok/qn9a6KU+OjhOYWnUAtWFy7tC6BlNA/Bisk88QK+9pgZiE5q6bqwYlWJ0GiouJ6hM09/YPsDbLrQ7RRQEvjVQbQ0Utgt2gFR3fHZrPDYs311UnoGuqfFG4uTD6vBZYIsvlLUumoxB2OC6BHkRGl0ucbu0JGO/gPlM129jMVFT/fAVcRweEti2mPtW9AMxjZkADQoi101sS+jPY8b0puBReKuvSBw+gyd/E9ZWuqYoPfJJi3dZal9jGc6ji4cuBU/PJhTXEtWvOcrJx0xnyUFa13y+oAGP504HVIlzGtL9CD3reQie2TsMADKGa63zso/3rVer5VwAAN3NVylcf0YFNpFTIh1uRw2m6Br5nH9Kb4h5AhmU7K2MH5oFp62E7Zg9nylIwrRyBeVflzfoS7omoFlusKONhtMVQZBFr7p3CXj62fpgh6L4uxMrKaHn7h7gf07QnoDj3ma/itz/TKK/dlGNOdSLMASC7PhyxIQHM6CUNyJu/QxcWJ9mznzckiiiO+9cnFOUleEUkzTSfhaf40wJ485ioVsAklyqO8ujCY13SWrFl6uXgpquM5Q3E7lwHwP/p4AM/mkv9JNkl+TJ/jb3vi9Y/kpLB2Qh1hbg4p4fU1Xx6LYhHUP7rtzWSTEnCHqMPpTgJ4kq6L3iNBj6d8NOHO+E4AjxWumPQayn0F7wW2YY8UtALZQfd3EsRfBMaeOvFOyR+88b8o/BKOPXIiP9M06phS5T5uyNZz1EBMbWLD2nf3xyR9a7WHblBacWNNKCCT/HUjCelf+ARLt/rgDewwZFdm81zbeGAS/A9pqYkXbuhF3ca340u/ZoR3cNals8eyyFJfiGfwCvNbA4iQYgLZaCzMA6W4H0jVIb0PgrfthHycanDDJXvIwO012o/AYitsdMJU6XYyAhAJ3u8memAp9coYGW7U9LzrChCR2aS/2AS//ASmdHx/EgnwU8CJQhKz0ML6D1mo0QJa5yBbM8fnwBrutAcfSnJn/H0K72YNXtWO/rQCdgiL0WxEjS0qyiaa3AJJzLIOOrSSQ+ekS8JdAewWqG2fkN6IKWVjHvvrrS47urbINGuTE1PH+nU64/XMAMmVwqgrD0vcusywuHVwwfaX84pPJUo95jSfc2QbyPNTw2PXsPiHMafmdlfoX1gcQ7agOzrXwE++8jb1tsxAjatdWAxIShslcqCpmvDWKWRvriu1GkKMYDRtHVDboH68AN3O5XBhWc8+OP5e3WER+6uCtltRj2hoxHn3mLKaWqGpz0/jnnBDrBFlCYcPVE0QjMX99Oklva72xnQ0q8HhEqfAXeVJzldgtWQNetouf++KvEVE8k3+BT1IaAVEPDQ4RSHAC2y3xArgymFaLVsNvUnrHJBXK5XDE9gI9DTzmj9yJZUV1j6yn3t4+bMGo80jR9vfWcbZ1HOTpttJdARTRYifa6N+Euh9EyXws6rCBzAWFPYz9W/DLwgfbJoUFA4QZBC/8+ZJN4tH1LUbCdaSlN8eY7YGztYxFp+MmzSVMtcdZL57aWitNAOLg9ufeldg8sLYeNWsNBeUR+s4K/PC4yoUTqMPUZiyv30SElkw3V9I8Pf+mAT5Z0Czc5szeob4xd+wUXWdVM76CzGSobG8CiTEHVkssnvR7NGeodoSnschG9F9K6TV/bkE0l4hAThgxDe1PQ3tUhiSRvsZEWJT62wkwYgj0oraAcXxUbDz0mqjUXKbkzAAAAAAAAAACWkoutpZ2/E+NdXolz6gGo31UtrNLPGvfNTKx5+XVr3f2IPrnplxVgTN/UYX0kGmPwROypFCUL27tp6nMff+3wDQNkK33Me7WAV7SJKlIzvVRNusVkbeLFDcmUSWVhBHjVdf0o3DlbVelJOT3QHMQqwUX++D7EYS87/lQF00FnRpY04D1HHCgzNTf63E5YRPUov5etmw0k3ihz9pXeeG4oqAtub1gCjpZ9fbdK6A68K8+AwgrmZlheoiDAMba7klo7tqyrcRu0yPpRFG8ZCjIhNMr0LVVKnrOUtH2ygJd6gFZ7I1YDIUaLwx5buCiiHxXSR9x+lseUWIefJVrti2hhsu5TgR7LHaYCey9vSyU3Pc/l7dZK85aJdFTaaalwVkno3Hhd4bwxA6oFSCNm/mJPaVShysXImOMVGPT5pyxZ0qeNjxuPEz694sqvQBvkrXz2nOzjoLo+im/zAq2pnwNMF0NgkHzE+utF/G623hNeGXGDqKHZw5bTcukupcNMSKQUHko9SRJ0NIgGj6AfPxTAYY1feDBqyNHzRCLT9+ebKlTlEKAihVrArsjdWN5ynu9DGGEdw/6M6wi/m6U27x5y8KNTLeSa2DM3pHDDHUTWqh/TZPUgdSPqaX/wgyzwY49sJiFiOM5XOqY9AwhYroVyCRd2PhTEqTuOwqjPFJLZvwf3p2NVvILMX3ORgZX3s4eZQvEo1DC2jll3qbT+MYGOm9FbRePr9ZTegRvA0mdnx5Rj2XBjs2tNnXDEUYno5c90Uj1r+4mOkgZk2uI0QWW3MEB0pCBcKGESSghAyTgjMsKpOXR+d8zBx1umb4lN3xVBt7/1mKZYzzoQv7IOqzBCqF3203+JNkc5PaEF3WpSGo9GW37kaHxGOeN8Nep4xWhinSKxPj/OjP7Vf88L8jvAYHUPs3uqNedl0Y6bzEWdJO6UkKM2MaxECSTVT1plqa6Q9T5VLODyLt3rY27MZTxhFP9mPNvxjDLB4hpm6SQYGOeidscauB0+tYhHKSFCEHH/AAAc6qLzNtEtgEf71AAAAAAAAAAAAAAAAAAAAGOIeNZwgK4DJnwAAA=\" alt=\"Визначення електрохімічного еквівалента речовини\"></div>", "<h2>Мета й обладнання</h2><div class=\"deckSplit\"><p>Визначити масу міді, яка осідає на катоді при проходженні одиничного електричного заряду.</p><div class=\"deckCard\"><ul class=\"deckSteps\"><li>Розчин купрум(ІІ) сульфату й електроди</li><li>терези</li><li>джерело, ключ, реостат і амперметр</li><li>секундомір</li></ul></div></div>", "<h2>Хід роботи</h2><ol class=\"deckSteps\"><li>Позначте катод, обсушіть і зважте його.</li><li>Приєднайте катод до мінуса джерела. Занурте електроди, замкніть коло й відлічуйте час за сталої сили струму.</li><li>Розімкніть коло. Обсушіть і повторно зважте катод.</li></ol>", "<h2>Як пояснити спостереження?</h2><div class=\"deckCard deckCalc\"><p>Δm = m₂ − m₁</p><p>q = It</p><p>k = Δm/q</p></div><p>Для результату в мг/Кл переведіть приріст маси в міліграми, а час — у секунди.</p>", "<h2>Що записати в таблицю?</h2><div class=\"deckResults\"><table class=\"deckTable\"><thead><tr><th>I, А</th><th>t, с</th><th>m₁, г</th><th>m₂, г</th><th>Δm, мг</th><th>k, мг/Кл</th></tr></thead><tbody><tr><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr><tr><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr></tbody></table></div><p>Заносьте покази кожного досліду в окремий рядок таблиці в симуляції.</p>", "<h2>Обговорення результатів</h2><div class=\"deckCard\"><p>Порівняйте виміряний k з довідковим значенням для міді близько 0,33 мг/Кл. Як вплинула б крапля розчину на катоді при другому зважуванні?</p></div>", "<h2>Контрольні запитання</h2><ol class=\"deckSteps\"><li>Навіщо зважувати той самий електрод двічі?</li><li>Як зміниться маса осаду, якщо той самий струм проходитиме вдвічі довше?</li></ol>", "<h2>Творче завдання</h2><div class=\"deckCard\"><p>Сплануйте серію дослідів, щоб перевірити залежність маси осаду від часу. Яку величину слід підтримувати сталою?</p></div>"];
-  const names = ["9 клас · Лабораторна робота № 2", "Перед дослідом", "Експеримент", "Обчислення", "Вимірювання", "Висновок", "Перевірте себе", "Додаткова вправа"];
+  const slides = ["<h2>Хід роботи</h2><ol class=\"deckSteps\"><li>Позначте катод, обсушіть і зважте його.</li><li>Приєднайте катод до мінуса джерела. Занурте електроди, замкніть коло й відлічуйте час за сталої сили струму.</li><li>Розімкніть коло. Обсушіть і повторно зважте катод.</li></ol>", "<h2>Як пояснити спостереження?</h2><div class=\"deckCard deckCalc\"><p>Δm = m₂ − m₁</p><p>q = It</p><p>k = Δm/q</p></div><p>Для результату в мг/Кл переведіть приріст маси в міліграми, а час — у секунди.</p>", "<h2>Що записати в таблицю?</h2><div class=\"deckResults\"><table class=\"deckTable\"><thead><tr><th>I, А</th><th>t, с</th><th>m₁, г</th><th>m₂, г</th><th>Δm, мг</th><th>k, мг/Кл</th></tr></thead><tbody><tr><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr><tr><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td><td>　</td></tr></tbody></table></div><p>Заносьте покази кожного досліду в окремий рядок таблиці в симуляції.</p>", "<h2>Що має містити висновок?</h2><div class=\"deckCard\"><p>Порівняйте виміряний k з довідковим значенням для міді близько 0,33 мг/Кл. Як вплинула б крапля розчину на катоді при другому зважуванні?</p><p>Наведіть власні результати з одиницями та поясніть можливі причини похибки.</p></div>", "<h2>Контрольні запитання</h2><ol class=\"deckSteps\"><li>Навіщо зважувати той самий електрод двічі?</li><li>Як зміниться маса осаду, якщо той самий струм проходитиме вдвічі довше?</li></ol>", "<h2>Творче завдання</h2><div class=\"deckCard\"><p>Сплануйте серію дослідів, щоб перевірити залежність маси осаду від часу. Яку величину слід підтримувати сталою?</p></div>"];
+  const names = ["Експеримент", "Обчислення", "Вимірювання", "Висновок", "Перевірте себе", "Додаткова вправа"];
   const get = (id) => document.getElementById(id);
   const modal = get('labPresentation');
   const screen = get('deckScreen');
@@ -437,8 +440,8 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
     modal.showModal();
     get('deckClose').focus();
   }
-  opener.addEventListener('click', () => openDeck(current));
-  get('deckQuestions').addEventListener('click', () => openDeck(6));
+  opener.addEventListener('click', () => openDeck(0));
+
   previous.addEventListener('click', () => showSlide(current - 1));
   nextSlide.addEventListener('click', () => showSlide(current + 1));
   get('deckClose').addEventListener('click', () => modal.close());
@@ -475,4 +478,165 @@ aimDialog.addEventListener('close', () => lessonProjectionClock.resume());
   });
 })();
 </script>
-</html>
+<style media="screen">
+:root{--sheet:#fff;--ink:#153451;--base:#edf3f9;--line:#c5d8e9;--soft:#e6f1fe;--link:#155caa}
+
+body{background:var(--base);color:var(--ink)}
+body>header,body>main,body>section,body main>article,body main>aside,body>.tools,body main a[data-g],body dialog:not(#labPresentation),#deckScreen,#deckStage,#deckTools,#deckNav{background:var(--sheet);color:var(--ink);border-color:var(--line)}
+body>main:has(>article),body>main:has(>a){background:transparent}
+body>header{position:relative;padding-right:62px}
+#themeSwitch{position:absolute;right:10px;top:10px;width:44px;height:44px;font:26px/1 system-ui;border-radius:50%;background:var(--soft);color:var(--link);padding:0;border:1px solid var(--line)}
+body>header h1,body small,body>header p,body>header strong,body #deckPage h2,body #deckPage h3,body #deckKeys,body #deckPosition{color:var(--ink)}
+body .subject,body #slideKicker,body .go,body #deckPage .deckCalc{color:var(--link)}
+body .deckCard,body #deckPage ol li,body #deckPage td,body #deckPage th[scope=row]{background:var(--soft);color:var(--ink);border-color:var(--line)}
+body #deckScreen{background:var(--base)}
+body #deckStage{background:var(--sheet)}
+body>header button,body #tabs button,body aside button,body .tools button,body #deckScreen button,body .viewSettings button{background:var(--soft);color:var(--ink);border:1px solid var(--line);min-height:44px}
+body button.on,body #tabs button.on,body #deckScreen .deckPrimary,body button[aria-expanded=true],body .tools button[aria-pressed=true]{background:#185eb6;color:white}
+.viewSettings{padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--sheet);color:var(--ink)}
+.viewSettings summary{cursor:pointer;font-size:17px;font-weight:650;min-height:36px;color:var(--link)}
+.viewSettings button{margin:3px}
+#stage{isolation:isolate}
+body #hint,body #status,body #formula,body #msg:not(:empty),body .meta,body .row,body footer,body #unit,body #feedback,body #optHelp{color:var(--ink)}
+
+
+
+body #deckPage .deckModel{background:#eaf4ff}
+body .labHome{color:#154d8e}
+body #stage{color:#172d47;color-scheme:light}
+@media(prefers-reduced-motion:no-preference){.labCue{animation:labCue .65s ease-out}@keyframes labCue{from{box-shadow:inset 4px 0 #f3ae34;background-color:#ddac5740}to{box-shadow:inset 0 0 transparent}}}
+</style><script>(()=>{const by=id=>document.getElementById(id)
+
+const aside=document.querySelector('main aside')||document.querySelector('main')||document.body
+const settings=document.createElement('details')
+settings.className='viewSettings'
+settings.innerHTML='<summary>Керування установкою</summary>'
+aside.append(settings)
+const buttons=[...document.querySelectorAll('button')]
+const camera=buttons.filter(b=>b.closest('#toolbar')||/^(↶|↷|Огляд|Згори|Масштаб ±|Шкала|Прямо|Спереду)$/.test(b.textContent.trim()))
+for(const b of camera){
+ if(b.id!=='pauseBtn'&&b.id!=='exitV')settings.append(b)
+}
+const reset=buttons.find(b=>b.getAttribute('onclick')?.includes('location.reload'))
+const replay=buttons.find(b=>/Повторити|Очистити шальки/.test(b.textContent))
+if(reset && replay){
+ reset.onclick=()=>{if(confirm('Повторити поточний дослід?'))replay.click()}
+ reset.textContent='↻ Повторити дослід'
+}else if(reset)reset.textContent='↻ Почати роботу заново'
+if(reset)settings.append(reset)
+for(const id of ['hint','status','msg']){
+ const field=by(id)
+ if(!field)continue
+ let previous=field.textContent
+ new MutationObserver(()=>{
+ if(previous===field.textContent)return
+ previous=field.textContent
+ field.classList.remove('labCue')
+ requestAnimationFrame(()=>field.classList.add('labCue'))
+ }).observe(field,{childList:true,subtree:true,characterData:true})
+}
+const print=buttons.find(b=>b.getAttribute('onclick')==='report()')
+if(print && by('notes')){
+ const section=by('notes').closest('section')
+ section.append(print)
+ const remaining=document.createElement('small')
+ print.before(remaining)
+ const ready=()=>{
+ const empty=[...document.querySelectorAll('#rows input:enabled,#notes textarea')].filter(e=>!e.value.trim()).length
+ print.disabled=empty>0
+ remaining.textContent=empty?'Незаповнених полів: '+empty+'　':'✓ Звіт заповнено　'
+ }
+ document.addEventListener('input',ready)
+ document.addEventListener('click',()=>queueMicrotask(ready))
+ ready()
+}
+for(const button of buttons.filter(b=>b.textContent.trim()==='Мета й обладнання'||b.id==='openLabPresentation')){
+ button.classList.remove('on')
+ const dialog=button.id==='openLabPresentation'?by('labPresentation'):by('labAim')||by('info')
+ if(dialog)new MutationObserver(()=>button.setAttribute('aria-expanded',String(dialog.open))).observe(dialog,{attributes:true,attributeFilter:['open']})
+}
+})()</script><style media="screen">
+:root{color-scheme:light}
+body>header{padding:8px 12px;gap:8px}
+body>header h1{font-size:clamp(19px,1.7vw,28px);line-height:1.15;margin:3px 0}
+body>main{align-items:start}
+#deskNav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+#deskNav button,.panelPaging button{font:600 15px system-ui;min-height:44px;padding:6px 12px;border:1px solid #bdd1e6;background:white;color:#153450;border-radius:9px}
+#deskNav button[aria-pressed=true]{background:#165cb6;color:white}
+#deskPanel{min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;height:auto;max-height:var(--usable,58vh);box-sizing:border-box;padding:2px}
+#deskPanel>.inactiveGroup{display:none!important}
+#deskPanel>details.viewSettings,#deskPanel>#viewOptions{padding:4px;border:0;margin:0}
+#deskPanel>details.viewSettings>summary,#deskPanel>#viewOptions>summary{display:none}
+.panelPaging{display:flex;align-items:center;justify-content:space-between;margin-top:4px;font:600 15px system-ui}
+.panelPaging[hidden]{display:none!important}
+@media(min-width:760px){body>main:has(#deskNav){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(305px,1fr);gap:10px;margin-top:6px}
+body main>aside:has(#deskNav){display:block;position:sticky;top:4px;margin:0;padding:8px;min-width:0}
+body main>article:has(#stage){position:sticky;top:4px;align-self:start;padding:8px;min-width:0}
+body #stage:not(.large){height:clamp(185px,var(--sceneHeight,43vh),520px);min-height:0}
+body #tabs{margin:4px 0;gap:4px}
+body #tabs button{padding:5px 9px;min-height:40px}
+}
+@media(max-width:759px){body>main:has(#deskNav){display:flex;flex-direction:column;gap:4px;margin:4px 0}
+body main>article:has(#stage),body main>aside:has(#deskNav){width:100%;box-sizing:border-box;padding:5px;margin:0}
+body #stage:not(.large){height:clamp(150px,25dvh,260px);min-height:0;margin:2px 0}
+body main>article:has(#stage){position:sticky;top:0;z-index:3;background:white}
+#deskPanel{max-height:min(30dvh,240px)}
+}
+</style><script>
+(()=>{
+ const side=document.querySelector('main>aside'), stage=document.getElementById('stage')
+ const settings=document.querySelector('.viewSettings,#viewOptions')
+ if(!side||!stage||!settings)return
+ const article=stage.closest('article'),panel=document.createElement('div'),nav=document.createElement('div')
+ panel.id='deskPanel';nav.id='deskNav'
+ const children=[...side.children]
+ const groups={work:[],help:[],view:[settings]}
+ const special=document.getElementById('stepBox')
+ for(const node of children){
+ if(node===settings)continue
+ if(node.matches('h2'))continue
+ const help=node.matches('#hint,#guide,#formula,#note,#tip,#tips,#optHelp,#meterNote,p,ol')
+ groups[help?'help':'work'].push(node)
+ }
+ // Keep the original controls and their listeners attached to the same nodes.
+ const act=article.querySelector(':scope>#actions')
+ if(act&&!special)groups.work.unshift(act)
+ for(const node of article.querySelectorAll(':scope>#tools0,:scope>#tools7,:scope>#pauseBtn,:scope>#holdMotion,:scope>footer')){
+ if(node.id==='toolbar'||node.querySelector('canvas'))continue
+ if(node.matches('button')||node.querySelector('button:not([hidden]),input,select'))groups.work.unshift(node)
+ }
+ for(const node of side.querySelectorAll(':scope>h2'))node.hidden=true
+ side.prepend(nav,panel)
+ for(const [key,nodes] of Object.entries(groups)){
+ for(const node of nodes){panel.append(node);node.dataset.desk=key}
+ }
+ settings.open=true
+ const pager=document.createElement('div');pager.className='panelPaging'
+ const previous=document.createElement('button'),next=document.createElement('button'),position=document.createElement('span')
+ previous.textContent='↑ Вище';next.textContent='Нижче ↓';pager.append(previous,position,next);panel.after(pager)
+ function advance(direction){panel.scrollBy({top:direction*Math.max(70,panel.clientHeight-45),behavior:'instant'});layout()}
+ previous.onclick=()=>advance(-1);next.onclick=()=>advance(1)
+ function layout(){
+ const top=side.getBoundingClientRect().top
+ const height=Math.max(145,innerHeight-Math.max(4,top)-112)
+ side.style.setProperty('--usable',height+'px')
+ stage.style.setProperty('--sceneHeight',Math.min(innerHeight*.47,Math.max(185,innerHeight-Math.max(stage.getBoundingClientRect().top,4)-110))+'px')
+ const max=panel.scrollHeight-panel.clientHeight
+ pager.hidden=max<4;previous.disabled=panel.scrollTop<2;next.disabled=panel.scrollTop>=max-2
+ position.textContent=max<4?'':Math.min(100,Math.round(100*panel.scrollTop/max))+' %'
+ }
+ function select(key){
+ for(const node of panel.children)node.classList.toggle('inactiveGroup',node.dataset.desk!==key)
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.key===key))
+ panel.scrollTop=0;layout()
+ }
+ for(const [key,label] of [['work','Дослід'],['view','Вигляд'],['help','Підказки']]){
+ if(!groups[key].length)continue
+ const b=document.createElement('button');b.textContent=label;b.dataset.key=key;b.onclick=()=>select(key);nav.append(b)
+ }
+ select('work');addEventListener('resize',layout);panel.addEventListener('scroll',layout)
+ new ResizeObserver(layout).observe(panel)
+ for(const node of panel.children)new ResizeObserver(layout).observe(node)
+ addEventListener('load',layout)
+})()
+</script></html>

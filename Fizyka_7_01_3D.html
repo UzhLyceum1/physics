@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{background:#f1f5f9;color:#162843;font:18px/1.4 system-ui;margin:0 auto;padding:16px;max-width:1600px}header,article,aside,section{background:white;border:1px solid #dbe4ef;border-radius:18px;padding:14px}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}h1,h2{font-size:clamp(20px,1.7vw,30px);margin:0 auto 0 0}small{color:#225bc2;font-weight:700}button,input{font:inherit;font-weight:600;border:none;border-radius:11px;padding:10px 14px;color:inherit;background:#eef3fa;cursor:pointer}button:hover{box-shadow:inset 0 0 0 2px #75a9fa}.on{background:#205fdb;color:white}button:disabled{opacity:.45}nav,section{margin-top:12px}main{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:12px}article,aside{min-width:0}#stage{position:relative;background:linear-gradient(#e4efff,#fcfdff);border-radius:14px;margin:10px 0;height:clamp(290px,39vh,510px);overflow:hidden}canvas{touch-action:none;display:block}#clock{position:absolute;right:12px;top:12px;background:#142842;color:#7df4d2;padding:8px 17px;border-radius:12px;font:bold 29px monospace}#hint{background:#eaf3ff;color:#174997;border-radius:12px;padding:12px;margin:12px 0}input[type=range]{width:100%;padding:0;accent-color:#2163df}table{width:100%;text-align:center;border-spacing:4px}td input{width:100%;min-width:0;text-align:center;padding:7px}td{width:30%}td:first-child{width:10%}tr.active{background:#dbeafe}dialog{max-width:min(550px,95%);border:none;border-radius:16px}li{margin-bottom:8px}#msg{font-weight:bold} @media(max-width:850px){main{display:block}aside{margin-top:10px}body{padding:6px;font-size:16px}button{padding:10px}article,aside,section{padding:8px}#clock{font-size:21px}th{font-size:15px}}
 button,input,select{min-height:44px}#rack button{touch-action:none}#meter{width:100%;height:85px;background:#f4f8fc;border-radius:12px;margin:6px 0}#clock,#count{pointer-events:none} @media(max-width:600px){#count{font-size:13px}#clock{font-size:18px}}</style>
-<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#7" aria-label="До каталогу робіт за 7 клас"><span aria-hidden="true">‹</span> 7 клас</a><div style="margin-right:auto"><small>ФІЗИКА • 7 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 1</small><h1>Визначення середньої швидкості руху тіла</h1></div><button type="button" onclick="document.getElementById('stage').scrollIntoView({block:'nearest'})">Симуляція</button><button onclick="info.showModal()">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="if(confirm('Очистити всі записи й розпочати знову?')) location.reload()">↻ Спочатку</button></header>
+<style>.labHome{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;gap:7px;border-radius:11px;background:#eaf2ff;color:#184fa6;text-decoration:none;font-size:16px;font-weight:700}.labHome:hover{background:#d8e8ff}@media print{.labHome{display:none}}</style><header><a class="labHome" href="index.html#7" aria-label="До каталогу робіт за 7 клас"><span aria-hidden="true">‹</span> 7 клас</a><div style="margin-right:auto"><small>ФІЗИКА 3D 3.0 • 7 КЛАС　 /　 ЛАБОРАТОРНА РОБОТА № 1</small><h1>Визначення середньої швидкості руху тіла</h1></div><button type="button" onclick="document.getElementById('stage').scrollIntoView({block:'nearest'})">Симуляція</button><button onclick="info.showModal()">Мета й обладнання</button><button type="button" id="openLabPresentation" aria-haspopup="dialog">Інструкція</button><button onclick="if(confirm('Очистити всі записи й розпочати знову?')) location.reload()">↻ Спочатку</button></header>
 <dialog id=info><h2>Мета роботи</h2><p>Дослідити нерівномірний рух кульки й навчитися визначати її середню швидкість.</p>Жолоб закріплено на штативі під кутом 6°. Унизу встановлено металевий циліндр. Використовуйте кульку, крейдяну позначку, вимірювальну стрічку та секундомір.<p>Модель описує кочення суцільної кульки без проковзування й опору руху. Секундомір запускається та зупиняється автоматично.</p><button class=on onclick="info.close()">До досліду</button></dialog>
 <nav id=tabs></nav>
 <main><article><footer><b style="margin-right:auto">Установка</b><button onclick="view(-.35,.42)">↶</button><button onclick="view(0,0)">Шкала</button><button onclick="view(.35,.42)">↷</button><button onclick="view(0,.38)">Огляд</button></footer>
@@ -11,7 +11,7 @@ button,input,select{min-height:44px}#rack button{touch-action:none}#meter{width:
 <aside><h2>Хід роботи</h2><div id=hint></div>
 <b>Положення позначки</b><footer><button onclick="move(5)">←</button><input aria-label="Положення позначки" style="flex:1;min-width:50px" type=range id=dist min=0 max=16 oninput="change(100-this.value*5)"><button onclick="move(-5)">→</button></footer>
 <ol><li>У ракурсі «Шкала» виміряйте шлях від нуля до червоної риски. Поділка дорівнює 1 см.</li><li>Переведіть шлях у метри. Відпустіть кульку й зчитайте час після удару.</li><li>Обчисліть <b>v<sub>сер</sub> = l / t</b>. Округліть до сотих.</li></ol><button id=next onclick="selectTrial(i+1)">Наступний дослід →</button></aside></main>
-<section><footer><h2>Результати вимірювань</h2><button class=on onclick="check()">Перевірити рядок</button></footer><div id=msg role=status></div><table><thead><tr><th>№</th><th>Шлях l, м</th><th>Час t, с</th><th>v<sub>сер</sub>, м/с</th></tr></thead><tbody id=rows></tbody></table></section>
+<section><footer><h2>Результати вимірювань</h2></footer><div id=msg role=status></div><table><thead><tr><th>№</th><th>Шлях l, м</th><th>Час t, с</th><th>v<sub>сер</sub>, м/с</th></tr></thead><tbody id=rows></tbody></table></section>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -53,7 +53,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&body.classList.cont
 const lessonProjectionClock = (() => {
   const frames = new Map();
   let nextId = 0, started = null, offset = 0;
-  const now = () => (started ?? performance.now()) - offset;
+  let rate=1, anchorReal=0, anchorModel=0;
+  const elapsed=()=>(started ?? performance.now())-offset;
+  const now=()=>anchorModel+(elapsed()-anchorReal)*rate;
+  function setRate(next){const t=elapsed();anchorModel+=(t-anchorReal)*rate;anchorReal=t;rate=next;}
   function schedule(id, entry) {
     entry.handle = requestAnimationFrame(() => {
       entry.handle = null;
@@ -85,7 +88,7 @@ const lessonProjectionClock = (() => {
       if (entry.handle === null) schedule(id, entry);
     }
   }
-  return { now, request, cancel, pause, resume };
+  return { now, request, cancel, pause, resume, setRate };
 })();
 </script>
 <script>
@@ -131,7 +134,7 @@ c.fillStyle='#ffe7aa';c.fillRect(x-u*10-10,mid-11,u*20+20,49)
 for(let k=b-10;k<=b+10;k++){let X=x+(b-k)*u;line(X,mid-11,X,mid+(k%5?-1:10));if(!(k%5))text(k,X,mid+29)}
 let X=x+(b-L0)*u;line(X,mid-23,X,mid+11,'#be3323',3);text('Старт · см   →   до нуля',x,15)}
 let yaw=0,pitch=.38
-function draw(){pool.position.x=ball.position.x;ball.rotation.z=-(ball.position.x-46.5+L[i])/3.5;cam.updateMatrixWorld();if(!simple)r.render(scene,cam);else meterDraw(r.domElement);meterDraw(meter)}
+function draw(){showHistory();pool.position.x=ball.position.x;ball.rotation.z=-(ball.position.x-46.5+L[i])/3.5;cam.updateMatrixWorld();if(!simple)r.render(scene,cam);else meterDraw(r.domElement);meterDraw(meter)}
 function view(y,p){yaw=y;pitch=p;cam.position.set(180*Math.sin(y)*Math.cos(p),180*Math.sin(p),180*Math.cos(y)*Math.cos(p));cam.lookAt(0,0,0);draw()}
 new ResizeObserver(()=>{let w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h);cam.top=Math.max(19,62*h/w);cam.right=cam.top*w/h;cam.left=-cam.right;cam.bottom=-cam.top;cam.updateProjectionMatrix();view(yaw,pitch)}).observe(stage)
 let i=0,L=[100,70,40],times=[0,0,0],running=false,frame,drag
@@ -144,11 +147,32 @@ function hold(){if(!running)return;frozen=!frozen;pauseBtn.textContent=frozen?'�
 function reset(){frozen=false;elapsed=0;pauseBtn.disabled=true;pauseBtn.textContent='Пауза';lessonProjectionClock.cancel(frame);running=false;start.disabled=dist.disabled=false;times[i]=0;sync()}
 function move(n){change(L[i]+n)}
 function change(v){if(running)return;let a=Math.max(i===2?20:L[i+1]+5,Math.min(i?L[i-1]-5:100,v));if(a!==L[i]){L[i]=a;times[i]=0;rows.children[i].querySelectorAll('input').forEach(e=>e.value='')}sync()}
+function motionSamples(ball){
+ const parent=ball.parent
+ const ghosts=Array.from({length:5},(_,i)=>{
+ const mat=new T.MeshBasicMaterial({color:0x1784ac,transparent:true,opacity:.06+i*.045,depthWrite:false})
+ const ghost=new T.Mesh(ball.geometry,mat)
+ ghost.visible=false
+ parent.add(ghost)
+ return ghost
+ })
+ return ghosts
+}
+var exposureDots
+function showHistory(){
+ if(!exposureDots)exposureDots=motionSamples(ball)
+ const trialIndex=i;exposureDots.forEach((dot,i)=>{
+ const lag=(5-i)*.04
+ dot.visible=running&&elapsed>=lag&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(dot.visible){dot.position.copy(ball.position)
+ dot.position.x=46.5-L[trialIndex]+981*Math.sin(angle)*5/7*(elapsed-lag)**2/2}
+ })
+}
 function run(){if(running)return;reset();running=start.disabled=dist.disabled=true;statusText.textContent='Кулька рухається';pauseBtn.disabled=false;baseTime=lessonProjectionClock.now();advance=step;let a=981*Math.sin(angle)*5/7,end=Math.sqrt(2*L[i]/a)
 function step(now){if(frozen||!running)return;let t=elapsed=Math.min(end,Math.max(0,(now-baseTime)/1000));ball.position.x=46.5-L[i]+a*t*t/2;clock.textContent=fmt(t)+' с';draw();if(t<end)frame=lessonProjectionClock.request(step);else{running=start.disabled=dist.disabled=false;pauseBtn.disabled=true;times[i]=+end.toFixed(2);sync()}}frame=lessonProjectionClock.request(step)}
 let cv=r.domElement;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};cv.onpointermove=e=>{if(drag)view(Math.max(-.65,Math.min(.65,drag[2]+(e.clientX-drag[0])*.007)),Math.max(0,Math.min(.8,drag[3]+(e.clientY-drag[1])*.007)))};cv.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){let ray=new T.Raycaster(),b=cv.getBoundingClientRect();ray.setFromCamera({x:2*(e.clientX-b.left)/b.width-1,y:1-2*(e.clientY-b.top)/b.height},cam);if(simple||ray.intersectObject(ball).length){if(running)hold();else run()}}drag=null};cv.onpointercancel=()=>drag=null
 rows.oninput=()=>msg.textContent=''
-function check(){let t=times[i],l=L[i]/100,vals=[...rows.children[i].querySelectorAll('input')].map(e=>e.value.trim().replace(',','.'));let j=vals.findIndex((s,k)=>!s||!isFinite(+s)||Math.abs(+s-[l,t,l/t][k])>[.00501,.00501,.00501][k]);msg.textContent=!t?'Спочатку проведіть дослід.':j<0?'✓ Рядок '+(i+1)+' заповнено правильно.':'Перевірте '+['шлях у метрах.','час у секундах.','обчислення швидкості.'][j]}
+function check(){let t=times[i],l=L[i]/100,vals=[...rows.children[i].querySelectorAll('input')].map(e=>e.value.trim().replace(/^[−–]/,'-').replace(',','.'));let j=vals.findIndex((s,k)=>!s||!isFinite(+s)||Math.abs(+s-[l,t,l/t][k])>[.00501,.00501,.00501][k]);msg.textContent=!t?'Спочатку проведіть дослід.':j<0?'✓ Рядок '+(i+1)+' заповнено правильно.':'Перевірте '+['шлях у метрах.','час у секундах.','обчислення швидкості.'][j]}
 selectTrial(0)
 </script><style>
 #deckScreen .deckModel{display:block;width:100%;height:auto;max-height:42dvh;object-fit:contain;border-radius:12px;background:#edfcff}
@@ -233,8 +257,8 @@ selectTrial(0)
 </dialog>
 <script>
 (() => {
-  const slides = ["<div class=\"deckSplit deckHero\"><div><h2>Визначення середньої швидкості руху тіла</h2><p>Вимірюємо шлях і час руху кульки в похилому жолобі.</p></div><div><div class=\"labRamp\" role=\"img\" aria-label=\"Похилий жолоб на штативі, кулька біля позначки й упор унизу\"><div class=\"labStand\"></div><div class=\"labRail\"><div class=\"labBall\"></div><div class=\"labMark\"></div><div class=\"labStop\"></div></div><div class=\"labBase\"></div></div><div class=\"deckFormula\"><i>v</i><sub>сер</sub> = <span><i>l</i><b></b><i>t</i></span></div></div></div>", "<h2>Мета й обладнання</h2><div class=\"deckSplit\"><div class=\"deckCard\"><h3>Мета</h3><p>Дослідити нерівномірний рух кульки й навчитися обчислювати її середню швидкість.</p></div><div class=\"deckCard\"><h3>Обладнання</h3><ul><li>Жолоб, штатив і кулька</li><li>Металевий циліндр як упор</li><li>Вимірювальна стрічка, секундомір і крейда</li></ul></div></div>", "<h2>Підготовка установки</h2><div class=\"deckSplit\"><ol class=\"deckSteps\"><li>Закріпіть жолоб у штативі під невеликим кутом до столу.</li><li>Розташуйте металевий циліндр унизу жолоба.</li><li>Позначте крейдою положення, з якого відпускатимете кульку.</li></ol><div><div class=\"labRamp\" role=\"img\" aria-label=\"Похилий жолоб на штативі, кулька біля позначки й упор унизу\"><div class=\"labStand\"></div><div class=\"labRail\"><div class=\"labBall\"></div><div class=\"labMark\"></div><div class=\"labStop\"></div></div><div class=\"labBase\"></div></div><p class=\"deckCaption\">Кулька біля крейдяної позначки. Унизу жолоба — упор.</p></div></div>", "<h2>Три досліди</h2><div class=\"deckSplit\"><ol class=\"deckSteps\"><li>Виміряйте відстань <i>l</i> від позначки до упора.</li><li>Відпустіть кульку без поштовху й виміряйте час <i>t</i> до зіткнення. У симуляції секундомір працює автоматично.</li><li>Повторіть ще двічі, щоразу зменшуючи шлях. Для кожного досліду поділіть шлях на час.</li></ol><div><table><thead><tr><th>№</th><th><i>l</i>, м</th><th><i>t</i>, с</th><th><i>v</i><sub>сер</sub>, м/с</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td></td><td></td><td></td></tr><tr><th scope=\"row\">2</th><td></td><td></td><td></td></tr><tr><th scope=\"row\">3</th><td></td><td></td><td></td></tr></tbody></table></div></div>", "<h2>Висновок</h2><div class=\"deckCard\"><ol class=\"deckSteps\"><li>Який рух ви досліджували? Яку величину визначали?</li><li>Назвіть отримані середні швидкості й порівняйте їх.</li><li>Поясніть, чому результати для різних шляхів можуть відрізнятися.</li><li>Що могло вплинути на точність вимірювань у реальному досліді?</li></ol></div>", "<h2>Швидкість і час</h2><div class=\"deckSplit\"><ol class=\"deckSteps\"><li>Опишіть рух на кожній ділянці графіка. Як змінювалася швидкість?</li><li>Покази спідометра записували раз на хвилину. Чи достатньо цього, щоб точно визначити середню швидкість за всю поїздку?</li></ol><div class=\"deckGraph\" role=\"img\" aria-label=\"Графік. Від 0 до 20 с швидкість 25 м/с, від 20 до 30 с — 50 м/с, від 30 до 45 с — 100 м/с.\"><canvas width=\"540\" height=\"305\"></canvas></div></div>", "<h2>Хто витратить менше часу?</h2><p>Відстань в один бік — <strong>120 км</strong>.</p><div class=\"deckSplit\"><div class=\"deckCard\"><h3>Тіло А</h3><p>Туди — 40 км/год.<br>Назад — 30 км/год.</p></div><div class=\"deckCard\"><h3>Тіло Б</h3><p>Середня швидкість на всьому шляху туди й назад — 40 км/год.</p></div></div><p class=\"deckPrompt\">Обчисліть час руху кожного тіла в обидва кінці й порівняйте результати.</p>", "<h2>Творче завдання</h2><p>Проведіть додаткові вимірювання з реальним обладнанням.</p><div class=\"deckSplit\"><div class=\"deckCard\"><h3>Змініть нахил</h3><p>Залиште ту саму кульку й той самий шлях. Порівняйте середні швидкості за різних нахилів жолоба.</p></div><div class=\"deckCard\"><h3>Змініть кульку</h3><p>За однакового нахилу й шляху порівняйте металеву та пластмасову кульки.</p></div></div><p class=\"deckPrompt\">Які вимірювання підтверджують ваш висновок?</p>", "<div class=\"deckHero\"><h2>Домашнє завдання</h2><div class=\"deckCard\"><p><strong>Повторіть § 11.</strong></p><p>Пригадайте, як визначити середню швидкість за відомими шляхом і часом.</p></div></div>"];
-  const names = ["Середня швидкість", "Мета й обладнання", "Підготовка установки", "Хід роботи", "Висновок", "Контрольні запитання", "Задача на порівняння", "Творче завдання", "Домашнє завдання"];
+  const slides = ["<h2>Підготовка установки</h2><div class=\"deckSplit\"><ol class=\"deckSteps\"><li>Закріпіть жолоб у штативі під невеликим кутом до столу.</li><li>Розташуйте металевий циліндр унизу жолоба.</li><li>Позначте крейдою положення, з якого відпускатимете кульку.</li></ol><div><div class=\"labRamp\" role=\"img\" aria-label=\"Похилий жолоб на штативі, кулька біля позначки й упор унизу\"><div class=\"labStand\"></div><div class=\"labRail\"><div class=\"labBall\"></div><div class=\"labMark\"></div><div class=\"labStop\"></div></div><div class=\"labBase\"></div></div><p class=\"deckCaption\">Кулька біля крейдяної позначки. Унизу жолоба — упор.</p></div></div>", "<h2>Три досліди</h2><div class=\"deckSplit\"><ol class=\"deckSteps\"><li>Виміряйте відстань <i>l</i> від позначки до упора.</li><li>Відпустіть кульку без поштовху й виміряйте час <i>t</i> до зіткнення. У симуляції секундомір працює автоматично.</li><li>Повторіть ще двічі, щоразу зменшуючи шлях. Для кожного досліду поділіть шлях на час.</li></ol><div><table><thead><tr><th>№</th><th><i>l</i>, м</th><th><i>t</i>, с</th><th><i>v</i><sub>сер</sub>, м/с</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td></td><td></td><td></td></tr><tr><th scope=\"row\">2</th><td></td><td></td><td></td></tr><tr><th scope=\"row\">3</th><td></td><td></td><td></td></tr></tbody></table></div></div>"];
+  const names = ["Підготовка установки", "Хід роботи"];
   const get = (id) => document.getElementById(id);
   const modal = get('labPresentation');
   const screen = get('deckScreen');
@@ -332,4 +356,179 @@ selectTrial(0)
   });
 })();
 </script>
-</html>
+<style media="screen">
+:root{--sheet:#fff;--ink:#153451;--base:#edf3f9;--line:#c5d8e9;--soft:#e6f1fe;--link:#155caa}
+
+body{background:var(--base);color:var(--ink)}
+body>header,body>main,body>section,body main>article,body main>aside,body>.tools,body main a[data-g],body dialog:not(#labPresentation),#deckScreen,#deckStage,#deckTools,#deckNav{background:var(--sheet);color:var(--ink);border-color:var(--line)}
+body>main:has(>article),body>main:has(>a){background:transparent}
+body>header{position:relative;padding-right:62px}
+#themeSwitch{position:absolute;right:10px;top:10px;width:44px;height:44px;font:26px/1 system-ui;border-radius:50%;background:var(--soft);color:var(--link);padding:0;border:1px solid var(--line)}
+body>header h1,body small,body>header p,body>header strong,body #deckPage h2,body #deckPage h3,body #deckKeys,body #deckPosition{color:var(--ink)}
+body .subject,body #slideKicker,body .go,body #deckPage .deckCalc{color:var(--link)}
+body .deckCard,body #deckPage ol li,body #deckPage td,body #deckPage th[scope=row]{background:var(--soft);color:var(--ink);border-color:var(--line)}
+body #deckScreen{background:var(--base)}
+body #deckStage{background:var(--sheet)}
+body>header button,body #tabs button,body aside button,body .tools button,body #deckScreen button,body .viewSettings button{background:var(--soft);color:var(--ink);border:1px solid var(--line);min-height:44px}
+body button.on,body #tabs button.on,body #deckScreen .deckPrimary,body button[aria-expanded=true],body .tools button[aria-pressed=true]{background:#185eb6;color:white}
+.viewSettings{padding:8px 12px;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:var(--sheet);color:var(--ink)}
+.viewSettings summary{cursor:pointer;font-size:17px;font-weight:650;min-height:36px;color:var(--link)}
+.viewSettings button{margin:3px}
+#stage{isolation:isolate}
+body #hint,body #status,body #formula,body #msg:not(:empty),body .meta,body .row,body footer,body #unit,body #feedback,body #optHelp{color:var(--ink)}
+
+
+
+body #deckPage .deckModel{background:#eaf4ff}
+body .labHome{color:#154d8e}
+body #stage{color:#172d47;color-scheme:light}
+@media(prefers-reduced-motion:no-preference){.labCue{animation:labCue .65s ease-out}@keyframes labCue{from{box-shadow:inset 4px 0 #f3ae34;background-color:#ddac5740}to{box-shadow:inset 0 0 transparent}}}
+</style><script>(()=>{const by=id=>document.getElementById(id)
+
+const aside=document.querySelector('main aside')||document.querySelector('main')||document.body
+const settings=document.createElement('details')
+settings.className='viewSettings'
+settings.innerHTML='<summary>Керування установкою</summary>'
+aside.append(settings)
+const buttons=[...document.querySelectorAll('button')]
+const camera=buttons.filter(b=>b.closest('#toolbar')||/^(↶|↷|Огляд|Згори|Масштаб ±|Шкала|Прямо|Спереду)$/.test(b.textContent.trim()))
+for(const b of camera){
+ if(b.id!=='pauseBtn'&&b.id!=='exitV')settings.append(b)
+}
+const reset=buttons.find(b=>b.getAttribute('onclick')?.includes('location.reload'))
+const replay=buttons.find(b=>/Повторити|Очистити шальки/.test(b.textContent))
+if(reset && replay){
+ reset.onclick=()=>{if(confirm('Повторити поточний дослід?'))replay.click()}
+ reset.textContent='↻ Повторити дослід'
+}else if(reset)reset.textContent='↻ Почати роботу заново'
+if(reset)settings.append(reset)
+const speed=document.createElement('button')
+settings.append(speed)
+speed.textContent='Сповільнити рух ×2'
+speed.setAttribute('aria-pressed','false')
+speed.onclick=()=>{
+ const slow=speed.getAttribute('aria-pressed')==='false'
+ lessonProjectionClock.setRate(slow?.5:1)
+ speed.setAttribute('aria-pressed',String(slow))
+ speed.textContent=slow?'Відновити звичайну швидкість':'Сповільнити рух ×2'
+}
+for(const id of ['hint','status','msg']){
+ const field=by(id)
+ if(!field)continue
+ let previous=field.textContent
+ new MutationObserver(()=>{
+ if(previous===field.textContent)return
+ previous=field.textContent
+ field.classList.remove('labCue')
+ requestAnimationFrame(()=>field.classList.add('labCue'))
+ }).observe(field,{childList:true,subtree:true,characterData:true})
+}
+const print=buttons.find(b=>b.getAttribute('onclick')==='report()')
+if(print && by('notes')){
+ const section=by('notes').closest('section')
+ section.append(print)
+ const remaining=document.createElement('small')
+ print.before(remaining)
+ const ready=()=>{
+ const empty=[...document.querySelectorAll('#rows input:enabled,#notes textarea')].filter(e=>!e.value.trim()).length
+ print.disabled=empty>0
+ remaining.textContent=empty?'Незаповнених полів: '+empty+'　':'✓ Звіт заповнено　'
+ }
+ document.addEventListener('input',ready)
+ document.addEventListener('click',()=>queueMicrotask(ready))
+ ready()
+}
+for(const button of buttons.filter(b=>b.textContent.trim()==='Мета й обладнання'||b.id==='openLabPresentation')){
+ button.classList.remove('on')
+ const dialog=button.id==='openLabPresentation'?by('labPresentation'):by('labAim')||by('info')
+ if(dialog&&dialog.id==='info'){
+ button.addEventListener('click',()=>lessonProjectionClock.pause())
+ dialog.addEventListener('close',()=>lessonProjectionClock.resume())
+ }
+ if(dialog)new MutationObserver(()=>button.setAttribute('aria-expanded',String(dialog.open))).observe(dialog,{attributes:true,attributeFilter:['open']})
+}
+})()</script><style media="screen">
+:root{color-scheme:light}
+body>header{padding:8px 12px;gap:8px}
+body>header h1{font-size:clamp(19px,1.7vw,28px);line-height:1.15;margin:3px 0}
+body>main{align-items:start}
+#deskNav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+#deskNav button,.panelPaging button{font:600 15px system-ui;min-height:44px;padding:6px 12px;border:1px solid #bdd1e6;background:white;color:#153450;border-radius:9px}
+#deskNav button[aria-pressed=true]{background:#165cb6;color:white}
+#deskPanel{min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;height:auto;max-height:var(--usable,58vh);box-sizing:border-box;padding:2px}
+#deskPanel>.inactiveGroup{display:none!important}
+#deskPanel>details.viewSettings,#deskPanel>#viewOptions{padding:4px;border:0;margin:0}
+#deskPanel>details.viewSettings>summary,#deskPanel>#viewOptions>summary{display:none}
+.panelPaging{display:flex;align-items:center;justify-content:space-between;margin-top:4px;font:600 15px system-ui}
+.panelPaging[hidden]{display:none!important}
+@media(min-width:760px){body>main:has(#deskNav){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(305px,1fr);gap:10px;margin-top:6px}
+body main>aside:has(#deskNav){display:block;position:sticky;top:4px;margin:0;padding:8px;min-width:0}
+body main>article:has(#stage){position:sticky;top:4px;align-self:start;padding:8px;min-width:0}
+body #stage:not(.large){height:clamp(185px,var(--sceneHeight,43vh),520px);min-height:0}
+body #tabs{margin:4px 0;gap:4px}
+body #tabs button{padding:5px 9px;min-height:40px}
+}
+@media(max-width:759px){body>main:has(#deskNav){display:flex;flex-direction:column;gap:4px;margin:4px 0}
+body main>article:has(#stage),body main>aside:has(#deskNav){width:100%;box-sizing:border-box;padding:5px;margin:0}
+body #stage:not(.large){height:clamp(150px,25dvh,260px);min-height:0;margin:2px 0}
+body main>article:has(#stage){position:sticky;top:0;z-index:3;background:white}
+#deskPanel{max-height:min(30dvh,240px)}
+}
+</style><script>
+(()=>{
+ const side=document.querySelector('main>aside'), stage=document.getElementById('stage')
+ const settings=document.querySelector('.viewSettings,#viewOptions')
+ if(!side||!stage||!settings)return
+ const article=stage.closest('article'),panel=document.createElement('div'),nav=document.createElement('div')
+ panel.id='deskPanel';nav.id='deskNav'
+ const children=[...side.children]
+ const groups={work:[],help:[],view:[settings]}
+ const special=document.getElementById('stepBox')
+ for(const node of children){
+ if(node===settings)continue
+ if(node.matches('h2'))continue
+ const help=node.matches('#hint,#guide,#formula,#note,#tip,#tips,#optHelp,#meterNote,p,ol')
+ groups[help?'help':'work'].push(node)
+ }
+ // Keep the original controls and their listeners attached to the same nodes.
+ const act=article.querySelector(':scope>#actions')
+ if(act&&!special)groups.work.unshift(act)
+ for(const node of article.querySelectorAll(':scope>#tools0,:scope>#tools7,:scope>#pauseBtn,:scope>#holdMotion,:scope>footer')){
+ if(node.id==='toolbar'||node.querySelector('canvas'))continue
+ if(node.matches('button')||node.querySelector('button:not([hidden]),input,select'))groups.work.unshift(node)
+ }
+ for(const node of side.querySelectorAll(':scope>h2'))node.hidden=true
+ side.prepend(nav,panel)
+ for(const [key,nodes] of Object.entries(groups)){
+ for(const node of nodes){panel.append(node);node.dataset.desk=key}
+ }
+ settings.open=true
+ const pager=document.createElement('div');pager.className='panelPaging'
+ const previous=document.createElement('button'),next=document.createElement('button'),position=document.createElement('span')
+ previous.textContent='↑ Вище';next.textContent='Нижче ↓';pager.append(previous,position,next);panel.after(pager)
+ function advance(direction){panel.scrollBy({top:direction*Math.max(70,panel.clientHeight-45),behavior:'instant'});layout()}
+ previous.onclick=()=>advance(-1);next.onclick=()=>advance(1)
+ function layout(){
+ const top=side.getBoundingClientRect().top
+ const height=Math.max(145,innerHeight-Math.max(4,top)-112)
+ side.style.setProperty('--usable',height+'px')
+ stage.style.setProperty('--sceneHeight',Math.min(innerHeight*.47,Math.max(185,innerHeight-Math.max(stage.getBoundingClientRect().top,4)-110))+'px')
+ const max=panel.scrollHeight-panel.clientHeight
+ pager.hidden=max<4;previous.disabled=panel.scrollTop<2;next.disabled=panel.scrollTop>=max-2
+ position.textContent=max<4?'':Math.min(100,Math.round(100*panel.scrollTop/max))+' %'
+ }
+ function select(key){
+ for(const node of panel.children)node.classList.toggle('inactiveGroup',node.dataset.desk!==key)
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.key===key))
+ panel.scrollTop=0;layout()
+ }
+ for(const [key,label] of [['work','Дослід'],['view','Вигляд'],['help','Підказки']]){
+ if(!groups[key].length)continue
+ const b=document.createElement('button');b.textContent=label;b.dataset.key=key;b.onclick=()=>select(key);nav.append(b)
+ }
+ select('work');addEventListener('resize',layout);panel.addEventListener('scroll',layout)
+ new ResizeObserver(layout).observe(panel)
+ for(const node of panel.children)new ResizeObserver(layout).observe(node)
+ addEventListener('load',layout)
+})()
+</script></html>
