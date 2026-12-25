@@ -1101,6 +1101,15 @@ sub.p3m-index{bottom:-.25em}sup.p3m-index{top:-.47em}
 body .resultsWrap.narrowResults #rows td.p3m-data-unit::before{content:none!important}
 body .resultsWrap.narrowResults #rows td.p3m-data-unit>.p3m-data-label{display:block!important;color:#345170;line-height:1.22;font-weight:600;font-size:14px;margin:0 0 4px}
 @media print{body .p3m-data-label{display:none!important}}
+
+/* Mathematical scripts, including pre-existing semantic tags, remain below/above the baseline even inside lab decks and print templates. */
+.p3m-index,#formula sub,#formula sup,#eq sub,#eq sup,#deckPage sub,#deckPage sup,#printout sub,#printout sup,#paper7 sub,#paper7 sup{font-size:.73em!important;font-style:normal!important;line-height:0!important;position:static!important}
+sub.p3m-index,#formula sub,#eq sub,#deckPage sub,#printout sub,#paper7 sub{vertical-align:sub!important}
+sup.p3m-index,#formula sup,#eq sup,#deckPage sup,#printout sup,#paper7 sup{vertical-align:super!important}
+.p3m-index.p3m-complex-index{line-height:1!important}
+
+.p3m-report-formula{display:block;margin:.8em 0 0;white-space:normal;break-inside:avoid}
+.p3m-report-formula-line{display:block;margin:.35em 0;white-space:normal}
 </style>
 <script id="p3math-module">
 /* Physics 3D: offline mathematical typography, presentation only. */
@@ -1110,15 +1119,19 @@ if(window.P3Math)return;
 const NS='http://www.w3.org/2000/svg';
 const lower='₀₁₂₃₄₅₆₇₈₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵧ',low='0123456789aehijklmnoprstuvxy';
 const upper='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏ',up='0123456789+−nk';
-const suffixes='повна|брус|тягар|тяг|ном|арх|атм|пр|тр|в|л|осі|після|занур|рідини|тіла|сум|сер|тяги|тяж|тер|пруж|рез|заг|спок|ковз|ст|бит|нас|зовн|гар|хол|вн|втр|об|ок|вих|зв|макс|кін|пот|кор|затр|повн|пов|вод|від|отр|поч|кінц|ш|д|с|р|з|кв|тр|к|п|Л|А|оп|кр|еф|мін|γ|max|min|∥|⊥';
+const suffixes='ковзання|нагр|охол|води|льоду|до|повна|брус|тягар|тяг|ном|арх|атм|пр|тр|в|л|осі|після|занур|рідини|тіла|сум|сер|тяги|тяж|тер|пруж|рез|заг|спок|ковз|ст|бит|нас|зовн|гар|хол|вн|втр|об|ок|вих|зв|макс|кін|пот|кор|затр|повн|пов|вод|від|отр|поч|кінц|ш|д|с|р|з|кв|тр|к|п|Л|А|оп|кр|еф|мін|γ|max|min|∥|⊥';
 const subRe=new RegExp('(?<![\\p{L}])([A-Za-zΑ-ωℰℓ])('+suffixes+')(?![\\p{L}])','gu');
+// Label forms with a separating space. Restrict to known physical quantities and
+// delimiters, rather than turning words in ordinary Ukrainian sentences into indices.
+const spacedSubRe=/(?<![\p{L}\p{N}])((?:[mctQ] (?:хол|гар|води|тіла|льоду)|p (?:до|після)|μ ковзання|[FvAEQPUINRS] (?:сер|кор|повна|ном|тяж|тер|пруж|арх|рез|к|п|гар|хол)))(\.)?(?=\s*[,=≈·×/;:)\]<>]|\s*$)/gu;
+const explicitSubRe=/(?<![\p{L}\p{N}])([A-Za-zΑ-ωℰℓ])_(?:\{([^{}]+)\}|([0-9]+|[A-Za-zа-яіїєґА-ЯІЇЄҐ]+))(?![\p{L}\p{N}])/gu;
 const specialLatin=/(?<![\p{L}])([vsa])([xy])(?![\p{L}])|(?<![\p{L}])([EX])([kpCL])(?![\p{L}])/gu;
 const subMark=/[₀-₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵧ]+/gu, supMark=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏ]+/gu;
 // Internally preserve explicit pre-existing sub/sup markup using private delimiters.
 const marker=/\uE100([^\uE101]+)\uE101|\uE102([^\uE103]+)\uE103/g;
 const markSub=s=>'\uE100'+s+'\uE101',markSup=s=>'\uE102'+s+'\uE103';
 const cleanMarkers=s=>s.replace(marker,(_,a,b)=>a??b);
-const normalize=s=>s.replace(/(?<![\p{L}])Eк,max(?![\p{L}])/gu,()=> 'E'+markSub('к,max')).replace(/(?<![\p{L}])v([₀-₉]+)([xy])(?![\p{L}])/gu,(_,n,c)=>'v'+markSub([...n].map(x=>low[lower.indexOf(x)]).join('')+c)).replace(subRe,(_,a,b)=>a+markSub(b)).replace(specialLatin,(_,a,b,c,d)=>(a||c)+markSub(b||d)).replace(/(?<![\p{L}\p{N}])([A-Za-zΑ-ωℰℓ])([0-9]{1,2})(?![\p{L}\p{N}])/gu,(_,a,b)=>a+markSub(b)).replace(/\^\(([^()]+)\)/g,(_,a)=>markSup(a)).replace(subMark,x=>markSub([...x].map(c=>low[lower.indexOf(c)]||c).join(''))).replace(supMark,x=>markSup([...x].map(c=>up[upper.indexOf(c)]||c).join('')));
+const normalize=s=>s.replace(/(?<![\p{L}])Eк,max(?![\p{L}])/gu,()=> 'E'+markSub('к,max')).replace(/(?<![\p{L}])v([₀-₉]+)([xy])(?![\p{L}])/gu,(_,n,c)=>'v'+markSub([...n].map(x=>low[lower.indexOf(x)]).join('')+c)).replace(spacedSubRe,(_,q,dot)=>q[0]+markSub(q.slice(2)+(dot||''))).replace(explicitSubRe,(_,a,b,c)=>a+markSub(b||c)).replace(subRe,(_,a,b)=>a+markSub(b)).replace(specialLatin,(_,a,b,c,d)=>(a||c)+markSub(b||d)).replace(/(?<![\p{L}\p{N}])([A-Za-zΑ-ωℰℓ])([0-9]{1,2})(?![\p{L}\p{N}])/gu,(_,a,b)=>a+markSub(b)).replace(/\^\(([^()]+)\)/g,(_,a)=>markSup(a)).replace(subMark,x=>markSub([...x].map(c=>low[lower.indexOf(c)]||c).join(''))).replace(supMark,x=>markSup([...x].map(c=>up[upper.indexOf(c)]||c).join('')));
 const glyphs='[A-Za-zΑ-ωℰℓℏ℧°′″∞√ΔΣ⟨⟩₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏ\uE100-\uE103]';
 const validWord=/^(?:[A-Za-zΑ-ωℰℓℏ℧ΔΣ⟨⟩∞√]+|[A-Za-zΑ-ωℰℓℏΔΣ]*\d+[A-Za-zΑ-ωℰℓℏΔΣ\d]*)$/u;
 const greekOrLatin=/[A-Za-zΑ-ωℰℓℏ]/u;
@@ -1230,7 +1243,7 @@ function fragment(a){
  }
  return frag
 }
-function isCandidate(s){return /[\/⁄∕₀-₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵧ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏ\uE100-\uE103]/.test(s)||/[A-Za-zΑ-ωℰℓ][а-яіїєґА-Я]{1,5}/u.test(s)||/(?<![A-Za-z])(?:[vsa][xy]|[EX][kpCL]|[A-Za-z][0-9]{1,2})(?![A-Za-z0-9])/.test(s)}
+function isCandidate(s){return s.search(spacedSubRe)>=0||s.search(explicitSubRe)>=0||s.search(subRe)>=0||/[\/⁄∕₀-₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵧ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏ\uE100-\uE103]/.test(s)||/[A-Za-zΑ-ωℰℓ][а-яіїєґА-Я]{1,5}/u.test(s)||/(?<![A-Za-z])(?:[vsa][xy]|[EX][kpCL]|[A-Za-z][0-9]{1,2})(?![A-Za-z0-9])/.test(s)}
 const skip='script,style,noscript,textarea,input,select,option,code,pre:not(#paper7):not(#printout),[contenteditable=true],.p3m-frac,.p3m-index,.p3m-rendered,.p3m-data-label';
 function htmlNode(n){if(!n.parentElement||n.parentElement.closest('a[href^="http"]')||n.parentElement.closest(skip)||n.parentElement.namespaceURI===NS||!isCandidate(n.data))return;
  const a=parse(n.data);if(!hasFormat(a))return;
@@ -1282,7 +1295,7 @@ function svgText(el){
  const old=svgOverlays.get(el);if(old){if(old.raw===raw&&old.g.isConnected)return;old.g.remove();if(old.visibility===null)el.removeAttribute('visibility');else el.setAttribute('visibility',old.visibility);svgOverlays.delete(el)}
  if(!isCandidate(raw))return;const a=parse(raw);if(!hasFormat(a))return;
  // Existing tspans for subs/sups are already correct unless a fraction also occurs.
- if(!a.some(x=>x.type==='frac')&&el.children.length)return;
+ if(!a.some(x=>x.type==='frac')&&el.children.length&&normalize(raw)===raw)return;
  let cs=getComputedStyle(el),size=parseFloat(el.getAttribute('font-size')||cs.fontSize)||16;
  let x=parseFloat(el.getAttribute('x')||'0'),y=parseFloat(el.getAttribute('y')||'0');
  if(!Number.isFinite(x+y)||el.getAttribute('x')?.includes(',')||el.getAttribute('y')?.includes(','))return;
@@ -1344,16 +1357,31 @@ function install(){
  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-unit']});
  // Registered after original prepare listeners; synchronous before the browser prints.
  window.addEventListener('beforeprint',()=>{
-  const report=document.getElementById('paper7');
-  // Grade 7's original print template has only readings. Include its current calculation formula when provided.
-  const source=document.querySelector('#formula > b, #eq > b');
-  if(report&&source&&/[=≈∝]/.test(source.textContent)&&!report.textContent.includes('Формула досліду:')){
-   report.append(document.createTextNode('\n\nФормула досліду: '),source.cloneNode(true));
+  const report=document.getElementById('paper7')||document.getElementById('printout');
+  const source=document.querySelector('#formula,#eq');
+  // Retain the original measurement/conclusion report and add calculation lines
+  // from the actual experiment, only if the report does not already contain them.
+  if(report&&source&&!report.querySelector('.p3m-report-formula')){
+   const lines=[];let line=document.createDocumentFragment();
+   const finish=()=>{if(line.childNodes.length){lines.push(line);line=document.createDocumentFragment()}};
+   for(const n of source.childNodes){
+    if(n.nodeType===1&&n.tagName==='BR'){finish();continue}
+    if(n.nodeType===1&&/^(DIV|P)$/.test(n.tagName)){finish();line.append(n.cloneNode(true));finish();continue}
+    line.append(n.cloneNode(true));
+   }finish();
+   const compact=x=>x.replace(/\s/g,'');
+   const old=compact(report.textContent);
+   const formulas=lines.filter(f=>/[=≈∝]/.test(f.textContent)&&!old.includes(compact(f.textContent)));
+   if(formulas.length){
+    const block=elt('span','p3m-report-formula');block.append(elt('strong','','Формули досліду'));
+    for(const row of formulas){const p=elt('span','p3m-report-formula-line');p.append(row);block.append(p)}
+    report.append(block)
+   }
   }
   scan(report);scan(document.getElementById('printout'));scan(document.body)
  });
 }
-window.P3Math={parse,find,normalize,scan,svgText,layout,hasFormat};
+window.P3Math={version:4,parse,find,normalize,scan,svgText,layout,hasFormat,isCandidate};
 // Canvas labels: only intercept actual math strings; preserve the native alignment and transform.
 try{
  const native=CanvasRenderingContext2D.prototype.fillText;
