@@ -1,19 +1,25 @@
-<!doctype html><html lang="uk"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Перехід до роботи · Фізика 3D</title>
-<style>body{font:18px/1.5 system-ui;max-width:36em;margin:12vh auto;padding:1em;color:#12203b}a{color:#194ebc}</style>
-<h1>Фізика 3D</h1><p id="info">Такої сторінки немає. Знайдіть потрібну роботу в каталозі.</p>
-<a id="home" href="/physics/">До каталогу робіт</a>
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фізика 3D — перехід зі старого посилання</title>
 <script>
-const aliases={"Fizyka_7_01_3D.html":"g7-l01","Fizyka_7_02_3D.html":"g7-l02","Fizyka_7_03_3D.html":"g7-l03","Fizyka_7_04_3D.html":"g7-l04","Fizyka_7_05_3D.html":"g7-l05","Fizyka_7_06_3D.html":"g7-l06","Fizyka_7_07_3D.html":"g7-l07","Fizyka_7_08_3D.html":"g7-l08","Fizyka_7_09_3D.html":"g7-l09","Fizyka_7_10_3D.html":"g7-l10","Fizyka_7_ER01_3D.html":"g7-er01","Fizyka_8_01.html":"g8-l01","Fizyka_8_02.html":"g8-l02","Fizyka_8_03.html":"g8-l03","Fizyka_8_04.html":"g8-l04","Fizyka_8_05.html":"g8-l05","Fizyka_8_06.html":"g8-l06","Fizyka_8_07.html":"g8-l07","Fizyka_8_08.html":"g8-l08","Fizyka_8_09.html":"g8-l09","Fizyka_8_10.html":"g8-l10","Fizyka_9_01.html":"g9-l01","Fizyka_9_02.html":"g9-l02","Fizyka_9_03.html":"g9-l03","Fizyka_9_04.html":"g9-l04","Fizyka_9_05.html":"g9-l05","Fizyka_9_06.html":"g9-l06","Fizyka_9_07.html":"g9-l07","Fizyka_9_08.html":"g9-l08","Fizyka_9_09.html":"g9-l09","Fizyka_9_10.html":"g9-l10","Fizyka_9_ER01.html":"g9-er01"}
-const file=location.pathname.split('/').pop();
-if(Object.prototype.hasOwnProperty.call(aliases,file)){
- const letter=new URLSearchParams(location.search).get('group');
- const group=/^[АБВГД]$/.test(letter||'')?letter:'А';
- const url=new URL('./index.html',location.href);
- url.hash=aliases[file]+'-'+encodeURIComponent(group);
- document.getElementById('info').textContent='Відкриваємо роботу для '+file[7]+'-'+group+'…';
- const link=document.getElementById('home');
- link.href=url.href; link.textContent='Відкрити роботу';
- location.replace(url.href);
-}
-</script></html>
+(function(){
+ const here=new URL(location.href), path=here.pathname;
+ const oldLesson=/\/lessons(?:\/index\.html)?\/?$/i;
+ const oldLab=/\/(?:labs|lab)(?:\/index\.html)?\/?$/i;
+ let target=null,hash=here.hash;
+ if(oldLesson.test(path))target=path.replace(oldLesson,'/lessons.html');
+ else if(oldLab.test(path))target=path.replace(oldLab,'/labs.html');
+ else{
+   const map={"fizyka_7_er01_3d.html":"#g7-er01","fizyka_7_01_3d.html":"#g7-l01","fizyka_7_02_3d.html":"#g7-l02","fizyka_7_03_3d.html":"#g7-l03","fizyka_7_04_3d.html":"#g7-l04","fizyka_7_05_3d.html":"#g7-l05","fizyka_7_06_3d.html":"#g7-l06","fizyka_7_07_3d.html":"#g7-l07","fizyka_7_08_3d.html":"#g7-l08","fizyka_7_09_3d.html":"#g7-l09","fizyka_7_10_3d.html":"#g7-l10","fizyka_8_01.html":"#g8-l01","fizyka_8_02.html":"#g8-l02","fizyka_8_03.html":"#g8-l03","fizyka_8_04.html":"#g8-l04","fizyka_8_05.html":"#g8-l05","fizyka_8_06.html":"#g8-l06","fizyka_8_07.html":"#g8-l07","fizyka_8_08.html":"#g8-l08","fizyka_8_09.html":"#g8-l09","fizyka_8_10.html":"#g8-l10","fizyka_9_er01.html":"#g9-er01","fizyka_9_01.html":"#g9-l01","fizyka_9_02.html":"#g9-l02","fizyka_9_03.html":"#g9-l03","fizyka_9_04.html":"#g9-l04","fizyka_9_05.html":"#g9-l05","fizyka_9_06.html":"#g9-l06","fizyka_9_07.html":"#g9-l07","fizyka_9_08.html":"#g9-l08","fizyka_9_09.html":"#g9-l09","fizyka_9_10.html":"#g9-l10","fizyka_10_01.html":"#g10-l01","fizyka_10_02.html":"#g10-l02","fizyka_10_03.html":"#g10-l03","fizyka_10_04.html":"#g10-l04","fizyka_10_05.html":"#g10-l05","fizyka_10_06.html":"#g10-l06","fizyka_10_07.html":"#g10-l07","fizyka_10_08.html":"#g10-l08","fizyka_10_09.html":"#g10-l09","fizyka_10_10.html":"#g10-l10","fizyka_11_01.html":"#g11-l01","fizyka_11_02.html":"#g11-l02","fizyka_11_03.html":"#g11-l03","fizyka_11_04.html":"#g11-l04","fizyka_11_05.html":"#g11-l05","fizyka_11_06.html":"#g11-l06","fizyka_11_07.html":"#g11-l07","fizyka_11_08.html":"#g11-l08","fizyka_11_09.html":"#g11-l09","fizyka_11_10.html":"#g11-l10"},leaf=path.split('/').pop();
+   let name='';try{name=decodeURIComponent(leaf).toLowerCase()}catch{}
+   if(Object.prototype.hasOwnProperty.call(map,name)){
+    target=path.slice(0,path.lastIndexOf('/')+1).replace(/\/(?:labs|lab)\/$/i,'/')+'labs.html';
+    hash=map[name];
+    if(here.hash&&/^#g(?:[789]|1[01])-(?:l|er)\d{2}(?:-[^/]+)?$/i.test(here.hash))hash=here.hash;
+   }
+ }
+ if(target){const dest=new URL(here.href);dest.pathname=target;dest.hash=hash;location.replace(dest.href);}
+})();
+</script>
+<style>body{font:16px/1.6 system-ui;background:#eff5ff;color:#133457;display:grid;place-items:center;min-height:95vh;margin:0}main{background:white;border:1px solid #d8e6f5;border-radius:18px;max-width:460px;padding:26px;margin:16px}a{color:#205ed8;font-weight:650}</style>
+</head><body><main><h1>Фізика 3D</h1><p>Посилання застаріло або сторінку не знайдено. Якщо автоматичний перехід не відбувся, відкрийте потрібний розділ:</p><p><a href="https://uzhlyceum1.github.io/physics/">Головна</a> · <a href="https://uzhlyceum1.github.io/physics/labs.html">Лабораторні</a> · <a href="https://uzhlyceum1.github.io/physics/lessons.html">Уроки</a></p></main></body></html>

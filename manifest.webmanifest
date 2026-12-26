@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "Фізика 3D — Віртуальна лабораторія фізики та астрономії",
+  "short_name": "Фізика 3D",
+  "description": "Інтерактивні роботи та уроки фізики й астрономії для 7–11 класів",
+  "lang": "uk",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8fc",
+  "theme_color": "#205ed8",
+  "icons": [{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]
+}
