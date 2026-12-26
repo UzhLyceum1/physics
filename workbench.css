@@ -214,3 +214,11 @@
  #pilotTest .rqt-footer{min-width:0}
  #pilotTest .rqt-card .test-option{min-width:0;overflow-wrap:anywhere}
 }
+
+@media screen{
+ body.p3WorkbenchLab .p3WorkModel button.modelZoom{display:inline-flex!important;align-items:center;justify-content:center;font:650 14px/1.25 var(--wb-font)!important;width:auto!important;max-width:100%!important;height:auto!important;min-height:44px;white-space:normal!important;padding:7px 10px!important}
+ body.p3WorkbenchLab .viewBar:has(.modelZoom){flex-wrap:wrap}
+}
+@media screen and (max-width:540px){
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkActions.p3CompactTools.p3q-top-tools{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 44px!important}
+}

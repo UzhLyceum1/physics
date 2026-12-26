@@ -32,8 +32,30 @@ window.p3MountLabHeader=function(frame){
    doc.querySelectorAll(selector).forEach(el=>el.classList.add(...classes.split(' ')));
   }
   doc.body.classList.add('p3WorkbenchLab');
-  const nav=banner.querySelectorAll('nav a');
-  for(const a of banner.querySelectorAll('a')){a.target='_parent';if(a.getAttribute('href')?.startsWith('#'))a.href=new URL('labs.html#'+(location.hash.match(/^#g(7|8|9|10|11)-/i)?.[1]||'all'),location.href).href;}
+  // Keep one page fullscreen control. Preserve each model's own enlarged view.
+  const extra=doc.querySelector('header .p3ToolFull');
+  const modelZoom=doc.querySelector('.viewBar .fullBtn');
+  if(extra && extra.id==='wideV' && !modelZoom){
+   const toolbar=doc.querySelector('#toolbar')||doc.querySelector('.p3WorkModel');
+   if(toolbar){
+    extra.classList.remove('p3ToolFull','p3WorkIcon','p3q-top-full');
+    extra.classList.add('p3LabButton','modelZoom');
+    toolbar.append(extra);
+   }
+  }else if(extra){ extra.remove(); }
+  const zoom=modelZoom||doc.querySelector('.modelZoom');
+  if(zoom){
+   function labelZoom(){
+    const active=doc.body.matches('.expanded,.bigV');
+    const label=active?'Згорнути установку':'Збільшити установку';
+    zoom.classList.add('modelZoom');
+    zoom.textContent=label;zoom.title=label;
+    zoom.setAttribute('aria-label',label);zoom.setAttribute('aria-pressed',String(active));
+   }
+   labelZoom();
+   new MutationObserver(labelZoom).observe(doc.body,{attributes:true,attributeFilter:['class']});
+  }
+  for(const a of banner.querySelectorAll('a')){if(!a.classList.contains('schoolPortalLink'))a.target='_parent';if(a.getAttribute('href')?.startsWith('#'))a.href=new URL('labs.html#'+(location.hash.match(/^#g(7|8|9|10|11)-/i)?.[1]||'all'),location.href).href;}
   const board=banner.querySelector('#boardMode'),full=banner.querySelector('#fullscreen'),parentBoard=source.querySelector('#boardMode');
   function syncBoard(){const on=parentBoard.getAttribute('aria-pressed')==='true';board.setAttribute('aria-pressed',String(on));doc.documentElement.dataset.board=on?'yes':'no';doc.body.classList.toggle('p3PortalBoard',on);}
   syncBoard();board.addEventListener('click',()=>{parentBoard.click();syncBoard()});
