@@ -751,6 +751,7 @@ nav{justify-content:center}
 .notes{margin-top:var(--gap);padding:21px 24px;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
 .notes>div+div{border-left:1px solid var(--line);padding-left:24px}
 .notes p{margin-top:9px;font-size:1.01rem;line-height:1.56}
+#observe{white-space:pre-line;overflow-wrap:anywhere;line-height:1.65}
 .notes>div+div h2{color:#0b7569}
 #shareLesson{color:var(--accent);white-space:nowrap}
 #playback .miniRow label{display:flex;align-items:center;gap:6px;font-weight:500;font-size:.88rem}
@@ -1736,6 +1737,42 @@ window.p3NormalizeLessonRoute=function(hash){
  return id;
 };
 </script>
+
+<style id="p3LessonSideLayout">
+#workshop .vizrow{align-items:start}
+#workshop .p3WorkSide{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);align-content:start;align-items:start}
+#workshop .p3WorkSide>#settings{min-width:0;align-self:start}
+#workshop .p3WorkSide>.notes{margin:0;min-width:0;grid-template-columns:minmax(0,1fr);gap:14px;padding:17px 20px;align-items:start}
+#workshop .p3WorkSide>.notes>div{min-width:0;overflow-wrap:anywhere}
+#workshop .p3WorkSide>.notes>div+div{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
+#workshop .p3WorkSide>.notes h2{font-size:1.15rem}
+#workshop .p3WorkSide>.notes p{margin-top:7px;font-size:.98rem;line-height:1.55}
+#workshop .p3WorkSide #observe{white-space:pre-line;line-height:1.65}
+@media(max-width:850px){#workshop .p3WorkSide>.notes{padding:16px;gap:12px}#workshop .p3WorkSide>.notes>div+div{padding-top:12px}}
+</style>
+<style id="p3-responsive-qa-v315">
+/* One responsive dialog and control layout for all 675 demonstrations. */
+#lens{box-sizing:border-box;width:min(99vw,1760px);height:97vh;max-height:100vh;height:97dvh;max-height:100dvh;min-width:0}
+#lens .lensTop,#lens .lensTime{min-width:0;max-width:100%;box-sizing:border-box}
+#lens .lensTop strong{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+#lens #timeline{min-width:0;max-width:100%}
+#lens #timeline label{min-width:0;flex:0 1 auto}
+#lens #clock{width:100%;min-width:0}
+#workshop #exampleBar button,#workshop #raySteps button,#lens #exampleBar button,#lens #raySteps button{min-width:0;max-width:calc(100% - 4px);white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:750px){
+ #lens{width:100vw;max-width:100vw;height:100vh;height:100dvh;margin:0;overflow-x:hidden}
+ #lens .lensTop{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;gap:6px;padding:6px}
+ #lens .lensTop strong{grid-column:1/-1;font-size:.92rem;text-align:center}
+ #lens .lensTop button{min-width:0;width:100%;min-height:44px;padding:5px 4px}
+ #lens #lensTopEnd{margin:0}
+ #lens .lensTime{display:grid;grid-template-columns:minmax(0,1fr);padding:7px;gap:6px}
+ #lens #play{width:100%;min-height:44px}
+ #lens #timeline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;width:100%}
+ #lens #clock{min-width:0;width:100%;height:36px}
+ #lens #timeline label{white-space:nowrap}
+ #lens #stage{min-width:0}
+}
+</style>
 </head>
 <body>
 <a href="#catalog" class="skip">До каталогу</a>
@@ -1863,14 +1900,16 @@ window.p3NormalizeLessonRoute=function(hash){
 <p id="phaseNote" hidden></p><div id="saved" hidden><details id="savedDetails"><summary><strong>Збережений кадр</strong> <span id="savedAt"></span></summary>
 <div id="snap"></div><p id="savedParams"></p></details><div class="readings" id="oldMetrics"></div></div>
 <div id="teacherCue"><div><strong>На що дивитися</strong><p id="hint"></p></div><div id="tools"><button class="toolBtn" id="moment" type="button" title="Відкрити приклад і зупинити анімацію">Показати приклад</button><button class="toolBtn" id="pin" type="button">Зберегти кадр</button><button class="toolBtn" id="zoom" type="button">Збільшити схему</button></div></div></div>
+<div class="p3WorkSide">
 <aside class="box p3WorkCard p3WorkGuide" id="settings"><h2 class="p3WorkSectionTitle">Керування моделлю</h2>
 <div id="parameters"></div><div id="hrKey" hidden><strong>Як читати діаграму</strong><br>← Лівіше поверхня гарячіша.<br>↑ Вище зоря випромінює більше енергії за секунду.<br><span>M☉, L☉ і R☉ — маса, світність і радіус Сонця. Бліді точки позначають інші зорі для порівняння.</span></div><nav id="astroLinks" aria-label="Пов’язані демонстрації про зорі" hidden></nav>
 <div id="playback">
 <div id="timeline"><label for="clock" class="reading"><span>Перебіг досліду</span> <output id="now"></output></label><input type="range" id="clock" min="0" step=".01" value="0" aria-label="Перебіг досліду"></div>
 <div class="playrow"><button class="primary" id="play"></button><button id="again" class="toolBtn">↺ Спочатку</button></div>
 <div class="miniRow" id="pace"><label><input id="loop" type="checkbox">Повторювати</label><select id="speed" aria-label="Темп відтворення"><option value=".25">× 0,25</option><option value=".5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option></select></div>
-</div></aside></div>
-<section class="box notes p3WorkCard p3WorkNotes"><div><h2>Як це працює</h2><p id="why"></p></div><div><h2>Що спостерігаємо</h2><p id="observe"></p></div></section>
+</div></aside>
+<section class="box notes p3WorkCard p3WorkNotes" aria-label="Пояснення та спостереження"><div><h2>Як це працює</h2><p id="why"></p></div><div><h2>Що спостерігаємо</h2><p id="observe"></p></div></section>
+</div></div>
 </section>
 
 </main>
@@ -6358,7 +6397,7 @@ function D(lab,[label,min,init,max,un='',step=1],eq,ask,why,fn,cue=.72){
    else if(nums[0]>=nums[1]&&nums[1]>=nums[2]&&nums[0]>nums[2])trend=' Показ зменшується.';
   }
  }
- a.comparison='«'+label+'» — «'+name+'»: '+cases.map((r,i)=>stops[i][0]+' → '+r[metric][1]).join('; ')+'.'+trend;
+ a.comparison='«'+label+'» — «'+name+'»:\n'+cases.map((r,i)=>stops[i][0]+' → '+r[metric][1]).join('\n')+(trend?'\n'+trend.trim():'');
  };
  guides[key]=a.cue;
  if(j===0){main=a;base.push(a)}else{a.main=main;a.altDemo=true;a.thirdDemo=j===2;main[j===1?'second':'third']=a}j++
@@ -10676,15 +10715,15 @@ module.exports = GZheader;
 /* Physics 3D: one static illustrated test for each lesson; no live experiment controls. */
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id),workshop=$('workshop'),notes=workshop.querySelector('.notes');
+const $=id=>document.getElementById(id),workshop=$('workshop'),workspace=workshop.querySelector('.vizrow');
 const bank=JSON.parse($('p3StaticTestBank').textContent);
 const letters=['А','Б','В','Г'];
 const pilotKey='g9-p25',pilotQuestions=[{"level":0,"topic":0,"prompt":"Промінь світла переходить із повітря у воду під ненульовим кутом падіння. Як змінюється його напрям?","options":["Відхиляється від нормалі","Наближається до нормалі","Не змінює напряму","Поширюється вздовж межі середовищ"],"correct":1,"explanation":"Вода має більший показник заломлення, ніж повітря. Тому кут заломлення менший від кута падіння: промінь наближається до нормалі."},{"level":0,"topic":2,"prompt":"На дні посудини з водою лежить монета. Спостерігаємо її зверху. Де здається розташованою монета?","options":["На справжній глибині","Глибше, ніж насправді","Ближче до поверхні води, ніж насправді","На поверхні води незалежно від глибини"],"correct":2,"explanation":"Світло від монети заломлюється на межі води й повітря. Око сприймає уявне зображення монети вище від її справжнього положення."},{"level":1,"topic":1,"prompt":"Завдяки якому явищу світло може поширюватися вздовж оптичного волокна, не виходячи крізь його бічну поверхню?","options":["Розсіювання світла","Дисперсія світла","Поглинання світла оболонкою","Повне внутрішнє відбивання"],"correct":3,"explanation":"Коли світло йде від середовища з більшим показником заломлення до середовища з меншим і кут падіння перевищує граничний, світло повністю відбивається всередину."},{"level":1,"topic":2,"prompt":"Монета під водою здається ближчою до поверхні. Чому око бачить її уявне зображення, а не справжнє положення?","options":["Око сприймає заломлені промені як такі, що поширювалися прямолінійно","Вода збільшує справжній розмір монети","Світло відбивається лише від дна посудини","Глибина води фізично зменшується під дією світла"],"correct":0,"explanation":"Виходячи з води в повітря, промені відхиляються від нормалі. Якщо продовжити їх назад по прямих, вони перетнуться вище від монети — там і сприймається уявне зображення."},{"level":2,"topic":0,"prompt":"Світло переходить із повітря (n₁ = 1,00) у скло (n₂ = 1,50). Якщо sin α = 0,60 (α — кут падіння), чому дорівнює sin β (β — кут заломлення)?","options":["0,90","0,60","0,40","0,25"],"correct":2,"explanation":"За законом заломлення n₁ sin α = n₂ sin β. Отже, sin β = 0,60 : 1,50 = 0,40."},{"level":2,"topic":1,"prompt":"Промінь усередині скла падає на межу під кутом 50° до нормалі. Граничні кути: скло — повітря 42°, скло — вода 63°. Де відбудеться повне внутрішнє відбивання?","options":["На обох межах","Лише на межі скла з повітрям","Лише на межі скла з водою","На жодній із меж"],"correct":1,"explanation":"50° > 42°, тому на межі скла з повітрям є повне внутрішнє відбивання. 50° < 63°, тому на межі скла з водою частина світла заломлюється."}];
 const pilotLevels=['Початковий','Середній','Високий'];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const states=new Map();
-const test=document.createElement('section');test.id='pilotTest';test.className='p3q';test.hidden=true;test.setAttribute('aria-labelledby','pilotTitle');notes.after(test);
-const continuation=document.createElement('section');continuation.id='pilotContinue';continuation.className='box p3q';continuation.hidden=true;notes.after(continuation);
+const test=document.createElement('section');test.id='pilotTest';test.className='p3q';test.hidden=true;test.setAttribute('aria-labelledby','pilotTitle');workspace.after(test);
+const continuation=document.createElement('section');continuation.id='pilotContinue';continuation.className='box p3q';continuation.hidden=true;workspace.after(continuation);
 let activeKey=null,lesson=null,state=null,returnKey=null;
 const urls=new Map();
 const bankMeta=JSON.parse($('p3StaticTestMeta').textContent);
