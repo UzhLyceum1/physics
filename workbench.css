@@ -1,0 +1,216 @@
+/* Фізика 3D — one workbench for labs, physics lessons and astronomy lessons.
+   Layout only: model SVG, canvas, equations, data and interactions remain independent. */
+:root{
+ --wb-bg:#f5f7fb;--wb-card:#fff;--wb-ink:#13213c;--wb-muted:#52677f;
+ --wb-line:#dce3ee;--wb-blue:#2058d8;--wb-soft:#f3f6fb;--wb-selected:#173e76;
+ --wb-green:#087662;--wb-radius:16px;--wb-gap:14px;--wb-pad:14px;
+ --wb-control:44px;--wb-title:clamp(20px,1.65vw,29px);
+ --wb-section:clamp(18px,1.3vw,23px);
+ --wb-font:Onest,system-ui,Arial,sans-serif;
+}
+@media(min-width:1500px){:root{--wb-gap:16px;--wb-pad:18px;--wb-control:50px}}
+@media(max-width:650px){:root{--wb-gap:10px;--wb-pad:11px;--wb-radius:13px;--wb-title:20px}}
+@media screen{
+ /* Same width and gutters as the global navigation, without squeezing physical models. */
+ body.p3UnifiedLab.p3WorkbenchLab:not(.expanded):not(.bigV):not(.big):not(.p3q-full-fallback){
+  width:100%!important;max-width:none!important;padding:0 var(--p3-gutter) 28px!important;
+  margin:0 auto!important;background:var(--wb-bg)!important;
+  font-family:var(--wb-font)!important;color:var(--wb-ink)!important;
+ }
+ body.p3UnifiedLab.p3WorkbenchLab:not(.expanded):not(.bigV):not(.big):not(.p3q-full-fallback) #portalHeader{
+  width:calc(100% + 2 * var(--p3-gutter));margin:0 calc(-1 * var(--p3-gutter)) var(--wb-gap);border-radius:0;
+ }
+ #workshop:not([hidden]){margin:var(--wb-gap) 0 28px;min-width:0}
+ body.p3WorkbenchLab{--p3-lab-bg:var(--wb-bg);--p3-lab-ink:var(--wb-ink);--p3-lab-line:var(--wb-line);--p3-lab-blue:var(--wb-blue);--p3-lab-radius:var(--wb-radius);--p3-lab-gap:var(--wb-gap);--p3-lab-pad:var(--wb-pad)}
+ /* Compact title panel: same grid, metadata, title and actions across grades. */
+ #workshop #crumb.p3WorkHeader,
+ body.p3WorkbenchLab:not(.expanded):not(.bigV)>header.labHeader.p3CompactHeader.p3WorkHeader{
+  box-sizing:border-box!important;display:grid!important;grid-template-columns:var(--wb-control) minmax(0,1fr) auto!important;
+  grid-template-areas:"home heading actions"!important;align-items:center!important;
+  gap:10px 12px!important;padding:var(--wb-pad)!important;min-width:0!important;
+  border:1px solid var(--wb-line)!important;border-radius:var(--wb-radius)!important;
+  background:var(--wb-card)!important;color:var(--wb-ink)!important;box-shadow:none!important;
+  margin:0 0 var(--wb-gap)!important;font-family:var(--wb-font)!important
+ }
+ #workshop .p3WorkHeading,
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkHeading{
+  grid-area:heading!important;display:flex!important;flex-direction:column;gap:4px;min-width:0!important;
+  padding:0!important;margin:0!important;align-items:flex-start!important;width:auto!important
+ }
+ #workshop .p3WorkHeading h1,
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkHeading h1{
+  font:750 var(--wb-title)/1.2 var(--wb-font)!important;color:var(--wb-ink)!important;
+  margin:0!important;padding:0!important;letter-spacing:-.028em!important;overflow-wrap:anywhere;text-wrap:pretty
+ }
+ #workshop .p3WorkMeta,
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkMeta small{
+  font:700 clamp(11px,.85vw,14px)/1.35 var(--wb-font)!important;color:var(--wb-muted)!important;
+  letter-spacing:.045em!important;text-transform:uppercase;overflow-wrap:anywhere;margin:0!important
+ }
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkMeta .p3q-class-badge{
+  background:#eaf1ff!important;color:var(--wb-blue)!important;font-family:var(--wb-font)!important
+ }
+ #workshop .p3WorkBack,body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkBack{grid-area:home!important;align-self:center}
+ #workshop .p3WorkActions,
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkActions.p3CompactTools.p3q-top-tools{
+  display:flex!important;grid-area:actions!important;gap:7px!important;flex-wrap:wrap!important;
+  justify-content:flex-end!important;align-items:center!important;min-width:0!important;width:auto!important;margin:0!important;padding:0!important
+ }
+ #workshop #crumb .p3WorkButton,
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkButton{
+  box-sizing:border-box!important;display:inline-flex!important;justify-content:center!important;align-items:center!important;
+  gap:7px!important;min-height:var(--wb-control)!important;height:var(--wb-control)!important;padding:0 12px!important;
+  margin:0!important;border-radius:11px!important;background:var(--wb-soft)!important;color:#174779!important;
+  border:1px solid var(--wb-line)!important;font:650 clamp(13px,.9vw,16px)/1.25 var(--wb-font)!important;
+  text-decoration:none!important;box-shadow:none!important;white-space:nowrap!important
+ }
+ #workshop #crumb :is(.p3WorkBack,.p3WorkIcon),
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader :is(.p3WorkBack,.p3WorkIcon){
+  flex:0 0 var(--wb-control)!important;width:var(--wb-control)!important;min-width:var(--wb-control)!important;
+  max-width:var(--wb-control)!important;padding:0!important
+ }
+ #workshop #crumb .p3WorkBack{font-size:23px!important}
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader :is(.p3WorkBack,.p3WorkIcon){font-size:0!important;gap:0!important}
+ #workshop #crumb .p3WorkPrimary,
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3CompactTools .p3WorkPrimary{
+  background:var(--wb-blue)!important;color:#fff!important;border-color:var(--wb-blue)!important
+ }
+ #workshop #crumb .p3WorkButton:not(.p3WorkPrimary):hover,
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkButton:not(.p3WorkPrimary):hover{background:#eaf1ff!important;border-color:#a8bfe7!important}
+ #workshop #crumb .p3WorkPrimary:hover,body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkPrimary:hover{background:#1645b5!important}
+ /* Identical option bar with selected choice visible; physical controls within the scene untouched. */
+ #workshop #variants.p3WorkChooser,
+ body.p3WorkbenchLab .p3LabChoices.p3WorkChooser{
+  box-sizing:border-box!important;display:flex!important;align-items:stretch!important;justify-content:flex-start!important;
+  flex-wrap:wrap!important;gap:7px!important;padding:7px!important;margin:0 0 var(--wb-gap)!important;min-width:0!important;
+  width:100%!important;background:var(--wb-card)!important;border:1px solid var(--wb-line)!important;border-radius:var(--wb-radius)!important
+ }
+ #workshop #variants.p3WorkChooser a,
+ body.p3WorkbenchLab .p3LabChoices.p3WorkChooser button{
+  box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  max-width:100%!important;min-height:var(--wb-control)!important;margin:0!important;padding:8px 12px!important;
+  background:var(--wb-soft)!important;color:#174779!important;border:1px solid var(--wb-line)!important;
+  border-radius:11px!important;font:650 clamp(13px,.9vw,16px)/1.25 var(--wb-font)!important;white-space:normal;text-decoration:none
+ }
+ body.p3WorkbenchLab .p3LabChoices.p3WorkChooser #values{gap:7px!important}
+ #workshop #variants.p3WorkChooser a[aria-current],
+ body.p3WorkbenchLab .p3LabChoices.p3WorkChooser button:is(.on,[aria-pressed=true]){
+  background:var(--wb-selected)!important;border-color:var(--wb-selected)!important;color:white!important;
+ }
+ #workshop #variants.p3WorkChooser a[aria-current] span{background:#ffffff22!important;color:#fff!important}
+ #workshop #variants.p3WorkChooser a:not([aria-current]) span{background:#e5edfc!important;color:#2058b3!important}
+ #workshop .p3WorkLead{color:var(--wb-muted);font:500 15px/1.45 var(--wb-font);margin:0 0 var(--wb-gap);overflow-wrap:anywhere}
+ #workshop .p3WorkLead:empty{display:none}
+ /* Shared two-column working surface. Retain any lab-specific enlarged/expanded view. */
+ #workshop .vizrow.p3WorkGrid,
+ body.p3WorkbenchLab.p3UnifiedLab:not(.expanded):not(.bigV):not(.big):not(.p3q-full-fallback) .p3LabWorkspace.p3WorkGrid{
+  display:grid!important;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)!important;
+  align-items:start!important;gap:var(--wb-gap)!important;min-width:0!important
+ }
+ #workshop .p3WorkCard,
+ body.p3WorkbenchLab.p3UnifiedLab .p3LabCard.p3WorkCard{
+  box-sizing:border-box!important;min-width:0!important;background:var(--wb-card)!important;
+  border:1px solid var(--wb-line)!important;border-radius:var(--wb-radius)!important;
+  box-shadow:none!important;padding:var(--wb-pad)!important;color:var(--wb-ink)!important
+ }
+ #workshop .p3WorkSectionTitle,
+ body.p3WorkbenchLab.p3UnifiedLab .p3WorkSectionTitle{
+  font:750 var(--wb-section)/1.25 var(--wb-font)!important;color:var(--wb-ink)!important;
+  letter-spacing:-.025em!important;overflow-wrap:anywhere;margin:0 0 9px!important
+ }
+ #workshop #scene.p3WorkCard{gap:9px}
+ #workshop #scene>.p3WorkSectionTitle{margin:0!important}
+ #workshop #settings.p3WorkCard{gap:12px}
+ #workshop #settings>.p3WorkSectionTitle{margin:0!important}
+ #workshop #scene>#stage,
+ body.p3WorkbenchLab .p3LabScene.p3WorkScene{border-radius:11px!important}
+ #workshop #teacherCue{border:1px solid var(--wb-line);border-radius:11px;background:var(--wb-soft);padding:12px}
+ #workshop #teacherCue #tools{min-width:0;flex-wrap:wrap}
+ #workshop #teacherCue #tools button{white-space:normal}
+ #workshop .p3WorkNotes{margin-top:var(--wb-gap)}
+ #workshop .p3WorkNotes h2{font:750 var(--wb-section)/1.25 var(--wb-font);color:var(--wb-ink)}
+ /* Unified chrome controls: active/record/validation status distinctions are retained. */
+ #workshop :is(#teacherCue,#settings) :is(button.toolBtn,button#play,button#moment,button#pin,button#zoom),
+ body.p3WorkbenchLab.p3UnifiedLab .p3LabButton.p3WorkButton{
+  border-radius:11px!important;min-height:var(--wb-control)!important;
+  font-family:var(--wb-font)!important;font-weight:650!important;
+ }
+ body.p3WorkbenchLab .p3WorkReport input,body.p3WorkbenchLab .p3WorkReport textarea,
+ body.p3WorkbenchLab .p3WorkResults input{font-family:var(--wb-font)!important}
+ #workshop #p3qContinue:not([hidden]){border-color:var(--wb-line);border-radius:var(--wb-radius);padding:var(--wb-pad)}
+ #workshop .pilot-continue-btn{background:var(--wb-blue);border-radius:11px;min-height:var(--wb-control)}
+ /* Same full-screen self-check panel; content and illustration sizes remain responsive. */
+ #pilotTest{--q-ink:var(--wb-ink);--q-muted:var(--wb-muted);--q-line:var(--wb-line);--q-sheet:var(--wb-card);--q-wash:var(--wb-soft);--q-blue:var(--wb-blue);font-family:var(--wb-font)!important}
+ #pilotTest :is(.rqt-card,.rqt-result){border:1px solid var(--wb-line)!important;border-radius:var(--wb-radius)!important;background:var(--wb-card)!important;box-shadow:none!important}
+ #pilotTest :is(.test-option,.rqt-close,.rqt-footer button,.rqt-result button){border-radius:11px!important;font-family:var(--wb-font)!important}
+ #pilotTest .rqt-title{color:var(--wb-ink)!important}
+ #pilotTest .rqt-footer .p3q-primary,#pilotTest .rqt-result .p3q-primary{background:var(--wb-blue)!important;border-color:var(--wb-blue)!important;color:white!important}
+ body.p3WorkbenchLab #pilotTest>:is(.rqt-top,.rqt-progress,.rqt-card,.rqt-message,.rqt-footer,.rqt-result){width:min(100%,1500px);margin-inline:auto}
+ #workshop .p3WorkButton:focus-visible,#workshop #variants a:focus-visible,body.p3WorkbenchLab .p3WorkButton:focus-visible{outline:3px solid var(--wb-blue)!important;outline-offset:2px!important}
+ /* Keep the one-question screen and enlarged models isolated from the workspace. */
+ body.refraction-quiz #workshop :is(.p3WorkHeader,.p3WorkChooser,.p3WorkLead),#workshop.p3-test-mode .p3WorkGrid{display:none!important}
+}
+@media screen and (max-width:1050px){
+ #workshop #crumb.p3WorkHeader,
+ body.p3WorkbenchLab:not(.expanded):not(.bigV)>header.labHeader.p3CompactHeader.p3WorkHeader{
+  grid-template-columns:var(--wb-control) minmax(0,1fr)!important;
+  grid-template-areas:"home heading" "actions actions"!important
+ }
+}
+@media screen and (max-width:900px){
+ #workshop .vizrow.p3WorkGrid,
+ body.p3WorkbenchLab.p3UnifiedLab:not(.expanded):not(.bigV):not(.big):not(.p3q-full-fallback) .p3LabWorkspace.p3WorkGrid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media screen and (max-width:540px){
+ #workshop #crumb.p3WorkHeader,
+ body.p3WorkbenchLab:not(.expanded):not(.bigV)>header.labHeader.p3CompactHeader.p3WorkHeader{
+  grid-template-areas:"home heading" "actions actions"!important;gap:8px!important
+ }
+ #workshop .p3WorkActions,
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkActions.p3CompactTools.p3q-top-tools{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) var(--wb-control) var(--wb-control)!important;gap:5px!important
+ }
+ #workshop #crumb .p3WorkButton,
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3CompactTools .p3WorkButton{
+  font-size:12px!important;padding:0 4px!important;white-space:normal!important;overflow-wrap:normal;text-align:center
+ }
+ #workshop #crumb .p3WorkBack{font-size:22px!important}
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3CompactTools .p3WorkIcon{font-size:0!important;padding:0!important}
+ #workshop #variants.p3WorkChooser a{flex:1 1 100%;justify-content:flex-start}
+ body.p3WorkbenchLab .p3LabChoices.p3WorkChooser button{flex:1 1 auto}
+ #workshop .p3WorkLead{font-size:14px}
+}
+@media print{.p3WorkHeader .p3WorkActions,.p3WorkHeader .p3WorkBack,.p3WorkChooser{display:none!important}}
+/* Explicit specificity: quiz pages must never display the experiment navigation. */
+@media screen{
+ body.refraction-quiz #workshop #crumb.p3WorkHeader,
+ body.refraction-quiz #workshop #variants.p3WorkChooser,
+ body.refraction-quiz #workshop #lead.p3WorkLead{display:none!important}
+ #workshop #crumb .p3WorkButton[aria-disabled=true]{opacity:.38!important;pointer-events:none}
+ #workshop #crumb .p3WorkButton[hidden]{display:none!important}
+ #workshop #scene>#stage:focus-visible{outline:3px solid var(--wb-blue);outline-offset:-3px}
+}
+
+/* Narrow devices: preserve the title and controls at 320 px without clipping. */
+@media screen and (max-width:390px){
+ #workshop #crumb.p3WorkHeader,
+ body.p3WorkbenchLab:not(.expanded):not(.bigV)>header.labHeader.p3CompactHeader.p3WorkHeader{
+  grid-template-columns:var(--wb-control) minmax(0,1fr)!important;
+  grid-template-areas:"home heading" "actions actions"!important;
+  padding:9px!important
+ }
+ #workshop .p3WorkHeading h1,
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkHeading h1{
+  font-size:18px!important;overflow-wrap:anywhere
+ }
+ #workshop .p3WorkActions,
+ body.p3WorkbenchLab>header.labHeader.p3WorkHeader .p3WorkActions.p3CompactTools.p3q-top-tools{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px 44px!important
+ }
+ #workshop #variants.p3WorkChooser a{min-width:0;overflow-wrap:anywhere}
+ body.p3WorkbenchLab .p3LabChoices.p3WorkChooser #values{min-width:0;max-width:100%;flex-wrap:wrap}
+ #workshop #teacherCue #tools button{flex:1 1 100%;min-width:0}
+ #workshop #settings :is(select,input),body.p3WorkbenchLab .p3WorkGuide :is(select,input){max-width:100%;min-width:0}
+ #pilotTest .rqt-footer{min-width:0}
+ #pilotTest .rqt-card .test-option{min-width:0;overflow-wrap:anywhere}
+}

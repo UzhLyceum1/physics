@@ -15,11 +15,12 @@
    if(Object.prototype.hasOwnProperty.call(map,name)){
     target=path.slice(0,path.lastIndexOf('/')+1).replace(/\/(?:labs|lab)\/$/i,'/')+'labs.html';
     hash=map[name];
-    if(here.hash&&/^#g(?:[789]|1[01])-(?:l|er)\d{2}(?:-[^/]+)?$/i.test(here.hash))hash=here.hash;
+    if(here.hash&&/^#g(?:[789]|1[01])-(?:l|er)\d{1,2}(?:-[^/]+)?$/i.test(here.hash))hash=here.hash;
    }
  }
  if(target){const dest=new URL(here.href);dest.pathname=target;dest.hash=hash;location.replace(dest.href);}
 })();
 </script>
 <style>body{font:16px/1.6 system-ui;background:#eff5ff;color:#133457;display:grid;place-items:center;min-height:95vh;margin:0}main{background:white;border:1px solid #d8e6f5;border-radius:18px;max-width:460px;padding:26px;margin:16px}a{color:#205ed8;font-weight:650}</style>
+<link rel="stylesheet" href="portal.css">
 </head><body><main><h1>Фізика 3D</h1><p>Посилання застаріло або сторінку не знайдено. Якщо автоматичний перехід не відбувся, відкрийте потрібний розділ:</p><p><a href="https://uzhlyceum1.github.io/physics/">Головна</a> · <a href="https://uzhlyceum1.github.io/physics/labs.html">Лабораторні</a> · <a href="https://uzhlyceum1.github.io/physics/lessons.html">Уроки</a></p></main></body></html>
