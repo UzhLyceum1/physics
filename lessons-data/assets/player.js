@@ -3723,16 +3723,11 @@ function share(o){
 async function copy(o){try{await navigator.clipboard.writeText(url(o));if($('shareDialog').open){$('shareStatus').hidden=false;$('shareStatus').textContent='Посилання скопійовано'}else notify('Посилання скопійовано')}catch{share(o);$('shareUrl').select();$('shareStatus').hidden=false;$('shareStatus').textContent='Скопіюйте виділене посилання'}}
 $('closeShare').onclick=()=>$('shareDialog').close();$('copyShare').onclick=()=>copy(shareItem);
 $('downloadQR').onclick=()=>{let a=document.createElement('a');a.href=$('qrCanvas').toDataURL('image/png');a.download=(shareItem.grade===11?'Astronomiia_':'Fizyka_')+code(shareItem)+'.png';a.click()};
-$('shareLesson').onclick=()=>share(lesson);$('shareUrl').onclick=()=>$('shareUrl').select();
+$('shareUrl').onclick=()=>$('shareUrl').select();
 document.querySelector('.shareNote').textContent=(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname))?'Локальний перегляд. QR-код посилається на uzhlyceum1.github.io/physics/lessons.html і запрацює після розміщення розділу за цією адресою.':'Відскануйте код, щоб відкрити цю демонстрацію.';
 
 function init(o){
  lesson=o;$('stage').dataset.light=[9,10,11,111].includes(o.grade)?'yes':'no';if(o.senior)o.compare();let state=book.get(code(o));val=state?.val||defaults(o);time=state?.time||0;running=false;
- let list=series.includes(source(o))?series:base.filter(x=>x.grade===o.grade), idx=list.indexOf(source(o)),labs=list.map(l=>o.thirdDemo?(l.third||l):o.altDemo?l.second:l);
- for(const [id,item] of [['prev',labs[idx-1]],['next',labs[idx+1]]]){
- let el=$(id);el.setAttribute('aria-disabled',!item);
- if(item){el.href='#'+code(item);el.title='§ '+item.par+' · '+item.title}else{el.removeAttribute('href');el.title=''}
- }
  $('demoTitle').textContent=o.title;document.title=(o.grade===11?'Астрономія · ':'')+gn(o.grade)+' клас · § '+o.par+' · '+o.lab+' · Фізика 3D';
  $('kicker').textContent=(o.grade===11?'Астрономія   /   ':'')+gn(o.grade)+' клас   /   § '+o.par+'   /   '+chapter(o);
  $('variants').innerHTML=[source(o),source(o).second,source(o).third].filter(Boolean).map((d,j)=>'<a '+(o===d?'aria-current="page" ':'')+'href="#'+code(d)+'"><span>'+(j+1)+'</span>'+d.lab+'</a>').join('');
@@ -4106,6 +4101,8 @@ function render(){
   const progress=N(Math.min(inFlight||o.grade===7&&time<o.play?99:100,100*time/o.play),0)+' %';
   if($('now').textContent!==progress)$('now').textContent=progress
  }
+ if(window.setScope)window.setScope(code(o));
+ if(window.p3Orbit)window.p3Orbit(code(o),time/o.play,val);
  let label=running?'Пауза':time>=o.play?'↻ Повторити':time?'Продовжити':o.action;
  if(!o.altDemo&&o.grade===7&&o.par===25&&!val[2])label='Відпустити';if($('play').textContent!==label)$('play').textContent=label;
 }
@@ -4362,6 +4359,7 @@ function showGuide(){
 const lens=$('lens'),movedItems=[];
 let magnification=1;
 function adjustLens(f){
+ if(window.scopeLens&&window.scopeLens(f))return;
  let holder=$('stage'),scale=holder.clientWidth,old=magnification;
  let x=(holder.scrollLeft+scale/2)/holder.scrollWidth,y=(holder.scrollTop+holder.clientHeight/2)/holder.scrollHeight;
  magnification=f?Math.min(4,Math.max(1,magnification+f)):1;
@@ -4374,17 +4372,17 @@ function adjustLens(f){
 function zoomOpen(){
  if(!lesson||lens.open)return;
  $('lensName').textContent=lesson.lab;
- for(let id of ['exampleBar','raySteps','stage','metrics','play','timeline']){
+ for(let id of ['exampleBar','raySteps','orbitTools','stage','scopePanel','metrics','play','timeline']){if(!$(id))continue;
  let el=$(id),holder=document.createComment(id);el.before(holder);movedItems.push([el,holder]);
  if(['play','timeline'].includes(id))$('lensTime').append(el);else $('lensTime').before(el)
  }
  $('stage').removeAttribute('role');$('stage').removeAttribute('title');$('stage').removeAttribute('tabindex');
- lens.showModal();render();adjustLens(0);if(innerWidth<620&&lesson!==rain&&(lesson.grade===11||!real7.supports(lesson)))adjustLens(1);
+ lens.style.removeProperty('--sw');lens.style.removeProperty('--sh');lens.showModal();render();adjustLens(0);if(!$('stage').classList.contains('scopeOn')&&innerWidth<620&&lesson!==rain&&(lesson.grade===11||!real7.supports(lesson)))adjustLens(1);
 }
 function zoomClose(){
  if(!lens.open)return;
  for(let [el,mark] of movedItems)mark.replaceWith(el);movedItems.length=0;
- lens.close();enableZoom();render()
+ lens.close();if(window.resetScope)window.resetScope();enableZoom();render()
 }
 function enableZoom(){
  let el=$('stage');el.setAttribute('role','button');el.tabIndex=0;el.title='Збільшити сцену';el.setAttribute('aria-label','Збільшити сцену')
@@ -4511,6 +4509,7 @@ const real7=(()=>{
  function brightRoom(){
   const g=lesson.grade, optics=(g===9&&lesson.par>=22&&lesson.par<=29)||(g===111&&lesson.par>=24&&lesson.par<=38);
   base('daylight'+g+optics,()=>{
+   if(!optics){box(0,0,W,H,'#ffffff');return}
    const pal=optics?['#537bcc','#287cae','#32699d']:g===9?['#8ed9ed','#d6f6fe','#a9e5d8']:g===10?['#8fc9ef','#edfaff','#acdbf2']:['#a2c9f5','#e1e9ff','#b8dfea'];
    box(0,0,W,H,X(0,W,...pal));
    box(0,0,W,H,V(0,H,'#ffffff33','#ffffff00','#2877ad29'));

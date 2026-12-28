@@ -93,12 +93,7 @@ function requireAnswer(i){
  const card=test.querySelector('[data-test-card="'+i+'"]');card?.classList.add('unanswered');
  card?.querySelector('input')?.focus({preventScroll:true});card?.scrollIntoView({block:'nearest'});return false;
 }
-function addTab(r){
- const nav=$('variants'),actions=$('lessonWorkActions');actions.querySelector('.pilot-navlink')?.remove();
- const a=document.createElement('a');a.className='pilot-navlink p3WorkButton p3WorkPrimary';a.href='#'+r.key+'-quiz';a.innerHTML='<span aria-hidden="true">✓</span>Перевір себе';
- if(r.inTest){nav.querySelectorAll('[aria-current]').forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','page');}
- actions.insertBefore(a,$('prev'));
-}
+
 const files=new Map();
 function getScript(src){
  if(!files.has(src))files.set(src,new Promise((yes,no)=>{let n=document.createElement('script');n.src=src;n.onload=yes;n.onerror=()=>{files.delete(src);no(Error(src))};document.head.append(n)}));return files.get(src)
@@ -110,11 +105,10 @@ async function activate(){
  document.body.classList.toggle('refraction-quiz',r.inTest);
  workshop.classList.toggle('p3-test-mode',r.inTest);test.hidden=!r.inTest;continuation.hidden=!r.valid||r.inTest;
  if(!r.valid){release();return;}
- addTab(r);
+
  if(!r.inTest){
   release();returnKey=r.demoKey;
-  const topics=bankMeta[r.key].topics;
-  continuation.innerHTML=r.demo<2?'<div><h2>Продовж урок</h2><p class="p3q-small">Дослід '+(r.demo+2)+' · '+esc(topics[r.demo+1])+'</p></div><a class="pilot-continue-btn" href="#'+r.key+['','-b','-c'][r.demo+1]+'">Наступний дослід →</a>':'<div><h2>Готові перевірити себе?</h2><p class="p3q-small">'+'6 запитань · три рівні складності'+'.</p></div><a class="pilot-continue-btn" href="#'+r.key+'-quiz">Перевір себе →</a>';
+  continuation.innerHTML='<a class="pilot-continue-btn" href="#'+r.demoKey+'-quiz">Перевір себе</a>';
   return;
  }
  // Stop the hidden model. None of its DOM or controls is included in the test.
