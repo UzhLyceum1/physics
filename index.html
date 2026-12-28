@@ -169,6 +169,19 @@ html.portalHome #portalHeader .schoolPortalLink:hover{opacity:.86}
 }
 @media(max-width:540px){html.portalHome #portalHeader .wrap.top{gap:5px;min-height:58px;padding:7px 0}}
 </style>
+<style>
+#catalogSources{margin:20px 0 10px;border-block:1px solid #dbe3ee;color:#193653}
+#catalogSources summary{display:flex;align-items:center;list-style:none;cursor:pointer;min-height:52px;padding:12px 4px;font-size:16px;line-height:1.35;font-weight:650}
+#catalogSources summary::-webkit-details-marker{display:none}
+#catalogSources summary svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#catalogSources summary span{margin:0 9px}
+#catalogSources .sourcesChevron{margin-left:auto}
+#catalogSources[open] .sourcesChevron{transform:rotate(180deg)}
+#sourceNote{padding:0 4px 12px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+#sourceNote p{margin:6px 0 12px}
+#sourceNote a{color:#174fb9;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:500px){#catalogSources summary{font-size:14px}}
+</style>
 </head>
 <body id="top">
 <header id="portalHeader">
@@ -216,7 +229,7 @@ html.portalHome #portalHeader .schoolPortalLink:hover{opacity:.86}
   </a>
  </section>
 <details id="catalogSources">
-<summary><svg class="sourcesBook" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-3-2-6-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-4-1-7 0-10 2Zm0 0v14"/></svg><span>Джерела та методичні примітки</span><svg class="sourcesChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<summary><svg width="20" height="20" fill="none" stroke="currentColor" class="sourcesBook" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-3-2-6-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-4-1-7 0-10 2Zm0 0v14"/></svg><span>Джерела та методичні примітки</span><svg width="20" height="20" fill="none" stroke="currentColor" class="sourcesChevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div id="sourceNote"><p>Фізика НУШ · За темами підручників В. Г. Бар’яхтара та співавторів · Ранок · <a target="_blank" rel="noopener" href="https://files.pidruchnyk.com.ua/uploads/book/7-klas-fizyka-bariahtar-2024.pdf#page=272">7 клас</a> · <a target="_blank" rel="noopener" href="https://files.pidruchnyk.com.ua/uploads/book/8-klas-fizyka-bariahtar-2025.pdf#page=289">8 клас</a> · <a target="_blank" rel="noopener" href="https://rnk.com.ua/111358">9 клас</a></p><p>Фізика · Рівень стандарту · За редакцією В. Г. Бар’яхтара, С. О. Довгого · Ранок · <a target="_blank" rel="noopener" href="https://www.files.pidruchnyk.com.ua/uploads/book/10-klas-fizika-barjakhtar-2018.pdf">10 клас (2018)</a> · <a target="_blank" rel="noopener" href="https://www.files.pidruchnyk.com.ua/uploads/book/11-klas-fizika-barjakhtar-2019.pdf">11 клас (2019)</a></p><p>Астрономія · 11 клас · В. Сиротюк, Ю. Мирошніченко · Генеза, 2019 · <a target="_blank" rel="noopener" href="https://svarog.cx/product/astronomiya-riven-standartu-11-klas-syrotyuk-v-d/">Підручник</a> · <a target="_blank" rel="noopener" href="https://www.geneza.ua/sites/default/files/ebooks/11klas/Syrotiuk.Astronomiya.11.pdf#page=163">Зміст</a></p><p>Масштаби, час і рух частинок у моделях спрощено для наочності.</p></div>
 </details>
 </main>
