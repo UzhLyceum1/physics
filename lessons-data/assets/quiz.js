@@ -10,7 +10,7 @@ const pilotLevels=['Початковий','Середній','Високий'];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const states=new Map();
 const test=document.createElement('section');test.id='pilotTest';test.className='p3q';test.hidden=true;test.setAttribute('aria-labelledby','pilotTitle');workspace.after(test);
-const continuation=document.createElement('section');continuation.id='pilotContinue';continuation.className='box p3q';continuation.hidden=true;workspace.after(continuation);
+const continuation=$('pilotContinue');
 let activeKey=null,lesson=null,state=null,returnKey=null;
 const urls=new Map();
 const bankMeta=JSON.parse($('p3StaticTestMeta').textContent);
