@@ -7,10 +7,22 @@ const [flat,space,reset,front,axis,hand]=bar.querySelectorAll('button'),note=bar
 let key='',kind='',yaw,pitch,enabled=false,down=null,u=0,values=[],axial=false,hands=false,tip="";
 const C=Math.cos,S=Math.sin,T=2*Math.PI,O=[0,0,0],B='#007c83',I='#ce5907',F='#7040ce',V='#1b5cc5',D='#173658',cu='#be6636',steel='#8197ac';
 function camera(zero=false){axial=false;yaw=zero?0:hands?(kind==='coil'||kind==='ring'?-.38:1.12):.56;pitch=zero?0:hands?.28:.36;draw()}
+// Geometry is only used in the hand demonstrations.
+const usesHand=()=>['wire','coil','ring','force','spring'].includes(kind);
+let loadingHand=false;
+function loadHand(){
+ if(!usesHand()||window.palmGeometry||loadingHand)return;
+ loadingHand=true;
+ const s=document.createElement('script');
+ s.src='palms.js?v=1';
+ s.onload=()=>{loadingHand=false;hand.hidden=!usesHand()||!window.palmGeometry};
+ s.onerror=()=>{loadingHand=false};
+ document.head.append(s);
+}
 function mode(on,use=false){
  if(window.resetScope&&(hands!==use||enabled!==on))window.resetScope();
  hands=use;
- hand.hidden=!window.palmGeometry||!['wire','coil','ring','force','spring'].includes(kind);
+ hand.hidden=!window.palmGeometry||!usesHand();loadHand();
  front.textContent=hands&&(kind==='force'||kind==='spring')?'З боку долоні':'Спереду';
  hand.textContent=kind==='force'||kind==='spring'?'Ліва рука':'Права рука';
  hand.setAttribute('aria-pressed',String(hands));

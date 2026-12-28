@@ -3535,197 +3535,15 @@ base.sort((a,b)=>(a.grade===11?112:a.grade)-(b.grade===11?112:b.grade))
 
 
 })();
-const all=q=>Array.from(document.querySelectorAll(q)),root=document.documentElement,
-gn=n=>n===111?11:n,tag=n=>n===111?'g11f':'g'+n,fromTag=s=>s==='11f'?111:Number(s),
-code=o=>tag(o.grade)+'-p'+String(o.par).padStart(2,'0')+(o.thirdDemo?'-c':o.altDemo?'-b':''),
-url=o=>new URL('#'+code(o),/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1'].includes(location.hostname)?new URL('lessons.html',location.href):'https://uzhlyceum1.github.io/physics/lessons.html').href,
-defaults=o=>o.controls.map(a=>a.init),norm=s=>s.toLocaleLowerCase('uk').replace(/[’'ʼ]/g,'').replace(/[^\p{L}\d]+/gu,' ').trim(),
-icon=s=>'<svg class="icon i-'+s+'" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-'+s+'"></use></svg>',
-get=(key,d)=>{try{return localStorage.getItem(key)??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},
-chapters={10:[[3,'Вступ'],[8,'Кінематика'],[14,'Динаміка і статика'],[18,'Закони збереження'],[23,'Механічні коливання і хвилі'],[25,'Спеціальна теорія відносності'],[35,'Молекулярна фізика'],[39,'Термодинаміка'],[44,'Електричне поле']],111:[[9,'Постійний струм'],[16,'Електромагнетизм'],[23,'Електромагнітні коливання і хвилі'],[35,'Оптика'],[43,'Атомна та ядерна фізика']],11:astroSections,7:[[5,'Вступ'],[14,'Механічний рух'],[36,'Взаємодія тіл']],8:[[8,'Робота та енергія'],[26,'Теплові явища'],[42,'Електрика']],9:[[8,'Струм у середовищах'],[16,'Магнетизм'],[21,'Хвилі'],[29,'Оптика'],[35,'Атом і ядро']]},
-chapter=o=>chapters[o.grade].find(c=>o.par<=c[0])[1],
+const {gn,tag,code,save,chapter}=window.P3Catalog,
+ defaults=o=>o.controls.map(a=>a.init),
 tone=o=>['sky','peach','lemon','lilac','mint'][base.indexOf(o.main||o)%5],
-book=new Map(),q=$('query'),byId=new Map(),source=o=>o.main||o,
-topicText=o=>[o.lab,o.phases?'еволюція зір герцшпрунг рассел гершпрунг расела діаграма г-р':'',o.lead,o.theory,...o.controls.flatMap(c=>[c.label,...(c.values||[])])].join(' ');
-let grade=0,lesson=null,val=[],running=false,time=0,start=0,previousY=0,toastID,shareItem,series=base;
+book=new Map(),byId=new Map(),source=o=>o.main||o;
+let lesson=null,val=[],running=false,time=0,start=0,previousY=0;
 for(const o of base){
  byId.set(code(o),o);if(o.second)byId.set(code(o.second),o.second);
  if(o.third){byId.set(code(o.third),o.third);guides[o.grade+'.'+o.par+'c']=o.third.cue}
 }
-// One still per demonstration, indexed by the same fragment as the lesson.
-// Only the current page needs image elements with decoded sources.
-function makeTopicCard(o){
- const a=document.createElement('article'), demos=[o,o.second,o.third].filter(Boolean);
- if([9,10,11,111].includes(o.grade))a.dataset.light='yes';a.className='card '+tone(o)+(o.grade===11?' spaceCard':o.senior?' seniorCard':'');
- a.style.setProperty('--frame-height',o.grade===7||o.grade===11?'49.0625%':o.grade===8?'60.78125%':'57.8125%');
- a.innerHTML='<a class="plate" tabindex="-1" aria-hidden="true" href="#'+code(o)+'"><img class="sceneStill" alt="" decoding="async"></a>'+
-  '<div class="summary"><div class="meta"><span class="grade">'+gn(o.grade)+' клас · § '+o.par+'</span><span class="kind">'+icon('atom')+o.unit+'</span></div>'+
-  '<h3><a class="open" href="#'+code(o)+'">'+o.title+'</a></h3>'+
-  '<div class="duo">'+demos.map((p,j)=>'<a href="#'+code(p)+'"><b>'+(j+1)+'</b><span>'+p.lab+'</span>'+icon('arrow')+'</a>').join('')+'</div></div>'+
-  '<div class="shareActions"><div class="previewStrip" role="group" aria-label="Попередній перегляд">'+
-  demos.map(()=>'<button type="button" class="previewChoice"><img alt="" decoding="async"></button>').join('')+
-  '</div><button type="button" class="qrBtn">Поділитися</button></div>';
- const plate=a.querySelector('.plate'),hero=plate.querySelector('img'),shareBtn=a.querySelector('.qrBtn');
- const links=[...a.querySelectorAll('.duo a')],buttons=[...a.querySelectorAll('.previewChoice')];
- const src=i=>'lessons-data/previews/'+code(demos[i])+'.webp'+(o.grade>=9?'?v=day2':'');
- let index=-1, loaded=false;
- function select(i){
-  if(i===index)return;
-  index=i;
-  const active=demos[i];
-  if(loaded)hero.src=src(i);
-  plate.href='#'+code(active);
-  plate.title='Відкрити дослід «'+active.lab+'»';
-  shareBtn.setAttribute('aria-label','Поділитися · '+gn(o.grade)+' клас · '+active.lab);
-  shareBtn.title='Поділитися дослідом «'+active.lab+'»';
-  buttons.forEach((button,j)=>{
-   button.setAttribute('aria-pressed',String(i===j));
-   links[j].classList.toggle('shownDemo',i===j);
-  });
- }
- buttons.forEach((button,i)=>{
-  button.title='Показати кадр '+(i+1)+' · '+demos[i].lab;
-  button.setAttribute('aria-label',button.title);
-  button.onclick=()=>select(i);
-  let timer;
-  links[i].addEventListener('pointerenter',e=>{
-   if(e.pointerType==='mouse')timer=setTimeout(()=>select(i),160);
-  });
-  links[i].addEventListener('pointerleave',()=>clearTimeout(timer));
-  links[i].addEventListener('focus',()=>select(i));
- });
- shareBtn.onclick=()=>share(demos[index]);
- select(0);
- function loadFrames(){
-  if(loaded)return;
-  loaded=true;
-  hero.src=src(index);
-  buttons.forEach((button,i)=>button.querySelector('img').src=src(i));
- }
- const key=norm([o.grade===11?'астрономія сиротюк мирошніченко мирошниченко':'фізика бар’яхтар',o.title,chapter(o),o.unit,...demos.map(topicText)].join(' '));
- return {a,o,key,loadFrames};
-}
-const observer=window.IntersectionObserver?new IntersectionObserver(entries=>{for(const hit of entries)if(hit.isIntersecting){hit.target.loadPics();observer.unobserve(hit.target)}},{rootMargin:'160px'}):null;
-const cards=base.map(makeTopicCard);
-const courseGrades=window.P3Grades;
-const allowed=o=>grade?o.grade===grade:!courseGrades.length||courseGrades.includes(o.grade);
-const allButton=document.querySelector('[data-class="0"]');
-if(courseGrades.length>1)allButton.innerHTML=courseGrades[0]===7?'7–9 класи<small>108 тем</small>':'10–11 класи<small>87 тем</small>';
-const pageSize = 12;
-let catalogPage = 1, catalogPageKey = '', catalogPageCount = 1;
-function pageSlice(items,key){
- if(key!==catalogPageKey){catalogPage=1;catalogPageKey=key}
- catalogPageCount=Math.max(1,Math.ceil(items.length/pageSize));
- catalogPage=Math.min(catalogPage,catalogPageCount);
- const start=(catalogPage-1)*pageSize,end=Math.min(start+pageSize,items.length);
- $('catalogPagination').hidden=catalogPageCount<2;
- $('catalogPrev').disabled=catalogPage===1;
- $('catalogNext').disabled=catalogPage===catalogPageCount;
- $('catalogPageNumber').textContent='Сторінка '+catalogPage+' із '+catalogPageCount;
- $('catalogPageRange').textContent=(items.length?(start+1)+'–'+end:'0')+' із '+items.length;
- return items.slice(start,end)
-}
-function changeCatalogPage(delta){
- catalogPage=Math.max(1,Math.min(catalogPageCount,catalogPage+delta));
- filter();
- $('catalog').focus({preventScroll:true});
- $('catalog').scrollIntoView({block:'start'})
-}
-$('catalogPrev').onclick=()=>changeCatalogPage(-1);
-$('catalogNext').onclick=()=>changeCatalogPage(1);
-function renderLastLesson(){
- const link=$('lastLessonLink'),o=byId.get(get('p3d.lastLesson',''));
- if(!o){link.hidden=true;return}
- link.href='#'+code(o);
- link.querySelector('strong').textContent=gn(o.grade)+' клас · '+o.title+' · '+o.lab;
- link.hidden=false;
-}
-
-let lastMotionGrade = null, gradeMotionAnimations = [];
-function updateGradeMotion(value,cards){
- const gradeKey=String(value), panel=document.getElementById('classPanel');
- if(!panel||lastMotionGrade===gradeKey)return;
- const initial=lastMotionGrade===null;lastMotionGrade=gradeKey;
- panel.dataset.activeGrade=gradeKey;
- gradeMotionAnimations.forEach(a=>a.cancel());gradeMotionAnimations=[];
- if(initial||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const selected=panel.querySelector('.grades button[aria-pressed="true"]');
- if(selected?.animate)gradeMotionAnimations.push(selected.animate(
-  [{transform:'translateY(0) scale(.97)'},{transform:'translateY(-3px) scale(1.025)',offset:.65},{transform:'translateY(-2px) scale(1)'}],
-  {duration:270,easing:'cubic-bezier(.22,.7,.3,1)'}));
- cards.forEach((card,i)=>{
-  if(card.animate)gradeMotionAnimations.push(card.animate(
-   [{opacity:.22,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],
-   {duration:280,delay:Math.min(i,8)*18,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'}));
- });
-}
-
-function filter(){
- renderLastLesson();
- let parts=norm(q.value.replace(/параграф|урок|(?:10|11|[789])\s*клас/gi,'')).split(' ').filter(Boolean),topic=$('topic').value,ch=$('type').value,sort=$('sort').value;
- let list=cards.filter(({a,o,key})=>{a.hidden=!!(!allowed(o)||(topic&&topic!==o.unit)||(ch&&ch!==chapter(o))|| !parts.every(t=>/^\d+$/.test(t)?o.par===Number(t):key.includes(t)));return !a.hidden})
- if(sort==='title')list.sort((a,b)=>a.o.title.localeCompare(b.o.title,'uk'))
- if(sort==='topic')list.sort((a,b)=>a.o.unit.localeCompare(b.o.unit,'uk'))
- series=list.map(c=>c.o);
- const visible=pageSlice(list,JSON.stringify([grade,q.value,topic,ch,sort]));
- const shown=new Set(visible);
- cards.forEach(c=>c.a.hidden=!shown.has(c));
- // Reorder the displayed cards in DOM order to match keyboard navigation.
- observer?.disconnect();const batch=document.createDocumentFragment();
- visible.forEach(({a,loadFrames},i)=>{if(observer){a.loadPics=loadFrames;observer.observe(a)}else loadFrames();a.style.order=i;batch.append(a)});
- $('works').append(batch)
- updateGradeMotion(grade===11?'astro':grade===0?'all':grade,visible.map(c=>c.a));
- $('total').textContent=series.length;$('status').textContent='Показано '+$('catalogPageRange').textContent+'. '+$('catalogPageNumber').textContent+'.';$('empty').hidden=!!series.length
- $('actions').hidden=!(q.value||topic||ch||sort!=='default')||!series.length
- $('clear').hidden=!q.value;$('shortcut').hidden=!!q.value;
- $('filterButton').classList.toggle('active',!!(topic||ch||sort!=='default'));$('picks').hidden=!!(q.value||topic||ch)
- $('description').textContent=[topic,ch,sort!=='default'?'Сортування: '+$('sort').selectedOptions[0].textContent:''].filter(Boolean).join(' · ');$('description').hidden=!$('description').textContent
-}
-function options(id,name,arr){$(id).innerHTML='<option value="">'+name+'</option>'+Array.from(new Set(arr)).map(t=>'<option>'+t+'</option>').join('')}
-function switchGrade(n,resetQuery=true){
- grade=n;
- $('welcome').textContent=grade===11?'Теми з астрономії':grade?'Теми з фізики':'Теми з фізики та астрономії';
- $('welcome').nextElementSibling.textContent=grade===11?'11 клас · 30 тем · 90 демонстрацій':grade===10?'10 клас · 44 теми · 132 демонстрації':grade===111?'11 клас · 43 теми · 129 демонстрацій':grade?grade+' клас НУШ · '+({7:96,8:123,9:105})[grade]+' демонстрацій':'225 тем · 675 демонстрацій';
- $('heading').textContent='Теми';
- if(resetQuery)q.value='';
- let sub=base.filter(allowed);
- if(!grade&&courseGrades.length>1){$('welcome').textContent=courseGrades[0]===7?'Фізика · 7–9 класи':'Фізика · 10–11 класи';$('welcome').nextElementSibling.textContent=courseGrades[0]===7?'108 тем · 324 демонстрації':'87 тем · 261 демонстрація'}
- options('topic','Усі теми',sub.map(o=>o.unit));options('type','Усі розділи',sub.map(chapter))
- all('[data-class]').forEach(b=>b.setAttribute('aria-pressed',n===+b.dataset.class))
- let picks=({10:['g10-p07-c','g10-p17','g10-p21','g10-p25','g10-p30','g10-p33','g10-p35-c','g10-p44'],111:['g11f-p04','g11f-p12','g11f-p18','g11f-p26','g11f-p30','g11f-p34','g11f-p40'],11:['g11-p25-c','g11-p23-c','g11-p12-c','g11-p28-c','g11-p29-b','g11-p11-b','g11-p12','g11-p16','g11-p24-b','g11-p26-b','g11-p21-b'],7:['g7-p25-c','g7-p14-c','g7-p26-c','g7-p29-c','g7-p22','g7-p25','g7-p26','g7-p21-b','g7-p14-b','g7-p36-b'],8:['g8-p08-c','g8-p11-c','g8-p21-c','g8-p34-c','g8-p08-b','g8-p27-b','g8-p32-b'],9:['g9-p17-c','g9-p26-c','g9-p16-c','g9-p18-c','g9-p26-b','g9-p25','g9-p18-b','g9-p10-b'],0:['g7-p25-c','g8-p08-c','g9-p17-c','g10-p07-c','g11f-p30','g11-p25-c','g9-p26-b','g11-p29-b','g7-p22','g9-p18-b','g11-p12','g8-p30']})[grade]
- $('picks').scrollLeft=0; $('picks').innerHTML='<strong>Швидкий вибір</strong>'+picks.map(id=>byId.has(id)&&allowed(byId.get(id))?'<a href="#'+id+'">'+(id==='g11-p25-c'?'Еволюція зір':byId.get(id).lab)+'</a>':'').join('')
- filter()
-}
-function reset(){$('sort').value='default';switchGrade(grade)}
-all('[data-class]').forEach(b=>b.onclick=()=>{const n=+b.dataset.class;
-if(!n&&courseGrades.length===1){location.href='lessons.html#catalog';return}
-if(n&&!courseGrades.includes(n)){location.href=window.pageFor(tag(n))+'#'+tag(n);return}
-switchGrade(n);history.replaceState(null,'',location.pathname+(!courseGrades.length?'?all=1':'')+'#'+(grade?tag(grade):'catalog'))})
-q.oninput=()=>{let m=q.value.match(/(10|11|[789])\s*клас/i);if(m){let n=+m[1];if(n===11&&!/астро|сиротюк/i.test(q.value)&&(grade!==11||/фізик/i.test(q.value)))n=111;if(grade!==n){if(courseGrades.length&&!courseGrades.includes(n)){location.href=pageFor(tag(n))+'?q='+encodeURIComponent(q.value)+'#'+tag(n);return}switchGrade(n,false)}}filter()}
-$('clear').onclick=()=>{q.value='';q.focus();filter()};$('reset').onclick=$('emptyAction').onclick=reset;
-$('filterButton').onclick=()=>{let b=$('filterButton');b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};
-for(let id of ['sort','topic','type'])$(id).onchange=filter;
-function layout(v){root.dataset.view=v;all('[data-viewmode]').forEach(b=>b.setAttribute('aria-pressed',v===b.dataset.viewmode))}
-all('[data-viewmode]').forEach(b=>b.onclick=()=>{layout(b.dataset.viewmode);save('physicsLayout',root.dataset.view)});
-layout(get('physicsLayout','cards'));
-function board(on){root.dataset.board=on?'yes':'no';$('boardMode').setAttribute('aria-pressed',on);$('boardMode').lastElementChild.textContent='Дошка'}
-board(get('p3d.board','no')==='yes');$('boardMode').onclick=()=>{board(root.dataset.board!=='yes');save('p3d.board',root.dataset.board)};
-$('fullscreen').hidden=!document.fullscreenEnabled;$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen()}catch{notify('Повноекранний режим недоступний')}};
-$('toTop').onclick=()=>scrollTo(0,0);
-function notify(s){$('notice').textContent=s;$('notice').hidden=false;clearTimeout(toastID);toastID=setTimeout(()=>$('notice').hidden=true,2500)}
-function share(o){
- shareItem=o;$('shareStatus').hidden=true;$('shareName').textContent=gn(o.grade)+' клас · § '+o.par+' · '+o.lab;$('shareUrl').value=url(o);
- const qr=new P3DQR.QRCode(-1,P3DQR.level.M);qr.addData(url(o));qr.make();
- let n=qr.getModuleCount(),canvas=$('qrCanvas'),d=(n+8)*8;
- canvas.width=canvas.height=d;let c=canvas.getContext('2d');c.fillStyle=W;c.fillRect(0,0,d,d);c.fillStyle='#000';for(let j=0;j<n;j++)for(let k=0;k<n;k++)if(qr.isDark(j,k))c.fillRect(32+8*k,32+8*j,8,8);
- if(!$('shareDialog').open)$('shareDialog').showModal()
-}
-async function copy(o){try{await navigator.clipboard.writeText(url(o));if($('shareDialog').open){$('shareStatus').hidden=false;$('shareStatus').textContent='Посилання скопійовано'}else notify('Посилання скопійовано')}catch{share(o);$('shareUrl').select();$('shareStatus').hidden=false;$('shareStatus').textContent='Скопіюйте виділене посилання'}}
-$('closeShare').onclick=()=>$('shareDialog').close();$('copyShare').onclick=()=>copy(shareItem);
-$('downloadQR').onclick=()=>{let a=document.createElement('a');a.href=$('qrCanvas').toDataURL('image/png');a.download=(shareItem.grade===11?'Astronomiia_':'Fizyka_')+code(shareItem)+'.png';a.click()};
-$('shareUrl').onclick=()=>$('shareUrl').select();
-document.querySelector('.shareNote').textContent=(location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname))?'Локальний перегляд. QR-код посилається на uzhlyceum1.github.io/physics/lessons.html і запрацює після розміщення розділу за цією адресою.':'Відскануйте код, щоб відкрити цю демонстрацію.';
-
 function init(o){
  lesson=o;$('stage').dataset.light=[9,10,11,111].includes(o.grade)?'yes':'no';if(o.senior)o.compare();let state=book.get(code(o));val=state?.val||defaults(o);time=state?.time||0;running=false;
  $('demoTitle').textContent=o.title;document.title=(o.grade===11?'Астрономія · ':'')+gn(o.grade)+' клас · § '+o.par+' · '+o.lab+' · Фізика 3D';
@@ -4111,6 +3929,7 @@ function restart(delay=0){time=0;running=true;hold=delay;start=performance.now()
 $('again').onclick=()=>{running=false;time=0;hold=0;sync();render()};
 $('play').onclick=()=>{if(!lesson.altDemo&&lesson.grade===7&&lesson.par===25&&!val[2]){val[2]=1;sync()}if(running){running=false;hold=0}else if(time>=lesson.play)restart();else{running=true;start=performance.now();hold=0}render()};
 $('clock').oninput=e=>{running=false;if(lesson===support&&!val[2]){val[2]=1;sync()}time=+e.target.value;hold=0;render()};
+let frameActive=false;
 function animate(now){
  if(lesson&&running&&now-start>=12){
  let dt=Math.min(.09,(now-start)/1000);start=now;
@@ -4142,7 +3961,7 @@ function animate(now){
   render()
  }
  }
- requestAnimationFrame(animate)
+ if(lesson)requestAnimationFrame(animate);else frameActive=false;
 }
 
 function route(){if(window.movePage())return;if(lens.open)zoomClose();
@@ -4151,19 +3970,18 @@ function route(){if(window.movePage())return;if(lens.open)zoomClose();
  if(before){if(!$('workshop').classList.contains('p3-test-mode'))book.set(code(before),{val,time,active:running,loop:$('loop').checked,speed:$('speed').value})}else if(o)previousY=scrollY;
  running=false;$('overview').hidden=!!o;$('workshop').hidden=!o;
  if(o){
-  if(!series.includes(source(o)))switchGrade(o.grade);
+  window.P3Catalog.prepare(code(source(o)),o.grade);
   if(!window.p3NormalizeLessonRoute(location.hash).endsWith('-quiz'))save('p3d.lastLesson',code(o));
-  init(o);if(!before||source(before)!==source(o))scrollTo(0,0)
+  init(o);if(!frameActive){frameActive=true;requestAnimationFrame(animate)}if(!before||source(before)!==source(o))scrollTo(0,0)
  }else{
   lesson=null;document.title='Теми з фізики та астрономії · 7–11 класи · Фізика 3D';
-  if(/^g(?:11f?|10|[789])$/.test(id)&&grade!==fromTag(id.slice(1)))switchGrade(fromTag(id.slice(1)));else filter()
+  window.P3Catalog.restore(id);
   scrollTo(0,id==='top'?0:previousY)
  }
 }
 document.addEventListener('keydown',e=>{
  if($('shareDialog').open||lens.open)return;
- if(!lesson&&(e.metaKey||e.ctrlKey)&&e.code==='KeyK'){e.preventDefault();q.focus()}
- if(e.key==='Escape'){if(lesson)location.hash='catalog';else reset()}
+ if(lesson&&e.key==='Escape')location.hash='catalog';
  if(lesson&&e.code==='Space'&&!$('workshop').classList.contains('p3-test-mode')&&!/INPUT|SELECT|BUTTON|A/.test(e.target.tagName)){e.preventDefault();$('play').click()}
 });
 const guideKey=o=>o.grade+'.'+o.par+(o.thirdDemo?'c':o.altDemo?'b':''),fastCases={
@@ -4403,15 +4221,36 @@ const real7=(()=>{
  const cv=document.createElement('canvas'), rootCtx=cv.getContext('2d',{alpha:false});
  cv.id='real7';cv.setAttribute('aria-hidden','true');$('figure').after(cv);cv.hidden=true;
  const sprites=Object.create(null), layers=new Map(),src={"amber": "lessons-data/assets/sprites/amber.webp", "blue": "lessons-data/assets/sprites/blue.webp", "earth": "lessons-data/assets/sprites/earth.webp", "green": "lessons-data/assets/sprites/green.webp", "ice": "lessons-data/assets/sprites/ice.webp", "moon": "lessons-data/assets/sprites/moon.webp", "paper": "lessons-data/assets/sprites/paper.webp", "stone": "lessons-data/assets/sprites/stone.webp"};
- let c=rootCtx, ready=false,activeKey='',pix=2;
+ let c=rootCtx, ready=false,activeKey='',pix=2,refreshQueued=false;
+ function refreshAssets(){
+  if(refreshQueued)return;
+  refreshQueued=true;
+  requestAnimationFrame(()=>{
+   refreshQueued=false;
+   const room=layers.get('lab');
+   layers.clear();if(room)layers.set('lab',room);
+   if(lesson&&supports(lesson)&&!running)render()
+  });
+ }
+ let localMaps;
  function ensure(){
   if(ready)return;ready=true;
   for(let [name,url] of Object.entries(src)){Object.defineProperty(sprites,name,{configurable:true,get(){delete sprites[name];
    const im=sprites[name]=new Image();
-   im.onload=()=>{if(lesson&&supports(lesson)&&!running){layers.clear();render()}};
-   im.src=url;return im}})
+   im.onload=refreshAssets;
+   if(location.protocol==='file:'&&(name==='earth'||name==='moon')){
+    if(!localMaps)localMaps=new Promise(resolve=>{
+     const script=document.createElement('script');
+     script.src='lessons-local-maps.js';
+     script.onload=()=>resolve(window.P3LocalMaps);
+     script.onerror=()=>resolve({});
+     document.head.append(script);
+    });
+    localMaps.then(maps=>{if(maps[name])im.src=maps[name]});
+   }else im.src=url;
+   return im}})
   }
-  document.fonts?.ready.then(()=>{if(lesson&&supports(lesson)&&!running){layers.clear();render()}});
+  if(document.fonts?.status==='loading')document.fonts.ready.then(refreshAssets);
  }
  function roundBox(x,y,w,h,r){
   if(c.roundRect){c.roundRect(x,y,w,h,r);return}
@@ -4486,10 +4325,16 @@ const real7=(()=>{
    dot(x-.48*r,y-.44*r,r*.096,'#fffffff2')
   }else if(r>3.2)dot(x-r*.3,y-r*.42,r*.21,'#ffffffaf')
  }
+ let labWall=null;
  function lab(){
   base('lab',()=>{
    box(0,0,W,H,X(0,640,'#54728a','#c9dfe8','#99b9cb','#45657d'));
-   c.save();c.filter='blur(14px)';
+   // Blur the distant wall only once, independently of sprite/font refreshes.
+   if(!labWall){
+    const target=c;
+    labWall=document.createElement('canvas');
+    labWall.width=320;labWall.height=157;
+    c=labWall.getContext('2d');c.scale(.5,.5);c.filter='blur(3.5px)';
    for(let i=0;i<5;i++){
     box(34+i*98,-20,83,208,i%2?'#effcffc9':'#efffffc9');
     box(-18,74,548,5,'#5f8498ac');
@@ -4499,7 +4344,9 @@ const real7=(()=>{
     box(x,226-h,17+R(i+2)*23,h,['#216c8c','#6db9cc','#a67032','#183047'][i%4]+'c8',9);
     box(x+5,203-h,11,31,'#568297af',3)
    }
-   box(-30,210,710,26,'#527389');c.restore();
+   box(-30,210,710,26,'#527389');c=target;
+   }
+   c.drawImage(labWall,0,0,W,H);
    box(0,214,640,100,V(214,100,'#a2b8bf','#d8e5e8','#c1d1da','#94abb7'));
    box(0,214,640,100,X(0,640,'#54758873','#ffffff99','#73a8c517','#3b586673'));
    for(let i=0;i<490;i++){let x=R(i)*640,y=214+100*R(i+90);line(x,y,x+55*R(i+8),y,'#ffffff1c',.62)}
@@ -12587,14 +12434,5 @@ const observatory=(()=>{
  };
  return {supports,show,frame,snapshot(){const pic=cv.cloneNode(false);pic.removeAttribute('id');pic.getContext('2d').drawImage(cv,0,0);return pic}};
 })();
-
-if('scrollRestoration' in history)history.scrollRestoration='manual';
-if(false){
- for(const a of document.querySelectorAll('a[href="labs.html"],a[href="index.html"]'))a.href='https://uzhlyceum1.github.io/physics/'+a.getAttribute('href');
-
-}
-window.addEventListener('hashchange',route);
-switchGrade(fromTag(window.p3NormalizeLessonRoute(location.hash).match(/^g(11f?|10|[789])(?:$|-)/)?.[1]||(courseGrades.length===1?courseGrades[0]:0)));route();requestAnimationFrame(animate);
-if(!lesson){const term=new URLSearchParams(location.search).get('q');if(term){q.value=term;q.oninput()}}
-
+window.P3Catalog.connect(route);
 })();

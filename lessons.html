@@ -292,7 +292,7 @@ html[data-board=yes] main{width:min(1600px,96%);font-size:19px}
 <form role="search" action="lessons-7-9.html#catalog"><input type="hidden" name="all" value="1"><input type="search" name="q" placeholder="Знайти тему або дослід" aria-label="Пошук у всіх класах"><button aria-label="Шукати">→</button></form></div>
 <a id="recent" hidden><span>Останній відкритий урок</span><b></b></a>
 <div class="row"><h2>Виберіть клас</h2><a href="lessons-7-9.html?all=1#catalog">Усі теми →</a></div>
-<div class="grid"><a class="tile" href="lessons-7-9.html#g7"><span class="poster"><img loading="lazy" decoding="async" src="lessons-data/previews/g7-p14.webp" alt=""></span><span class="caption"><strong>Фізика · 7 клас</strong><small>32 теми · 96 демонстрацій</small><span class="go" aria-hidden="true">→</span></span></a><a class="tile" href="lessons-7-9.html#g8"><span class="poster"><img loading="lazy" decoding="async" src="lessons-data/previews/g8-p39.webp" alt=""></span><span class="caption"><strong>Фізика · 8 клас</strong><small>41 тема · 123 демонстрації</small><span class="go" aria-hidden="true">→</span></span></a><a class="tile" href="lessons-7-9.html#g9"><span class="poster"><img loading="lazy" decoding="async" src="lessons-data/previews/g9-p26.webp?v=day2" alt=""></span><span class="caption"><strong>Фізика · 9 клас</strong><small>35 тем · 105 демонстрацій</small><span class="go" aria-hidden="true">→</span></span></a><a class="tile" href="lessons-10-11.html#g10"><span class="poster"><img loading="lazy" decoding="async" src="lessons-data/previews/g10-p17.webp?v=day2" alt=""></span><span class="caption"><strong>Фізика · 10 клас</strong><small>44 теми · 132 демонстрації</small><span class="go" aria-hidden="true">→</span></span></a><a class="tile" href="lessons-10-11.html#g11f"><span class="poster"><img loading="lazy" decoding="async" src="lessons-data/previews/g11f-p42.webp?v=day2" alt=""></span><span class="caption"><strong>Фізика · 11 клас</strong><small>43 теми · 129 демонстрацій</small><span class="go" aria-hidden="true">→</span></span></a><a class="tile" href="astronomy.html#g11"><span class="poster"><img loading="lazy" decoding="async" src="lessons-data/previews/g11-p14.webp?v=day2" alt=""></span><span class="caption"><strong>Астрономія · 11 клас</strong><small>30 тем · 90 демонстрацій</small><span class="go" aria-hidden="true">→</span></span></a></div></main><footer class="portalFooter">
+<div class="grid"><a class="tile" href="lessons-7-9.html#g7"><span class="poster"><img decoding="async" src="lessons-data/previews/g7-p14.webp" alt=""></span><span class="caption"><strong>Фізика · 7 клас</strong><small>32 теми · 96 демонстрацій</small><span class="go" aria-hidden="true">→</span></span></a><a class="tile" href="lessons-7-9.html#g8"><span class="poster"><img decoding="async" src="lessons-data/previews/g8-p39.webp" alt=""></span><span class="caption"><strong>Фізика · 8 клас</strong><small>41 тема · 123 демонстрації</small><span class="go" aria-hidden="true">→</span></span></a><a class="tile" href="lessons-7-9.html#g9"><span class="poster"><img decoding="async" src="lessons-data/previews/g9-p26.webp?v=day2" alt=""></span><span class="caption"><strong>Фізика · 9 клас</strong><small>35 тем · 105 демонстрацій</small><span class="go" aria-hidden="true">→</span></span></a><a class="tile" href="lessons-10-11.html#g10"><span class="poster"><img decoding="async" src="lessons-data/previews/g10-p17.webp?v=day2" alt=""></span><span class="caption"><strong>Фізика · 10 клас</strong><small>44 теми · 132 демонстрації</small><span class="go" aria-hidden="true">→</span></span></a><a class="tile" href="lessons-10-11.html#g11f"><span class="poster"><img decoding="async" src="lessons-data/previews/g11f-p42.webp?v=day2" alt=""></span><span class="caption"><strong>Фізика · 11 клас</strong><small>43 теми · 129 демонстрацій</small><span class="go" aria-hidden="true">→</span></span></a><a class="tile" href="astronomy.html#g11"><span class="poster"><img decoding="async" src="lessons-data/previews/g11-p14.webp?v=day2" alt=""></span><span class="caption"><strong>Астрономія · 11 клас</strong><small>30 тем · 90 демонстрацій</small><span class="go" aria-hidden="true">→</span></span></a></div></main><footer class="portalFooter">
  <div class="wrap bottom">
   <a href="https://shevchenko-lyceum.uz.ua/" target="_blank" rel="noopener" class="school"><svg class="icon i-school" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10 -6 10 6 -10 6ZM6 12v5q6 5 12 0v-5M22 9v7"></path></svg><span>Ужгородський ліцей ім. Т. Г. Шевченка</span><svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
   <div>Автор розробки — Віктор Митровцій</div>
@@ -317,4 +317,51 @@ window.addEventListener('pageshow',()=>{
  a.querySelector('b').textContent=(tag==='g11'?'Астрономія':'Фізика')+' · '+parseInt(tag.slice(1))+' клас · § '+Number(n.slice(1))+' · Дослід '+(d==='c'?3:d==='b'?2:1)+' →';
  a.hidden=false
 })
-</script></body></html>
+</script><script>
+// The normal links also work offline and when speculative loading is disabled.
+(()=>{
+ const net=navigator.connection;
+ if(!location.protocol.startsWith('http')||net?.saveData||/2g/.test(net?.effectiveType||''))return;
+ const home=document.documentElement.dataset.section==='home';
+ const queued=new Set();
+ function warm(href,as){
+  if(queued.has(href))return;
+  queued.add(href);
+  const l=document.createElement('link');l.rel='prefetch';l.as=as;l.href=href;
+  document.head.append(l);
+ }
+ function common(){
+  warm('lessons-catalog.js?v=1','script');
+  warm('lessons-data/assets/lessons.css?v=day2','style');
+  warm('lessons-data/assets/math.js','script');
+ }
+ function select(e){
+  const a=e.target.closest('a.tile,a.lesson,a[href*="?all=1"]');
+  if(!a)return;
+  if(!home){
+   common();
+   if(net?.effectiveType!=='3g'){
+    warm('lessons-7-9.html','document');warm('lessons-10-11.html','document');warm('astronomy.html','document');
+    for(const file of ['g7-p14.webp','g8-p39.webp','g9-p26.webp?v=day2'])
+     warm('lessons-data/previews/'+file,'image');
+   }
+   return;
+  }
+  warm(a.getAttribute('href').split('#')[0],'document');
+  const tag=a.hash.slice(1);
+  if(/^g(11f?|10|[789])$/.test(tag)){
+   const suffix=/^g[78]$/.test(tag)?'':'?v=day2';
+   for(const id of ['01','02'])warm('lessons-data/previews/'+tag+'-p'+id+'.webp'+suffix,'image');
+  }
+ }
+ for(const event of ['pointerover','focusin','touchstart'])document.addEventListener(event,select,{passive:true});
+ if(!home)return;
+ common();
+ if(net?.effectiveType!=='3g'){
+  for(const a of document.querySelectorAll('a.tile'))warm(a.getAttribute('href').split('#')[0],'document');
+ }
+ const field=document.querySelector('input[type=search]');
+ field?.addEventListener('focus',()=>warm('lessons-search.js?v=1','script'),{once:true});
+})();
+</script>
+</body></html>
