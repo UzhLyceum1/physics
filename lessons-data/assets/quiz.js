@@ -16,7 +16,7 @@ const urls=new Map();
 const bankMeta=JSON.parse($('p3StaticTestMeta').textContent);
 function getRoute(){
  let raw=window.p3NormalizeLessonRoute(location.hash);
- const inTest=raw.endsWith('-quiz'),demoKey=inTest?raw.slice(0,-5):raw,key=demoKey.replace(/-[bc]$/,'');
+ const inTest=raw.endsWith('-quiz'),demoKey=inTest?raw.slice(0,-5):raw,key=demoKey.replace(/-[bcd]$/,'');
  return {key,demoKey,inTest:inTest&&Object.hasOwnProperty.call(bankMeta,key),demo:demoKey.endsWith('-c')?2:demoKey.endsWith('-b')?1:0,valid:Object.hasOwnProperty.call(bankMeta,key)};
 }
 function unpack(k){
@@ -115,7 +115,7 @@ async function activate(){
  if($('play').textContent.trim()==='Пауза')$('play').click();
  if(activeKey!==r.key){
   release();activeKey=r.key;
-  if(!returnKey||returnKey.replace(/-[bc]$/,'')!==r.key)returnKey=r.demoKey;
+  if(!returnKey||returnKey.replace(/-[bcd]$/,'')!==r.key)returnKey=r.demoKey;
   if(!states.has(r.key))states.set(r.key,{answers:Array(6).fill(null),submitted:false,index:0});
   state=states.get(r.key);
   try{

@@ -11,7 +11,7 @@
   document.head.append(l);
  }
  function common(){
-  warm('lessons-catalog.js?v=3','script');
+  warm('lessons-catalog.js?v=5','script');
   warm('lessons-data/assets/lessons.css?v=day2','style');
   warm('lessons-data/assets/math.js','script');
  }

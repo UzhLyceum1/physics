@@ -1,6 +1,6 @@
 window.p3NormalizeLessonRoute=function(hash){
- let id=String(hash||'').replace(/^#/,'').toLowerCase();
- const found=/^(?:(g(?:7|8|9|10|11f?))-)?p(\d{1,2})(-[bc])?(-quiz)?$/.exec(id);
+ let id=String(hash||'').replace(/^#/,'').toLowerCase().replace(/^g9-p15-d(?=-quiz$|$)/,'g9-p15-b');
+ const found=/^(?:(g(?:7|8|9|10|11f?))-)?p(\d{1,2})(-[bcd])?(-quiz)?$/.exec(id);
  if(found)return (found[1]||'g7')+'-p'+found[2].padStart(2,'0')+(found[3]||'')+(found[4]||'');
  return id;
 };
@@ -22,7 +22,7 @@ if(section==='home')window.addEventListener('hashchange',movePage);
 // Deep links start fetching the scene while the document is parsed.
 if(section!=='home'&&/-p\d+/.test(p3NormalizeLessonRoute(location.hash))){
  document.documentElement.classList.add('opening-lesson');
- for(const src of ['lessons-player-v3.js?v=fast1','scope.js?v=3','lessons-data/assets/quiz.js?v=footer7',...(section==='sky'?[]:['spatial.js?v=fast1'])]){
+ for(const src of ['lessons-player-v3.js?v=coil5','scope.js?v=coil5','lessons-data/assets/quiz.js?v=coil5',...(section==='sky'?[]:['spatial.js?v=fast1'])]){
   const l=document.createElement('link');l.rel='preload';l.as='script';l.href=src;document.head.append(l);
  }
 }

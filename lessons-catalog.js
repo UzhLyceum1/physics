@@ -90,7 +90,7 @@ const rows=[
 [9,12,"Сила Ампера","Магнітне поле",false,["Провідник на рейках","Гучномовець у розрізі","Дріт на пружному підвісі"]],
 [9,13,"Магнітні властивості речовин. Гіпотеза Ампера","Магнітне поле",false,["Намагнічування","Ланцюжок скріпок","Залишкова намагніченість"]],
 [9,14,"Електромагніти та їх застосування","Електромагнетизм",false,["Магнітний кран","Електричний дзвінок","Магнітний замок"]],
-[9,15,"Дія магнітного поля на рамку зі струмом","Електромагнетизм",false,["Електродвигун","Вентилятор після вимкнення","Навіщо двигуну колектор"]],
+[9,15,"Дія магнітного поля на рамку зі струмом","Електромагнетизм",false,["Сили Ампера","Поворот рамки","Колектор"]],
 [9,16,"Електромагнітна індукція. Генератор","Електромагнетизм",false,["Котушка і магніт","Магніт у мідній трубі","Магніт і кільце Ленца"]],
 [9,17,"Поширення механічних хвиль","Механічні хвилі",false,["Виділена частинка","Хвилі від двох джерел","Відбиття хвилі на мотузці"]],
 [9,18,"Звук. Інфразвук та ультразвук","Механічні хвилі",false,["Мембрана і повітря","Звуковий бар’єр","Ехолот у морі"]],
@@ -246,6 +246,7 @@ const base=rows.map(([grade,par,title,unit,senior,topics])=>{
  const o={grade,par,title,unit,senior,lab:topics[0]};
  o.second={...o,lab:topics[1],altDemo:true,main:o};
  o.third={...o,lab:topics[2],altDemo:true,thirdDemo:true,main:o};
+
  for(const d of [o,o.second,o.third])byId.set(code(d),d);
  tests[code(o)]={title,topics};
  return o;
@@ -265,7 +266,7 @@ let searching=false;
 function extendSearch(){
  if(searching||window.P3SearchText)return;
  searching=true;
- load('lessons-search.js?v=1').then(()=>{
+ load('lessons-search.js?v=51').then(()=>{
   searching=false;
   if(q.value)filter();
  },()=>{searching=false;notify('Пошук доступний лише за назвами. Перевірте з’єднання.')});
@@ -283,11 +284,12 @@ function makeTopicCard(o){
   '<div class="shareActions"><div class="previewStrip" role="group" aria-label="Попередній перегляд">'+
   demos.map(()=>'<button type="button" class="previewChoice"><img alt="" decoding="async"></button>').join('')+
   '</div><button type="button" class="qrBtn">Поділитися</button></div>';
+
  const plate=a.querySelector('.plate'),hero=plate.querySelector('img'),shareBtn=a.querySelector('.qrBtn');
  const links=[...a.querySelectorAll('.duo a')],buttons=[...a.querySelectorAll('.previewChoice')];
  // Identical stills share a file. Each demonstration keeps its own route.
  const previewKey=i=>code(demos[i]).replace(/^(g11f-p13)-[bc]$/, '$1').replace(/^(g11f-p19)-b$/, '$1');
- const src=i=>'lessons-data/previews/'+previewKey(i)+'.webp'+(o.grade>=9?'?v=day2':'');
+ const src=i=>'lessons-data/previews/'+previewKey(i)+'.webp'+(o.grade===9&&o.par===15?'?v=coil5':o.grade>=9?'?v=day2':'');
  let index=-1, loaded=false;
  function select(i){
   if(i===index)return;
@@ -492,9 +494,9 @@ function route(){
 function openEngine(){
  if(opening)return;
  opening=true;
- const files=[...(section==='sky'?[]:['spatial.js?v=fast1']),'scope.js?v=3','lessons-player-v3.js?v=fast1'];
+ const files=[...(section==='sky'?[]:['spatial.js?v=fast1']),'scope.js?v=coil5','lessons-player-v3.js?v=coil5'];
  // Fetch in parallel, execute in dependency order.
- files.push('lessons-data/assets/quiz.js?v=footer7');
+ files.push('lessons-data/assets/quiz.js?v=coil5');
  Promise.all(files.map(src=>load(src,true))).then(()=>{
   if(!engine)throw Error('Missing player');
  }).catch(e=>{
@@ -533,7 +535,7 @@ if(location.protocol.startsWith('http')&&!connection?.saveData&&!/2g/.test(conne
 
  q.addEventListener('focus',()=>{
   if(!window.P3SearchText&&!searching){
-   const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href='lessons-search.js?v=1';document.head.append(l);
+   const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href='lessons-search.js?v=51';document.head.append(l);
   }
  },{once:true});
  if(!opening&&connection?.effectiveType!=='3g'){
