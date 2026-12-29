@@ -1,4 +1,3 @@
-
 window.p3NormalizeLessonRoute=function(hash){
  let id=String(hash||'').replace(/^#/,'').toLowerCase();
  const found=/^(?:(g(?:7|8|9|10|11f?))-)?p(\d{1,2})(-[bc])?(-quiz)?$/.exec(id);
@@ -19,3 +18,21 @@ window.movePage=()=>{
 };
 movePage();
 if(section==='home')window.addEventListener('hashchange',movePage);
+
+// Deep links start fetching the scene while the document is parsed.
+if(section!=='home'&&/-p\d+/.test(p3NormalizeLessonRoute(location.hash))){
+ document.documentElement.classList.add('opening-lesson');
+ for(const src of ['lessons-player-v3.js?v=fast1','scope.js?v=3','lessons-data/assets/quiz.js?v=footer7',...(section==='sky'?[]:['spatial.js?v=fast1'])]){
+  const l=document.createElement('link');l.rel='preload';l.as='script';l.href=src;document.head.append(l);
+ }
+}
+
+(()=>{
+ const grade=location.hash.slice(1),net=navigator.connection;
+ if(section==='home'||!/^g(11f?|10|[789])$/.test(grade)||params.has('q')||net?.saveData||/2g/.test(net?.effectiveType||''))return;
+ for(const n of (innerWidth<600?['01']:['01','02'])){
+  const img=document.createElement('link');
+  img.rel='preload';img.as='image';img.href='lessons-data/previews/'+grade+'-p'+n+'.webp'+(/^g[78]$/.test(grade)?'':'?v=day2');
+  document.head.append(img);
+ }
+})();

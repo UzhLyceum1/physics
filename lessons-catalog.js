@@ -285,7 +285,9 @@ function makeTopicCard(o){
   '</div><button type="button" class="qrBtn">Поділитися</button></div>';
  const plate=a.querySelector('.plate'),hero=plate.querySelector('img'),shareBtn=a.querySelector('.qrBtn');
  const links=[...a.querySelectorAll('.duo a')],buttons=[...a.querySelectorAll('.previewChoice')];
- const src=i=>'lessons-data/previews/'+code(demos[i])+'.webp'+(o.grade>=9?'?v=day2':'');
+ // Identical stills share a file. Each demonstration keeps its own route.
+ const previewKey=i=>code(demos[i]).replace(/^(g11f-p13)-[bc]$/, '$1').replace(/^(g11f-p19)-b$/, '$1');
+ const src=i=>'lessons-data/previews/'+previewKey(i)+'.webp'+(o.grade>=9?'?v=day2':'');
  let index=-1, loaded=false;
  function select(i){
   if(i===index)return;
@@ -432,8 +434,6 @@ for(let id of ['sort','topic','type'])$(id).onchange=filter;
 function layout(v){root.dataset.view=v;all('[data-viewmode]').forEach(b=>b.setAttribute('aria-pressed',v===b.dataset.viewmode))}
 all('[data-viewmode]').forEach(b=>b.onclick=()=>{layout(b.dataset.viewmode);save('physicsLayout',root.dataset.view)});
 layout(get('physicsLayout','cards'));
-function board(on){root.dataset.board=on?'yes':'no';$('boardMode').setAttribute('aria-pressed',on);$('boardMode').lastElementChild.textContent='Дошка'}
-board(get('p3d.board','no')==='yes');$('boardMode').onclick=()=>{board(root.dataset.board!=='yes');save('p3d.board',root.dataset.board)};
 $('toTop').onclick=()=>scrollTo(0,0);
 function notify(s){$('notice').textContent=s;$('notice').hidden=false;clearTimeout(toastID);toastID=setTimeout(()=>$('notice').hidden=true,2500)}
 async function share(o){
