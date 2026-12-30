@@ -276,7 +276,7 @@ function extendSearch(){
 function makeTopicCard(o){
  const a=document.createElement('article'), demos=[o,o.second,o.third].filter(Boolean);
  if([9,10,11,111].includes(o.grade))a.dataset.light='yes';a.className='card '+tone(o)+(o.grade===11?' spaceCard':o.senior?' seniorCard':'');
- a.style.setProperty('--frame-height',o.grade===7||o.grade===11?'49.0625%':o.grade===8?'60.78125%':'57.8125%');
+ a.style.setProperty('--frame-height','50%');
  a.innerHTML='<a class="plate" tabindex="-1" aria-hidden="true" href="#'+code(o)+'"><img class="sceneStill" alt="" decoding="async"></a>'+
   '<div class="summary"><div class="meta"><span class="grade">'+gn(o.grade)+' клас · § '+o.par+'</span><span class="kind">'+icon('atom')+o.unit+'</span></div>'+
   '<h3><a class="open" href="#'+code(o)+'">'+o.title+'</a></h3>'+
@@ -287,9 +287,7 @@ function makeTopicCard(o){
 
  const plate=a.querySelector('.plate'),hero=plate.querySelector('img'),shareBtn=a.querySelector('.qrBtn');
  const links=[...a.querySelectorAll('.duo a')],buttons=[...a.querySelectorAll('.previewChoice')];
- // Identical stills share a file. Each demonstration keeps its own route.
- const previewKey=i=>code(demos[i]).replace(/^(g11f-p13)-[bc]$/, '$1').replace(/^(g11f-p19)-b$/, '$1');
- const src=i=>'lessons-data/previews/'+previewKey(i)+'.webp'+(o.grade===9&&o.par===15?'?v=coil5':o.grade>=9?'?v=day2':'');
+ const src=i=>'lessons-data/previews/'+code(demos[i])+'.webp?v=photo1';
  let index=-1, loaded=false;
  function select(i){
   if(i===index)return;
@@ -297,7 +295,7 @@ function makeTopicCard(o){
   const active=demos[i];
   if(loaded)hero.src=src(i);
   plate.href='#'+code(active);
-  plate.title='Відкрити дослід «'+active.lab+'»';
+  hero.alt=active.lab;plate.title='Відкрити дослід «'+active.lab+'»';
   shareBtn.setAttribute('aria-label','Поділитися · '+gn(o.grade)+' клас · '+active.lab);
   shareBtn.title='Поділитися дослідом «'+active.lab+'»';
   buttons.forEach((button,j)=>{
@@ -369,15 +367,15 @@ function updateGradeMotion(value,cards){
  const initial=lastMotionGrade===null;lastMotionGrade=gradeKey;
  panel.dataset.activeGrade=gradeKey;
  gradeMotionAnimations.forEach(a=>a.cancel());gradeMotionAnimations=[];
- if(initial||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const selected=panel.querySelector('.grades button[aria-pressed="true"]');
  if(selected?.animate)gradeMotionAnimations.push(selected.animate(
   [{transform:'translateY(0) scale(.97)'},{transform:'translateY(-3px) scale(1.025)',offset:.65},{transform:'translateY(-2px) scale(1)'}],
   {duration:270,easing:'cubic-bezier(.22,.7,.3,1)'}));
  cards.forEach((card,i)=>{
   if(card.animate)gradeMotionAnimations.push(card.animate(
-   [{opacity:.22,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],
-   {duration:280,delay:Math.min(i,8)*18,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'}));
+   [{opacity:.35,transform:'translateY(10px)'},{offset:.56,opacity:1,transform:'translateY(-5px)'},{offset:.8,transform:'translateY(2px)'},{transform:'translateY(0)'}],
+   {duration:475,delay:Math.min(i,7)*34,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'}));
  });
 }
 
