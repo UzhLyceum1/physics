@@ -12,6 +12,13 @@ window.P3Grades=params.has('all')?[]:section==='middle'?[7,8,9]:section==='upper
 window.pageFor=id=>({'g7':'lessons-7-9','g8':'lessons-7-9','g9':'lessons-7-9','g10':'lessons-10-11','g11f':'lessons-10-11','g11':'astronomy'}[id.split('-')[0]]||'')+'.html';
 window.movePage=()=>{
  const key=p3NormalizeLessonRoute(location.hash),dest=pageFor(key);
+ // The global search still lists every course. Astronomy has its own bundled player.
+ if(params.has('all') && dest==='astronomy.html' && /^g11-p/.test(key) && section!=='sky'){
+  const target=new URL(dest,location.href);
+  target.hash=key;
+  location.replace(target.href);
+  return true;
+ }
  if(dest!=='.html'&&dest!==location.pathname.split('/').pop()&&!params.has('all')){location.replace(dest+location.search+location.hash);return true}
  if(section==='home'&&(key==='catalog'||params.has('q'))){const x=new URLSearchParams(location.search);x.set('all','1');location.replace('lessons-7-9.html?'+x+'#catalog');return true}
  return false
@@ -20,7 +27,7 @@ movePage();
 if(section==='home')window.addEventListener('hashchange',movePage);
 
 // Deep links start fetching the scene while the document is parsed.
-if(section!=='home'&&/-p\d+/.test(p3NormalizeLessonRoute(location.hash))){
+if(section!=='home'&&!(params.has('all')&&/^g11-p/.test(p3NormalizeLessonRoute(location.hash)))&&/-p\d+/.test(p3NormalizeLessonRoute(location.hash))){
  document.documentElement.classList.add('opening-lesson');
  for(const src of ['lessons-player-v3.js?v=coil5','scope.js?v=coil5','lessons-data/assets/quiz.js?v=coil5',...(section==='sky'?[]:['spatial.js?v=fast1'])]){
   const l=document.createElement('link');l.rel='preload';l.as='script';l.href=src;document.head.append(l);
