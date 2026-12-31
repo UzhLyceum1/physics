@@ -1,0 +1,662 @@
+.p3q{--q-ink:var(--ink,#132c50);--q-line:var(--line,var(--rule,#d5e0ec));--q-muted:var(--muted,#52677e);--q-blue:var(--accent,var(--blue,#1556d4));--q-green:#087662;--q-sheet:var(--sheet,#fff);--q-wash:var(--wash,#f7faff);box-sizing:border-box;color:var(--q-ink);background:var(--q-sheet);border:1px solid var(--q-line);border-radius:var(--radius,16px);padding:20px 24px;margin:var(--gap,16px) 0;scroll-margin-top:16px}
+.p3q *, .p3q *::before, .p3q *::after{box-sizing:border-box}
+.p3q[hidden],.p3q [hidden]{display:none!important}
+.p3q h2{font-size:1.25rem;font-weight:680;line-height:1.3;margin:0;color:inherit}
+.p3q p{margin:7px 0 0;line-height:1.5}
+.p3q .p3q-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.p3q .p3q-head>div{flex:1;min-width:0}
+.p3q .p3q-small{font-size:.88rem;color:var(--q-muted)}
+.p3q button.p3q-btn{font:inherit;font-weight:600;line-height:1.35;min-height:44px;border-radius:10px;padding:10px 13px;border:1px solid var(--q-line);background:var(--q-sheet);color:var(--q-ink);cursor:pointer;white-space:normal;text-decoration:none;max-width:100%}
+.p3q button.p3q-btn.p3q-primary{background:var(--q-blue);color:#fff;border-color:var(--q-blue)}
+.p3q button.p3q-btn:not(:disabled):hover{border-color:var(--q-blue);box-shadow:0 0 0 1px var(--q-blue)}
+.p3q button.p3q-btn:disabled{opacity:.47;cursor:default}
+.p3q :is(button,input):focus-visible{outline:3px solid var(--q-blue);outline-offset:3px}
+[data-board=yes] .p3q button{min-height:60px}
+@media(max-width:680px){.p3q{padding:15px}}
+@media print{.p3q{display:none!important}}
+body .p3q{--q-blue:var(--blue,#1556d4);font:inherit;box-shadow:0 3px 12px #344f8d0b;text-align:left}
+body #p3qLab button.p3q-btn.p3q-primary:enabled{background:var(--q-blue);color:white;border-color:var(--q-blue)}
+body #p3qLab button.p3q-btn:disabled{opacity:.45}
+@media print{body #p3qLab{display:none!important}}
+/* Optional report tab: compact closed state, touch-friendly controls. */
+body #p3qReportTab{padding:0;overflow:hidden}
+body #p3qReportTab .p3q-report-toggle{border:0;display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 18px;background:var(--q-sheet,#fff);color:var(--q-ink,#132c50);font:inherit;font-weight:700;text-align:left;cursor:pointer;box-sizing:border-box;white-space:normal;box-shadow:none;border-radius:0}
+#p3qReportTab .p3q-report-icon{font-size:1.4em;color:var(--q-blue)}
+#p3qReportTab .p3q-report-arrow{margin-left:auto;font-size:1.3em;color:var(--q-muted);transition:transform .15s}
+#p3qReportTab [aria-expanded=true] .p3q-report-arrow{transform:rotate(180deg)}
+#p3qReportContent{padding:0 18px 16px;min-width:0}
+#p3qReportContent>section{margin:12px 0 0;max-width:100%;min-width:0;box-shadow:none}
+#p3qReportContent .endPrint{padding:12px 0 0}
+#p3qReportContent .p3q-report-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#p3qReportContent .p3q-report-fields label{display:grid;gap:5px;font-weight:600;min-width:0}
+#p3qReportContent .p3q-report-fields input,#p3qReportContent .p3q-report-fields textarea{min-width:0;width:100%;max-width:100%;font:inherit;padding:10px;border:1px solid var(--q-line);border-radius:9px}
+#p3qReportContent .p3q-report-fields textarea{resize:vertical}
+#p3qReportContent .p3q-report-wide{grid-column:1/-1}
+#p3qReportContent .p3q-report-result{border-top:1px solid var(--q-line);padding-top:12px;margin-top:13px}
+@media(max-width:550px){#p3qReportContent{padding:0 12px 12px}#p3qReportContent .p3q-report-fields{grid-template-columns:1fr}#p3qReportTab .p3q-report-toggle{padding:12px}#p3qReportContent :is(button,textarea,input){max-width:100%}}
+@media print{#p3qReportTab{display:none!important}}
+body .p3q-outside-print,body #print[hidden]{display:none!important}
+@media screen and (min-width:1400px){
+ body #p3qLab button.p3q-btn,body #p3qReportTab .p3q-report-toggle,body #p3qReportContent button{min-height:60px;font-size:1.1rem}
+ body #p3qLab h2{font-size:1.45rem}
+ body #p3qReportContent .p3q-report-fields input,body #p3qReportContent .p3q-report-fields textarea{font-size:1.1rem}
+}
+#pilotTest .rqt-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#pilotTest .rqt-title{font-size:clamp(16px,1.5vw,23px);font-weight:750;color:var(--text,#142f52);margin:0}
+#pilotTest .rqt-title small{display:block;font-size:clamp(12px,1.1vw,15px);font-weight:500;color:var(--muted,#526985);margin-top:3px}
+#pilotTest .rqt-close{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:10px 15px;border:1px solid var(--line,#ced9e8);border-radius:12px;background:var(--sheet,#fff);text-decoration:none;color:var(--text,#17365b);font-weight:700}
+#pilotTest .rqt-progress{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0}
+#pilotTest .rqt-progress span{height:7px;border-radius:10px;background:#dae3ef}
+#pilotTest .rqt-progress span.done{background:#6a92f6}#pilotTest .rqt-progress span.current{background:#255cf5}
+#pilotTest .rqt-progress span.right{background:#299765}#pilotTest .rqt-progress span.wrong{background:#c1534b}
+#pilotTest .rqt-card{display:flex;flex-direction:column;justify-content:center;gap:clamp(17px,2.8vh,31px);padding:clamp(19px,3.6vw,55px);min-height:clamp(400px,66vh,760px);border-radius:22px;box-sizing:border-box;scroll-margin:12px}
+#pilotTest .rqt-meta{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;font-weight:650;font-size:clamp(14px,1.4vw,20px);color:var(--muted,#536780)}
+#pilotTest .rqt-level{color:#224a86;background:#eaf1ff;padding:7px 12px;border-radius:9px;line-height:1.25}
+#pilotTest .rqt-level[data-level="1"]{color:#146046;background:#e7f5ee}
+#pilotTest .rqt-level[data-level="2"]{color:#784d19;background:#fff2d9}
+#pilotTest .rqt-card h2{color:var(--text,#142f52);font-size:clamp(25px,3.1vw,43px);line-height:1.28;letter-spacing:-.015em;margin:0;font-weight:750;overflow-wrap:break-word}
+#pilotTest .rqt-topic{font-size:clamp(13px,1.25vw,18px);color:var(--muted,#536780);margin-top:-9px}
+#pilotTest .rqt-card .test-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.5vw,20px)}
+#pilotTest .rqt-card .test-option{border-radius:15px;min-height:clamp(80px,12vh,118px);font-size:clamp(19px,2.05vw,28px);font-weight:600;line-height:1.3;padding:clamp(15px,2vw,25px);gap:14px}
+#pilotTest .rqt-card .test-option input{width:23px;height:23px}
+#pilotTest .rqt-card .test-letter{font-size:1em;font-weight:750;color:inherit;white-space:nowrap;flex:none}#pilotTest .rqt-card .test-option>span:last-child{min-width:0;flex:1}
+#pilotTest .rqt-card .test-explanation{font-size:clamp(18px,1.65vw,24px);padding:16px 20px;margin:0}
+#pilotTest .rqt-footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+#pilotTest .rqt-footer button,#pilotTest .rqt-result button{min-height:54px;font-size:clamp(17px,1.55vw,23px);padding:12px 20px;border-radius:12px;white-space:normal}
+#pilotTest .rqt-footer button:last-child{justify-self:end;min-width:180px}
+#pilotTest .rqt-footer button:first-child{justify-self:start}
+#pilotTest .rqt-footer span{color:var(--muted,#536780);font-size:clamp(14px,1.3vw,18px);text-align:center}
+#pilotTest .rqt-message{color:#9b482b;font-size:18px;font-weight:650;margin:0}
+#pilotTest .rqt-message:empty{display:none}
+#pilotTest .rqt-result{padding:clamp(22px,4vw,60px);min-height:60vh;display:flex;flex-direction:column;justify-content:center;gap:20px;border-radius:22px}
+#pilotTest .rqt-result h2{font-size:clamp(24px,3vw,42px);margin:0}
+#pilotTest .rqt-score{font-size:clamp(56px,8vw,102px);font-weight:800;line-height:1;color:#255cf5;letter-spacing:-.04em}
+#pilotTest .rqt-result p{font-size:clamp(18px,1.8vw,25px);margin:0}
+#pilotTest .rqt-breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0}
+#pilotTest .rqt-breakdown>div{border:1px solid var(--line,#d5e0ec);border-radius:12px;padding:16px;display:grid;gap:8px;font-size:clamp(15px,1.6vw,21px)}
+#pilotTest .rqt-breakdown strong{font-size:1.5em}#pilotTest .rqt-result-actions{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){
+ body.lab-quiz-open #pilotTest{justify-content:flex-start;gap:14px}
+ #pilotTest .rqt-card{min-height:0;gap:16px;padding:20px 17px;border-radius:17px}
+ #pilotTest .rqt-card .test-options{grid-template-columns:1fr;gap:9px}
+ #pilotTest .rqt-card .test-option{min-height:65px;font-size:19px;padding:13px 12px;gap:10px}
+ #pilotTest .rqt-card h2{font-size:25px}
+ #pilotTest .rqt-footer{gap:7px;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr)}
+ #pilotTest .rqt-footer button{width:100%;padding:10px 7px;min-height:49px;font-size:16px}
+ #pilotTest .rqt-footer button:last-child{min-width:0}
+ #pilotTest .rqt-breakdown{grid-template-columns:1fr}
+ #pilotTest .rqt-result-actions{display:grid}
+}
+
+body.lab-quiz-open{overflow:hidden!important}
+#pilotTest[hidden]{display:none!important}
+#pilotTest{position:fixed;inset:0;z-index:2147480000;overflow:auto;box-sizing:border-box;padding:clamp(14px,3vw,48px) max(14px,calc((100vw - 1500px)/2));background:#f4f6fb;color:#142f52;display:flex;flex-direction:column;gap:clamp(14px,2.2vh,24px);font-family:system-ui,sans-serif;--text:#142f52;--muted:#536780;--line:#d5e0ec;--sheet:#fff}
+#pilotTest .rqt-card,#pilotTest .rqt-result{background:#fff;border:1px solid #d5e0ec;box-shadow:0 9px 30px #19345b0a}
+#pilotTest .test-options{display:grid}
+#pilotTest .test-option{display:flex;align-items:center;cursor:pointer;border:1px solid #cdd8e7;background:#fff;color:#142f52;box-sizing:border-box}
+#pilotTest .test-option:has(input:checked){border-color:#255cf5;background:#eaf1ff}
+#pilotTest .test-option.correct{border-color:#238050;background:#e8f7ee}
+#pilotTest .test-option.wrong{border-color:#a84b43;background:#ffedea}
+#pilotTest .test-option input{flex:none;accent-color:#255cf5}
+#pilotTest .test-explanation{border:1px solid #bddbd6;background:#ebf8f4;border-radius:12px}
+#pilotTest .test-explanation strong{display:block;margin-bottom:5px}
+#pilotTest .p3q-btn{background:#fff;border:1px solid #a9bcd5;color:#142f52;cursor:pointer}
+#pilotTest .p3q-primary{background:#255cf5;color:white;border-color:#255cf5}
+#pilotTest .p3q-btn:disabled{opacity:.45;cursor:not-allowed}
+#labQuizNav{display:flex;gap:8px;align-items:center;padding:8px 12px;flex-wrap:wrap}
+#labQuizNav button{font:inherit;font-weight:700;font-size:clamp(15px,1.3vw,20px);min-height:44px;padding:9px 16px;border:1px solid #a8bde9;border-radius:10px;background:#eef4ff;color:#174eb6;cursor:pointer}
+@media print{#pilotTest,#labQuizNav{display:none!important}}
+#pilotTest .test-option>span:last-child{overflow-wrap:anywhere}#pilotTest .rqt-title small{overflow-wrap:anywhere}#pilotTest .rqt-card{min-width:0}#pilotTest .rqt-card .p3m-frac{white-space:nowrap}@media(max-width:360px){#pilotTest .rqt-footer{grid-template-columns:1fr 1fr}#pilotTest .rqt-footer span{grid-row:1;grid-column:1/-1}#pilotTest .rqt-footer button:last-child{grid-column:2}}#pilotTest{margin:0!important;border:0!important;border-radius:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;box-shadow:none!important}body.lab-quiz-open > :not(#pilotTest):not(script):not(style){visibility:hidden!important}#pilotTest{visibility:visible!important}
+#pilotTest > *{flex-shrink:0}#pilotTest .rqt-card{flex-shrink:0;min-height:min-content}#pilotTest .rqt-result{flex-shrink:0}
+@media screen{
+ body:not(.expanded):not(.bigV)>header.labHeader.p3q-header-layout{
+  grid-template-columns:auto minmax(0,1fr) auto!important;
+  grid-template-areas:"home heading reset" "actions actions actions"!important;
+  gap:9px 12px!important
+ }
+ body>header.labHeader .labTools.p3q-top-tools{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start;gap:8px!important;width:auto!important;min-width:0}
+ .p3q-top-tools .p3q-class-badge{display:inline-flex;align-items:center;justify-content:center;gap:.35em;min-height:44px;box-sizing:border-box;padding:8px 12px!important;border:1px solid #c1d5ec;border-radius:12px;background:#f4f8ff;color:#17468e;font:650 15px/1.18 system-ui;white-space:nowrap;margin:0!important}
+ .p3q-top-tools .p3q-class-badge strong{font-weight:750;color:#1244a5}
+ .p3q-top-tools .p3q-top-full,.p3q-top-tools #labQuizNavButton{min-height:44px;box-sizing:border-box;border:1px solid #b5cbed!important;border-radius:12px!important;background:#fff!important;color:#164da6!important;font:650 15px/1.18 system-ui!important;padding:9px 12px!important;cursor:pointer;white-space:normal}
+ .p3q-top-tools #labQuizNavButton{background:#1256cb!important;color:white!important;border-color:#1256cb!important}
+ .p3q-top-tools button:focus-visible{outline:3px solid #037c74;outline-offset:2px}
+ .nav .bar.p3q-top-tools{gap:6px;min-width:0;margin:0;flex-wrap:wrap}
+ .nav .bar.p3q-top-tools>*{margin:0!important}
+ body.p3q-full-fallback main{width:98%!important;max-width:none!important}
+ body.p3q-full-fallback #art{max-height:70vh}
+ @media(max-width:760px){
+  body:not(.expanded):not(.bigV)>header.labHeader.p3q-header-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"home reset" "heading heading" "actions actions"!important;padding:9px 11px!important;gap:8px 6px!important}
+  body>header.labHeader .labTools.p3q-top-tools{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px!important}
+  .p3q-top-tools .p3q-class-badge,.p3q-top-tools .p3q-top-full,.p3q-top-tools #labQuizNavButton{font-size:14px!important;min-height:44px;padding:7px 6px!important}
+  body>header.labHeader .labTools.p3q-top-tools>*{min-width:0;max-width:100%;white-space:normal!important;text-align:center}
+  .nav .bar.p3q-top-tools{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .nav .bar.p3q-top-tools .link{grid-column:1/-1;text-align:center}
+ }
+}
+@media print{#labQuizNavButton,#p3qHeaderFullscreen,.p3q-top-full{display:none!important}}
+
+@media screen{
+ body.p3SeniorUnified{background:#f2f6fc;color:#132c50}
+ body.p3SeniorUnified>header.labHeader{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"home heading reset" "actions actions actions"!important;align-items:center;gap:9px 12px!important;margin:12px auto 0;padding:14px 16px!important;width:min(1300px,96%);border:1px solid #c8daef;border-radius:16px;background:linear-gradient(115deg,#f8fbff,#e4efff);color:#102c50}
+ body.p3SeniorUnified>header.labHeader .labHome{grid-area:home;justify-self:start} body.p3SeniorUnified>header.labHeader .labHome .logo{width:23px;height:23px;flex:none}
+ body.p3SeniorUnified>header.labHeader .labHeading{grid-area:heading!important;min-width:0;margin:0!important}
+ body.p3SeniorUnified>header.labHeader .labHeading h1{font:750 clamp(20px,1.65vw,29px)/1.18 system-ui;letter-spacing:-.023em;color:#102747;margin:3px 0 0;overflow-wrap:anywhere}
+ body.p3SeniorUnified>header.labHeader .labHeading small{display:block;font:730 13px/1.3 system-ui;letter-spacing:.055em;text-transform:uppercase;color:#154bb1}
+ body.p3SeniorUnified>header.labHeader .labTools{grid-area:actions!important;display:flex!important;align-items:center;gap:8px!important;margin:0;padding:0;min-width:0;flex-wrap:wrap}
+ body.p3SeniorUnified>header.labHeader :is(.labHome,button){display:inline-flex;align-items:center;justify-content:center;margin:0;padding:9px 12px;gap:6px;border-radius:12px;min-height:44px;font:650 15px/1.18 system-ui;white-space:nowrap;color:#144da8;background:#fff;border:1px solid #c1d5ec}
+ body.p3SeniorUnified>header.labHeader #show{background:#1256cb!important;border:1px solid #1256cb!important;color:white!important}
+ body.p3SeniorUnified>header.labHeader #labRestart{grid-area:reset;justify-self:end;color:#144898;background:#fff;border-color:#92b5e6}
+ body.p3SeniorUnified>header.labHeader [hidden]{display:none!important}
+ body.p3SeniorUnified main{padding-top:10px}
+ body.p3SeniorUnified .p3SeniorChoices{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px;min-width:0}
+ body.p3SeniorUnified .p3SeniorChoices h3{font-size:15px;color:#234b78;font-weight:700;margin:0}
+ body.p3SeniorUnified .p3SeniorChoices #values{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+ body.p3SeniorUnified .p3SeniorChoices #values button{font:650 15px/1.23 system-ui;min-height:44px;min-width:70px;border:1px solid #c4d6ef;background:#f8fbff;color:#194e9f;border-radius:11px;padding:8px 13px}
+ body.p3SeniorUnified .p3SeniorChoices #values button[aria-pressed=true]{background:#163e73!important;border-color:#163e73!important;color:#fff!important;box-shadow:none}
+ body.p3SeniorUnified .p3SeniorChoices #values button[aria-pressed=true]::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#52e4bb;margin-right:6px}
+ body.p3SeniorUnified .layout{gap:12px}
+ body.p3SeniorUnified .layout>.box{border-radius:15px;padding:clamp(10px,1.4vw,18px)}
+ body.p3SeniorUnified .layout aside{gap:10px}
+ body.p3SeniorUnified .p3SeniorGoal h3{font-size:14px;color:#2052b7}
+ body.p3SeniorUnified .p3SeniorGoal p{margin:.2rem 0 0}
+ body.p3SeniorUnified .p3SeniorRelated{justify-self:start;font-size:14px;min-height:40px;text-align:center}
+ body.p3SeniorUnified .layout #art{margin-top:8px}
+ body.p3SeniorUnified .layout .tools button{min-height:44px;border-radius:11px}
+ body.p3SeniorUnified .layout #steps{margin-top:0}
+ @media(min-width:921px){body.p3SeniorUnified .layout{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr)}body.p3SeniorUnified.big .layout{grid-template-columns:1fr}}
+ @media(max-width:920px){body.p3SeniorUnified>header.labHeader{width:min(96%,800px)}}
+ @media(max-width:760px){
+  body.p3SeniorUnified:not(.expanded):not(.bigV)>header.labHeader.p3q-header-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"home reset" "heading heading" "actions actions"!important;padding:9px 11px!important;gap:8px 6px!important}
+  body.p3SeniorUnified>header.labHeader .labTools.p3q-top-tools{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px!important}
+  body.p3SeniorUnified>header.labHeader .labHeading h1{font-size:20px}
+  body.p3SeniorUnified>header.labHeader :is(.labHome,button){font-size:14px;padding:7px 8px;white-space:normal;text-align:center}
+  body.p3SeniorUnified .p3SeniorChoices{gap:5px;margin:0 0 8px}
+  body.p3SeniorUnified .p3SeniorChoices #values{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  body.p3SeniorUnified .p3SeniorChoices #values button{min-width:0;font-size:14px;padding:6px 3px}
+  body.p3SeniorUnified .p3SeniorChoices #values button[aria-pressed=true]::before{display:none}
+ }
+ @media(max-width:370px){body.p3SeniorUnified .p3SeniorChoices #values button{font-size:13px}}
+}
+@media print{body.p3SeniorUnified>header.labHeader{display:none!important}}
+
+@media screen{
+.p3record-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;min-width:0}.p3record-actions[hidden]{display:none!important}.p3record-status{font-size:15px;color:#087662;margin:0;flex:1 1 160px}
+body button.p3record:not(:disabled),body button#save:not(:disabled){background:#087662!important;color:#fff!important;border:1px solid #087662!important;font-weight:700;min-height:46px;border-radius:11px}
+body button.p3record:disabled{opacity:.65;min-height:46px}
+body.p3SeniorUnified{--ink:#102946;--line:#d5e0ec;--blue:#1556d4}
+body.p3SeniorUnified main{width:min(1300px,96%);max-width:none;margin:auto;padding:10px 0 24px}
+body.p3SeniorUnified .box{box-sizing:border-box;min-width:0;border-color:#d5e0ec;background:white}
+body.p3SeniorUnified #timeline{height:44px}body.p3SeniorUnified #rows button{min-height:44px;min-width:44px}body.p3SeniorUnified .p3DiagramViewport{max-width:100%;overflow:auto;border-radius:14px;overscroll-behavior-inline:contain}body.p3SeniorUnified #art{height:auto;aspect-ratio:640/300}body.p3SeniorUnified #print2{order:2}
+body.p3SeniorUnified #report{display:flex;flex-direction:column;gap:10px}
+body.p3SeniorUnified #report>.end{display:contents}
+body.p3SeniorUnified #report>.end h2{order:-1}
+body.p3SeniorUnified #print2{align-self:flex-start}
+@media(min-width:1500px){body.p3SeniorUnified main,body.p3SeniorUnified>header.labHeader{width:min(96%,1700px)}body.p3SeniorUnified .layout{grid-template-columns:minmax(0,1.85fr) minmax(360px,1fr)}body.p3SeniorUnified.big .layout{grid-template-columns:1fr}body.p3SeniorUnified .layout aside{font-size:clamp(17px,1vw,21px)}body.p3SeniorUnified .layout button{font-size:17px}}
+@media(max-width:600px){body.p3SeniorUnified.big #art{width:640px;max-width:none;max-height:none;margin:0}body.p3SeniorUnified.big .p3DiagramViewport{border:1px solid #c2d4ee}.p3record-actions{flex-direction:column;align-items:stretch}.p3record-status{flex:auto}.p3record-actions button{width:100%}body.p3SeniorUnified .p3SeniorChoices #values{grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}}
+}
+@media print{.p3record-actions{display:none!important}}
+
+@media screen{
+/* One compact, calm toolbar shared by all 52 lab and experiment pages. */
+body:not(.expanded):not(.bigV)>header.labHeader.p3q-header-layout.p3CompactHeader{
+ display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;grid-template-areas:"home heading actions"!important;
+ gap:10px 12px!important;align-items:center!important;box-sizing:border-box!important;padding:10px 14px!important;
+ border:1px solid #cfddeb!important;border-radius:15px!important;background:#fff!important;box-shadow:0 2px 9px #17365a0a!important;
+ min-width:0!important;color:#17334f!important
+}
+body>header.labHeader.p3CompactHeader .labHeading{min-width:0!important;margin:0!important}
+body>header.labHeader.p3CompactHeader .labHeading h1{font:750 clamp(18px,1.47vw,26px)/1.18 system-ui!important;letter-spacing:-.025em!important;color:#102747!important;margin:4px 0 0!important;overflow-wrap:anywhere}
+body>header.labHeader.p3CompactHeader .p3LabMeta{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;min-width:0}
+body>header.labHeader.p3CompactHeader .p3LabMeta small{font:700 11px/1.35 system-ui!important;letter-spacing:.05em!important;color:#53708d!important;margin:0!important;display:block}
+body>header.labHeader.p3CompactHeader .p3LabMeta .p3q-class-badge{display:inline-flex!important;align-items:center;gap:4px;color:#14549b!important;background:#edf4ff!important;font:650 12px/1.2 system-ui!important;margin:0!important;padding:4px 8px!important;min-height:0!important;border:0!important;border-radius:6px;white-space:nowrap}
+body>header.labHeader.p3CompactHeader .p3LabMeta .p3q-class-badge strong{font:750 12px/1.2 system-ui!important;color:inherit!important}
+body>header.labHeader.p3CompactHeader .labTools.p3CompactTools.p3q-top-tools{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:7px!important;padding:0!important;margin:0!important;min-width:0!important;width:auto!important;background:transparent!important;border:0!important}
+body>header.labHeader.p3CompactHeader .p3ToolBack,
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolInstruction,
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolQuiz,
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolFull,
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolReset{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:44px!important;height:44px!important;padding:0 11px!important;margin:0!important;position:relative!important;border:1px solid #c9d9eb!important;border-radius:10px!important;background:#f6f9ff!important;box-shadow:none!important;color:#174779!important;font:650 14px/1.2 system-ui!important;white-space:nowrap!important;text-decoration:none!important}
+body>header.labHeader.p3CompactHeader .p3ToolBack,
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolFull,
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolReset{width:44px!important;min-width:44px!important;max-width:44px!important;padding:0!important;font-size:0!important;gap:0!important;flex:0 0 44px!important}
+body>header.labHeader.p3CompactHeader .p3ToolBack .logo{display:none!important}
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolQuiz{background:#1556cf!important;border-color:#1556cf!important;color:white!important}
+body>header.labHeader.p3CompactHeader .p3ToolBack::before,
+body>header.labHeader.p3CompactHeader .p3ToolInstruction::before,
+body>header.labHeader.p3CompactHeader .p3ToolQuiz::before,
+body>header.labHeader.p3CompactHeader .p3ToolFull::before,
+body>header.labHeader.p3CompactHeader .p3ToolReset::before{content:""!important;display:block!important;width:19px;height:19px;flex:none;background:currentColor!important;mask:var(--tool-icon) center/contain no-repeat;-webkit-mask:var(--tool-icon) center/contain no-repeat;margin:0!important;border:0!important;border-radius:0!important}
+body>header.labHeader.p3CompactHeader .p3ToolBack{--tool-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 5-7 7 7 7M5 12h14'/%3E%3C/svg%3E")}
+body>header.labHeader.p3CompactHeader .p3ToolInstruction{--tool-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6v14M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2Z'/%3E%3C/svg%3E")}
+body>header.labHeader.p3CompactHeader .p3ToolQuiz{--tool-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E")}
+body>header.labHeader.p3CompactHeader .p3ToolFull{--tool-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5'/%3E%3C/svg%3E")}
+body>header.labHeader.p3CompactHeader .p3ToolFull[aria-pressed=true]{--tool-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5'/%3E%3C/svg%3E")}
+body>header.labHeader.p3CompactHeader .p3ToolReset{--tool-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v6h6M4.5 9a8 8 0 1 1 .5 7'/%3E%3C/svg%3E")}
+body>header.labHeader.p3CompactHeader .p3ToolBack:hover,
+body>header.labHeader.p3CompactHeader .p3ToolInstruction:hover,
+body>header.labHeader.p3CompactHeader .p3ToolFull:hover,
+body>header.labHeader.p3CompactHeader .p3ToolReset:hover{background:#e7f0ff!important;color:#174779!important}
+body>header.labHeader.p3CompactHeader .p3ToolQuiz:hover{background:#0d48b5!important}
+body>header.labHeader.p3CompactHeader a:focus-visible,
+body>header.labHeader.p3CompactHeader button:focus-visible{outline:3px solid #087e76!important;outline-offset:2px!important}
+body>header.labHeader.p3CompactHeader [hidden]{display:none!important}
+@media(max-width:1050px){
+ body:not(.expanded):not(.bigV)>header.labHeader.p3q-header-layout.p3CompactHeader{grid-template-columns:44px minmax(0,1fr)!important;grid-template-areas:"home heading" "actions actions"!important;gap:9px 10px!important}
+ body>header.labHeader.p3CompactHeader .labTools.p3CompactTools.p3q-top-tools{justify-content:flex-end!important}
+}
+@media(max-width:530px){
+ body:not(.expanded):not(.bigV)>header.labHeader.p3q-header-layout.p3CompactHeader{padding:9px!important;gap:8px!important;border-radius:12px!important}
+ body>header.labHeader.p3CompactHeader .labHeading h1{font-size:18px!important}
+ body>header.labHeader.p3CompactHeader .p3LabMeta small{font-size:10px!important}
+ body>header.labHeader.p3CompactHeader .labTools.p3CompactTools.p3q-top-tools{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px 44px!important;gap:6px!important}
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolInstruction,
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolQuiz{font-size:12px!important;padding:0 4px!important;min-width:0!important;max-width:none!important;white-space:normal!important;text-align:center!important}
+body>header.labHeader.p3CompactHeader .p3ToolInstruction::before,
+body>header.labHeader.p3CompactHeader .p3ToolQuiz::before{display:none!important}
+}
+@media(min-width:1500px){
+ body:not(.expanded):not(.bigV)>header.labHeader.p3q-header-layout.p3CompactHeader{padding:12px 16px!important}
+body>header.labHeader.p3CompactHeader .p3CompactTools .p3ToolInstruction,
+body>header.labHeader.p3CompactHeader .p3CompactTools .p3ToolQuiz{height:50px!important;font-size:16px!important;padding:0 14px!important}
+body>header.labHeader.p3CompactHeader .p3ToolBack,
+body>header.labHeader.p3CompactHeader .p3ToolFull,
+body>header.labHeader.p3CompactHeader .p3ToolReset{height:50px!important}
+}
+}
+@media print{body>header.labHeader.p3CompactHeader .p3CompactTools,body>header.labHeader.p3CompactHeader .p3ToolBack{display:none!important}}
+
+@media screen{
+body>header.labHeader.p3CompactHeader .p3CompactTools #show,
+body>header.labHeader.p3CompactHeader .p3CompactTools #openLabPresentation{color:#174779!important;background:#f6f9ff!important;border:1px solid #c9d9eb!important}
+body>header.labHeader.p3CompactHeader .p3CompactTools #show:hover,
+body>header.labHeader.p3CompactHeader .p3CompactTools #openLabPresentation:hover{background:#e7f0ff!important;color:#174779!important}
+body>header.labHeader.p3CompactHeader .p3CompactTools #labQuizNavButton{color:#fff!important;background:#1556cf!important;border:1px solid #1556cf!important;font-size:14px!important}
+@media(max-width:530px){body>header.labHeader.p3CompactHeader .p3CompactTools #labQuizNavButton{font-size:12px!important}}
+@media(min-width:1500px){body>header.labHeader.p3CompactHeader .p3CompactTools #labQuizNavButton{font-size:16px!important}}
+}
+
+@media screen{
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolInstruction,
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolQuiz,
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolFull,
+body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolReset{grid-area:auto!important}
+@media(max-width:530px){
+ body:not(.expanded):not(.bigV)>header.labHeader.p3q-header-layout.p3CompactHeader{
+  grid-template-areas:"home meta" "title title" "actions actions"!important;
+  grid-template-columns:44px minmax(0,1fr)!important;gap:6px 8px!important
+ }
+ body>header.labHeader.p3CompactHeader .labHeading{display:contents!important}
+ body>header.labHeader.p3CompactHeader .p3LabMeta{grid-area:meta!important;align-self:center;gap:4px 6px}
+ body>header.labHeader.p3CompactHeader .labHeading h1{grid-area:title!important;margin:0!important;font-size:18px!important}
+ body>header.labHeader.p3CompactHeader .p3CompactTools #labQuizNavButton,
+ body>header.labHeader.p3CompactHeader .p3CompactTools #show,
+ body>header.labHeader.p3CompactHeader .p3CompactTools #openLabPresentation{padding:0 4px!important}
+}
+}
+@media screen and (min-width:531px){
+ body>header.labHeader.p3CompactHeader .labTools.p3CompactTools.p3q-top-tools{gap:0!important}
+ body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolQuiz,
+ body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolFull,
+ body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolReset{margin-left:7px!important}
+}
+@media screen and (min-width:1500px){
+ body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolFull,
+ body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolReset{height:50px!important}
+}
+
+/* BEGIN SHARED LAB DESIGN */
+/* Physics 3D / single visual layer for every lab. Screen only; leave report print styles intact. */
+@media screen{
+body.p3UnifiedLab{
+ --p3-lab-bg:#edf3f9;--p3-lab-surface:#fff;--p3-lab-ink:#18324f;
+ --p3-lab-muted:#526d89;--p3-lab-line:#ccdaeb;--p3-lab-soft:#f3f7ff;
+ --p3-lab-blue:#1556cf;--p3-lab-selected:#173f76;--p3-lab-green:#087662;
+ --p3-lab-radius:16px;--p3-lab-pad:14px;--p3-lab-gap:12px;
+ font-family:system-ui,Arial,sans-serif!important;
+ background:var(--p3-lab-bg)!important;color:var(--p3-lab-ink)!important;
+}
+body.p3UnifiedLab:not(.expanded):not(.bigV):not(.p3q-full-fallback){
+ width:100%!important;max-width:1700px!important;box-sizing:border-box!important;
+ margin:0 auto!important;padding:12px 14px 28px!important;
+ font-size:16px!important;line-height:1.4!important;
+}
+body.p3UnifiedLab:not(.expanded):not(.bigV):not(.p3q-full-fallback)>header.labHeader.p3CompactHeader{
+ width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important;
+}
+body.p3UnifiedLab:not(.expanded):not(.bigV):not(.p3q-full-fallback)>.p3LabRoot{
+ width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;min-width:0!important;
+}
+body.p3UnifiedLab:not(.expanded):not(.bigV):not(.big):not(.p3q-full-fallback) .p3LabWorkspace{
+ display:grid!important;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)!important;
+ align-items:start!important;gap:var(--p3-lab-gap)!important;min-width:0!important;
+ height:auto!important;max-height:none!important;
+}
+body.p3UnifiedLab:not(.expanded):not(.bigV):not(.p3q-full-fallback) .p3LabWorkspace>.p3LabCard{
+ position:relative!important;top:auto!important;align-self:start!important;
+ width:100%!important;max-width:none!important;margin:0!important;min-width:0!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+}
+body.p3UnifiedLab .p3LabCard{
+ box-sizing:border-box!important;background:var(--p3-lab-surface)!important;color:var(--p3-lab-ink)!important;
+ border:1px solid var(--p3-lab-line)!important;border-radius:var(--p3-lab-radius)!important;
+ box-shadow:0 2px 8px #17365a0a!important;padding:var(--p3-lab-pad)!important;min-width:0!important;
+}
+body.p3UnifiedLab:not(.expanded):not(.bigV):not(.p3q-full-fallback) .p3LabResults,
+body.p3UnifiedLab:not(.expanded):not(.bigV):not(.p3q-full-fallback) .p3LabQuiz,
+body.p3UnifiedLab:not(.expanded):not(.bigV):not(.p3q-full-fallback) .p3LabReport{
+ width:100%!important;max-width:none!important;margin:var(--p3-lab-gap) 0 0!important;
+}
+body.p3UnifiedLab .p3LabSectionTitle,
+body.p3UnifiedLab .p3LabQuiz h2{
+ font:750 clamp(19px,1.55vw,25px)/1.22 system-ui,Arial,sans-serif!important;letter-spacing:-.025em!important;
+ color:#102e53!important;margin:0!important;min-width:0;overflow-wrap:anywhere;
+}
+body.p3UnifiedLab .p3LabModel>.p3LabSectionTitle{margin:0 0 10px!important}
+body.p3UnifiedLab .p3LabModel .p3LabDuplicateLabel{display:none!important}
+body.p3UnifiedLab .p3LabChoices{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;
+ box-sizing:border-box!important;gap:0!important;margin:10px 0 12px!important;padding:5px 7px!important;
+ min-width:0!important;width:100%!important;border:1px solid var(--p3-lab-line)!important;
+ border-radius:12px!important;background:var(--p3-lab-surface)!important;
+}
+body.p3UnifiedLab .p3LabChoices h3{font:700 14px/1.3 system-ui!important;color:#234b78!important;margin:5px 9px 5px 4px!important;max-width:100%;overflow-wrap:anywhere}
+body.p3UnifiedLab .p3LabChoices #values{display:flex!important;flex-wrap:wrap!important;gap:0!important;min-width:0!important;max-width:100%!important}
+body.p3UnifiedLab .p3LabChoices button{
+ box-sizing:border-box!important;min-height:44px!important;max-width:100%!important;
+ border:1px solid #c8d8eb!important;border-radius:10px!important;background:var(--p3-lab-soft)!important;
+ color:#194e9f!important;font:650 14px/1.25 system-ui,Arial,sans-serif!important;
+ padding:8px 12px!important;margin:3px!important;white-space:normal!important;overflow-wrap:anywhere;
+}
+body.p3UnifiedLab .p3LabChoices button.on,
+body.p3UnifiedLab .p3LabChoices button[aria-pressed=true]{
+ background:var(--p3-lab-selected)!important;color:white!important;border-color:var(--p3-lab-selected)!important;box-shadow:none!important;
+}
+body.p3UnifiedLab .p3LabChoices button.on::before,
+body.p3UnifiedLab .p3LabChoices button[aria-pressed=true]::before{content:""!important;display:inline-block!important;width:7px;height:7px;flex:none;border:0;border-radius:50%;background:#52e4bb!important;margin:0 6px 1px 0!important}
+body.p3UnifiedLab .p3LabScene{border-radius:12px!important;outline:1px solid #d6e2ef;outline-offset:-1px;max-width:100%}
+body.p3UnifiedLab .p3LabReadout{border-radius:10px!important;border:1px solid #d0e7e2!important;background:#edf8f5!important;padding:6px 9px!important;box-sizing:border-box!important;max-width:100%}
+body.p3UnifiedLab .p3LabButton{
+ box-sizing:border-box!important;min-height:44px!important;border-radius:10px!important;
+ font-family:system-ui,Arial,sans-serif!important;font-weight:650!important;font-size:14px!important;
+ border:1px solid #c8d8eb!important;background:var(--p3-lab-soft)!important;color:#174779!important;
+ max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere;
+}
+body.p3UnifiedLab .p3LabButton.on,body.p3UnifiedLab .p3LabButton.main,
+body.p3UnifiedLab .p3LabButton.validate,body.p3UnifiedLab .p3LabButton.advance,
+body.p3UnifiedLab .p3LabButton[aria-pressed=true]{
+ color:#fff!important;background:var(--p3-lab-blue)!important;border-color:var(--p3-lab-blue)!important;
+}
+body.p3UnifiedLab .p3LabButton.green,body.p3UnifiedLab .p3LabButton.p3record,body.p3UnifiedLab .p3LabButton.saveSet,
+body.p3UnifiedLab #save,body.p3UnifiedLab #p3Record,body.p3UnifiedLab #record{
+ background:var(--p3-lab-green)!important;border-color:var(--p3-lab-green)!important;color:#fff!important;
+ border-radius:10px!important;min-height:44px!important;
+}
+body.p3UnifiedLab .p3LabButton:disabled,body.p3UnifiedLab .p3LabChoices button:disabled{opacity:.5!important;cursor:not-allowed!important}
+body.p3UnifiedLab .p3LabButton:focus-visible,body.p3UnifiedLab .p3LabChoices button:focus-visible{outline:3px solid #087e76!important;outline-offset:2px!important}
+body.p3UnifiedLab .p3LabGuide #hint,body.p3UnifiedLab .p3LabGuide .hint,body.p3UnifiedLab .p3SeniorGoal{
+ background:#edf4ff!important;border:1px solid #d8e5f8!important;border-left:4px solid #1556cf!important;border-radius:9px!important;
+ padding:10px 12px!important;color:#193e70!important;box-sizing:border-box!important;
+}
+body.p3UnifiedLab .p3LabGuide #formula,body.p3UnifiedLab .p3LabGuide .equation{
+ background:#f0f6ff!important;color:#174da4!important;border:1px solid #d2e2f6!important;border-radius:10px!important;
+ padding:9px 12px!important;overflow-wrap:anywhere;
+}
+body.p3UnifiedLab .p3LabResults table{font-family:system-ui,Arial,sans-serif!important;border-spacing:0!important;border-collapse:collapse!important}
+body.p3UnifiedLab .p3LabResults table th{
+ background:#e5efff!important;color:#173c71!important;border-color:#c6d7eb!important;
+ font-weight:700!important;overflow-wrap:anywhere;
+}
+body.p3UnifiedLab .p3LabResults table td{border-color:#dbe5ef!important}
+body.p3UnifiedLab .p3LabResults table input,body.p3UnifiedLab .p3LabReport input,body.p3UnifiedLab .p3LabReport textarea{
+ box-sizing:border-box!important;border-radius:8px!important;background:#fcfdff!important;border:1px solid #b9cde6!important;color:#18324f!important;
+ font-family:system-ui,Arial,sans-serif!important;
+}
+body.p3UnifiedLab .p3LabResults table input.bad,body.p3UnifiedLab .p3LabResults table input[aria-invalid=true]{border-color:#c13d33!important;background:#fff0ef!important}
+body.p3UnifiedLab .p3LabResults table input.good{border-color:#14816c!important;background:#eefaf5!important}
+body.p3UnifiedLab .p3LabReport #report{
+ border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;
+}
+body.p3UnifiedLab .p3LabQuiz .p3q-primary{background:var(--p3-lab-blue)!important;color:#fff!important}
+body.p3UnifiedLab .p3LabReport .p3q-report-toggle{
+ color:var(--p3-lab-ink)!important;font:750 18px/1.3 system-ui!important;
+}
+body.p3UnifiedLab #deckScreen,body.p3UnifiedLab #deck{background:var(--p3-lab-bg)!important;color:var(--p3-lab-ink)!important;font-family:system-ui,Arial,sans-serif!important}
+body.p3UnifiedLab #deckTools,body.p3UnifiedLab #deckNav,body.p3UnifiedLab #deck>.p3DeckBar{
+ background:white!important;border:1px solid var(--p3-lab-line)!important;border-radius:12px!important;
+}
+body.p3UnifiedLab #deckStage,body.p3UnifiedLab #deck #slide{background:white!important;border:1px solid var(--p3-lab-line)!important;border-radius:16px!important}
+body.p3UnifiedLab #deckScreen button,body.p3UnifiedLab #deck button{
+ background:var(--p3-lab-soft)!important;border:1px solid #c3d5ed!important;color:#174779!important;min-height:44px!important;border-radius:10px!important;font-family:system-ui!important;
+}
+body.p3UnifiedLab #deckScreen button.deckPrimary,body.p3UnifiedLab #deckFullscreen,body.p3UnifiedLab #deck #next,body.p3UnifiedLab #deck #seniorDeckFull{background:var(--p3-lab-blue)!important;color:#fff!important;border-color:var(--p3-lab-blue)!important}
+body.p3UnifiedLab #deckPage .notebook dl,body.p3UnifiedLab #deck #slide .p3Notebook{
+ display:grid!important;grid-template-columns:minmax(110px,.24fr) minmax(0,1fr)!important;gap:0!important;
+ border:1px solid var(--p3-lab-line)!important;border-radius:14px!important;overflow:hidden;
+}
+body.p3UnifiedLab #deckPage .notebook dt,body.p3UnifiedLab #deck #slide .p3Notebook dt{
+ background:#edf4ff!important;color:#1558ad!important;font-weight:750!important;padding:.65em .8em!important;margin:0!important;border:0!important;border-bottom:1px solid var(--p3-lab-line)!important;
+}
+body.p3UnifiedLab #deckPage .notebook dd,body.p3UnifiedLab #deck #slide .p3Notebook dd{
+ background:white!important;color:#18324f!important;padding:.65em .8em!important;margin:0!important;border:0!important;border-bottom:1px solid var(--p3-lab-line)!important;border-radius:0!important;font-weight:500!important;
+}
+body.p3UnifiedLab #deckPage .notebook dt:last-of-type,body.p3UnifiedLab #deckPage .notebook dd:last-of-type,
+body.p3UnifiedLab #deck #slide .p3Notebook dt:last-of-type,body.p3UnifiedLab #deck #slide .p3Notebook dd:last-of-type{border-bottom:0!important}
+@media(max-width:900px){
+ body.p3UnifiedLab:not(.expanded):not(.bigV):not(.big):not(.p3q-full-fallback) .p3LabWorkspace{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:650px){
+ body.p3UnifiedLab{--p3-lab-pad:10px;--p3-lab-gap:10px;--p3-lab-radius:14px}
+ body.p3UnifiedLab:not(.expanded):not(.bigV):not(.p3q-full-fallback){padding:6px 6px 20px!important;font-size:15px!important}
+ body.p3UnifiedLab .p3LabChoices{padding:3px!important;margin:8px 0 10px!important}
+ body.p3UnifiedLab .p3LabChoices button{font-size:13px!important;padding:7px 9px!important;flex:1 1 auto;margin:3px!important}
+ body.p3UnifiedLab .p3LabChoices #values{width:100%!important}
+ body.p3UnifiedLab .p3LabButton{font-size:14px!important}
+ body.p3UnifiedLab #deckPage .notebook dl,body.p3UnifiedLab #deck #slide .p3Notebook{grid-template-columns:minmax(0,1fr)!important}
+ body.p3UnifiedLab #deckPage .notebook dt,body.p3UnifiedLab #deck #slide .p3Notebook dt{border-bottom:0!important}
+}
+@media(min-width:1500px){
+ body.p3UnifiedLab{--p3-lab-pad:18px;--p3-lab-gap:16px}
+ body.p3UnifiedLab:not(.expanded):not(.bigV):not(.p3q-full-fallback){font-size:18px!important}
+ body.p3UnifiedLab .p3LabChoices button,body.p3UnifiedLab .p3LabButton{font-size:16px!important;min-height:48px!important}
+}
+}
+@media screen{
+ body.p3UnifiedLab .p3LabStagedResults[hidden]{display:none!important}
+ body.p3UnifiedLab .p3LabGuide .p3LabStepTitle{font:700 17px/1.3 system-ui!important;color:#174779!important}
+ body.p3UnifiedLab .p3LabGuide>.p3LabSectionTitle{margin:0 0 8px!important}
+}
+/* END SHARED LAB DESIGN */
+
+/* Спільні інструменти для 7–9 класів */
+@media screen{
+ body.p3Junior.p3UnifiedLab .p3LabModel>.p3LabSectionTitle,
+ body.p3Junior.p3UnifiedLab #tabs.p3LabChoices.onlyTrial,
+ body.p3Junior.p3UnifiedLab .p3LabModel .studyBar:empty,
+ body.p3Junior.p3UnifiedLab .p3LabModel .studyBar:not(:has(>button:not([hidden]))),
+ body.p3Junior.p3UnifiedLab .p3SceneTools [hidden],body.p3Junior .p3LensHint[hidden]{display:none!important}
+ body.p3Junior.p3UnifiedLab #tabs.onlyTrial+main.p3LabRoot{margin-top:12px!important}
+ body.p3Junior .p3ToolInstruction{gap:8px!important}
+ body.p3Junior .p3ToolFull>svg{display:none!important}
+ body.p3Junior main .p3LabModel .p3SceneTools{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;margin:0!important;padding:0 0 8px!important;min-height:52px;box-sizing:border-box}
+ body.p3Junior.p3UnifiedLab main .p3SceneTools #toolbar{padding:0!important;margin:0!important;min-width:0}
+ body.p3Junior main .p3SceneTools :is(.rateLabel,.presets){display:flex;align-items:center;gap:6px;margin:0!important;padding:0!important;background:transparent!important;border:0!important;width:auto;min-width:0}
+ body.p3Junior main .p3SceneTools .rateLabel{margin-left:auto!important;color:#255689;min-height:44px}
+ body.p3Junior .p3SceneTools .rateLabel svg{height:20px!important;width:20px!important}
+ body.p3Junior.p3UnifiedLab main .p3SceneTools :is(button,select){margin:0!important;min-height:44px!important;height:44px!important;border-radius:10px!important;box-sizing:border-box;font:650 14px/1.15 system-ui!important;padding:4px 11px!important;background:#f3f7ff!important;color:#194e9f!important;border:1px solid #c8d8eb!important;cursor:pointer}
+ body.p3Junior.p3UnifiedLab main .p3SceneTools select{min-width:72px;padding:4px 6px!important}
+ body.p3Junior.p3UnifiedLab main .p3SceneTools :is(button,select):hover{background:#e6f0ff!important}
+ body.p3Junior.p3UnifiedLab main .p3SceneTools button:is([aria-pressed=true],.on,#exitV){background:#1556cf!important;border-color:#1556cf!important;color:white!important}
+ body.p3Junior.p3UnifiedLab main .p3SceneTools button.sceneIcon{display:inline-flex!important;align-items:center!important;justify-content:center!important;position:static!important;padding:0!important;flex:0 0 44px!important;min-width:44px!important;width:44px!important;box-shadow:none!important}
+ body.p3Junior.p3UnifiedLab main .p3SceneTools button.sceneIcon svg{width:21px!important;height:21px!important;pointer-events:none}
+ body.p3Junior.p3UnifiedLab:not(.bigV) main .p3SceneTools #exitV.sceneIcon,
+ body.p3Junior.p3UnifiedLab.bigV main .p3SceneTools #sceneWide.sceneIcon{display:none!important}
+ body.p3Junior.p3UnifiedLab.bigV .p3SceneTools{position:sticky;top:0;z-index:50;background:white}
+ body.p3Junior.p3UnifiedLab.bigV main{min-width:0}
+ body.p3Junior.p3UnifiedLab.bigV #stage:not(.large){max-height:75dvh}
+ html:not(.focusLab):not(.sceneLock16) body.p3Junior.p3UnifiedLab main .p3LabModel .p3Clip,
+ body.p3Junior .p3Clip{overflow:clip!important}
+ body.p3Junior #stage.p3Magnified,body.p3Junior #measure canvas.p3Magnified{transform-origin:var(--p3-anchor)!important;transform:scale(2)!important;clip-path:inset(var(--p3-window) round 6px);touch-action:none!important;user-select:none;cursor:grab;transition:none!important;outline:0!important;position:relative;z-index:2}
+ body.p3Junior .p3Magnified *{pointer-events:none!important}
+ body.p3Junior .p3Magnified:active{cursor:grabbing!important}
+ body.p3Junior .p3LensHint{font:550 14px/1.4 system-ui;color:#174479;background:#e8f2ff;padding:7px 10px;margin-bottom:8px;border-radius:9px}
+ body.p3Junior.p3UnifiedLab main .p3LabModel .studyBar:has(>button:not([hidden])){display:flex!important;align-items:stretch!important;gap:7px!important;padding:0!important;margin:8px 0!important}
+ body.p3Junior.p3UnifiedLab main .studyBar>button:not([hidden]){flex:1 1 0;margin:0!important}
+ body.p3Junior.p3UnifiedLab main .studyBar>button[hidden]{display:none!important}
+ body.p3Junior .p3record-actions{gap:8px!important;align-items:center;flex-wrap:wrap}
+ body.p3Junior.p3UnifiedLab .p3record-actions .p3record-status{font:500 14px/1.4 system-ui;margin:0!important}
+ body.p3Junior .p3record-status:empty{display:none}
+ body.p3Junior.p3UnifiedLab .p3LabGuide #hint{font:500 16px/1.46 system-ui;color:#193959;background:#edf4ff;border-radius:10px;border-left:4px solid #1556cf;padding:11px 13px;overflow-wrap:break-word}
+ body.p3Junior.p3UnifiedLab .p3LabGuide #formula:not(:empty){background:#f0f6ff;border:1px solid #d4e3f6;color:#153e75;border-radius:11px;line-height:1.52}
+ body.p3Junior.p3UnifiedLab .p3LabGuide>footer:last-child:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+ body.p3Junior.p3UnifiedLab .p3LabGuide>footer:last-child>button:not([hidden]){flex:1 1 auto;margin:0!important}
+ body.p3Junior.p3UnifiedLab .p3LabGuide>footer:last-child>button[hidden]{display:none!important}
+ body.p3Junior :is(button,select,input,summary,a):focus-visible{outline:3px solid #087e76!important;outline-offset:2px}
+ @media(max-width:840px){
+  body.p3Junior.p3UnifiedLab #tabs.p3LabChoices.manyTrials{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+  body.p3Junior.p3UnifiedLab #tabs.p3LabChoices.manyTrials button{min-width:0;width:100%!important;padding:5px 0!important;margin:0!important}
+  body.p3Junior.p3UnifiedLab #tabs.p3LabChoices.manyTrials button:before{display:none!important}
+  body.p3Junior.p3UnifiedLab .p3record-actions:has(.p3Jump) {display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:7px!important}
+  body.p3Junior.p3UnifiedLab .p3record-actions:has(.p3Jump)>button{width:auto!important;margin:0!important;white-space:normal!important;padding:6px!important}
+  body.p3Junior.p3UnifiedLab .p3record-actions:has(.p3Jump) .p3record-status{grid-column:1/-1}
+  body.p3Junior.p3UnifiedLab .p3LabGuide #hint{font-size:15px}
+ }
+ @media(max-width:530px){
+  body:is(.p3Junior,.p3Grade10)>header.labHeader.p3CompactHeader .labTools.p3CompactTools.p3q-top-tools{grid-template-columns:minmax(0,1fr) 44px 44px!important}
+  body.p3Junior.p3UnifiedLab main .p3LabModel .p3SceneTools{gap:5px!important}
+  body.p3Junior.p3UnifiedLab .p3SceneTools .rateLabel svg{display:none!important}
+  body.p3Junior.p3UnifiedLab main .p3SceneTools :is(select,button){font-size:13px!important;padding-inline:6px!important}
+  body.p3Junior.p3UnifiedLab main .p3SceneTools select{min-width:66px!important;max-width:75px!important;padding-inline:2px!important}
+  body.p3Junior.p3UnifiedLab #tabs.p3LabChoices.manyTrials{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  body.p3Junior.p3UnifiedLab #tabs.p3LabChoices button{overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important}
+  body.p3Junior.p3UnifiedLab[data-lab="05"] #tabs.p3LabChoices{display:grid!important;grid-template-columns:1fr 1.7fr 1fr!important;gap:4px!important}
+  body.p3Junior.p3UnifiedLab[data-lab="05"] #tabs.p3LabChoices button{margin:0!important;font-size:13px!important;padding:5px 2px!important;width:100%!important;min-width:0}
+  body.p3Junior.p3UnifiedLab[data-lab="05"] #tabs.p3LabChoices button:before{display:none!important}
+  body.p3Junior.p3UnifiedLab .p3SceneTools .presets:has(.preset:nth-child(3)){width:100%!important;flex:1 1 100%!important}
+  body.p3Junior.p3UnifiedLab .p3SceneTools .presets:has(.preset:nth-child(3)) button.preset{flex:auto!important}
+ }
+}
+@media print{.p3SceneTools,.p3LensHint{display:none!important}}
+@media screen{
+ html body.p3Junior.p3UnifiedLab main.p3LabWorkspace.p3LabRoot>article.p3LabCard.p3LabModel.p3Clip{overflow:clip!important}
+ html.focusLab body.p3Junior main.p3LabRoot article.p3LabModel.p3Clip{overflow-x:clip!important;overflow-y:auto!important}
+ body.p3Junior.p3UnifiedLab main .p3LabModel #actions:empty{display:none!important}
+ body.p3Junior.p3UnifiedLab main .p3LabModel .labLinks:empty,body.p3Junior .p3LabGuide .labLinks:empty{display:none!important}
+ body.p3Junior.p3UnifiedLab main .p3LabModel .p3record-actions{padding:10px 0 0}
+ body.p3Junior.p3UnifiedLab main .p3LabModel #status{margin-top:8px}
+ body.p3Junior.p3UnifiedLab main .p3LabModel .studyBar #pauseBtn:only-child{flex:1 1 auto}
+ @media(min-width:840px){body.p3Junior.p3UnifiedLab .p3LabModel #stage.p3LabScene:not(.large){margin-top:0}}
+}
+@media screen{
+ body.p3Junior.p3UnifiedLab #formula:has(.calcRow){padding:3px 12px!important}
+ body.p3Junior.p3UnifiedLab #formula .calcRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:10px 0;line-height:1.35;font-size:15px;font-weight:600;text-align:left}
+ body.p3Junior.p3UnifiedLab #formula .calcRow+.calcRow{border-top:1px solid #c8d9ef}
+ body.p3Junior.p3UnifiedLab #formula .calcRow>b{font-size:17px;font-weight:700;line-height:1.45;color:#103c6e;max-width:100%;white-space:normal}
+ body.p3Junior #formula .calcNote{padding:6px 0;font-size:15px;font-weight:500;line-height:1.4;text-align:left}
+ body.p3Junior #formula .calcRow sub{font-size:.72em;line-height:0}
+ body.p3Junior.g8front #stage svg text{stroke:#ffffffe6;stroke-width:3px;stroke-linejoin:round}
+ body.p3Junior.g8front #stage svg text[style*="white"],body.p3Junior.g8front #stage svg text[style*="#291908"]{stroke:none}
+}
+@media screen {
+ html body.p3UnifiedLab.p3Junior #orbit button,html body.p3UnifiedLab.p3Junior #tabs button{min-height:44px!important}
+ html body.p3UnifiedLab #fx11{--key:44px}
+ @media (max-width:370px),(max-height:450px){html body.p3UnifiedLab #fx11{--key:40px}}
+ html body.p3UnifiedLab #fx11 .fxStrip{max-width:100%;min-width:0}
+ html body.p3UnifiedLab #fx11 #actions button{height:auto!important;white-space:normal!important;overflow-wrap:anywhere}
+ html body.p3UnifiedLab #fx11 #actions{min-width:0}
+ html body.p3UnifiedLab #fx11 #orbit{max-width:100%;overflow-x:auto}
+}
+@media screen{
+ html.focusLab body.p3Junior main.p3LabRoot article.p3LabModel .p3record-actions:not([hidden]){display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:6px}
+ html.focusLab body.p3Junior main.p3LabRoot article.p3LabModel.p3Clip{overflow:auto!important}
+ html.focusLab body.p3Junior main.p3LabRoot article.p3LabModel .viewBar{z-index:80}
+ html.focusLab body.p3Junior main.p3LabRoot article.p3LabModel #stage{height:clamp(220px,min(110vw,calc(100dvh - 318px)),980px)!important}
+ html body.p3Junior #stage.p3Magnified{touch-action:none!important}
+ html body.g8front.p3Junior #stage canvas{touch-action:none;display:block;max-height:100%;margin:auto}
+ html body.g8front.p3Junior #stage canvas[hidden]{display:none!important}
+ html body.g8front.p3Junior #view8{min-height:44px!important;padding:6px 10px!important;white-space:normal}
+ html.sceneLock16 body.g8layout.p3Junior .dock17>#view8{flex:none}
+ html.sceneLock16 body.g8layout.p3Junior .sceneBox16.expanded16 #sceneFull16{position:absolute!important;inset: max(8px,env(safe-area-inset-top)) auto auto max(8px,env(safe-area-inset-left))!important;margin:0!important;z-index:99}
+ html.sceneLock16 body.g8layout.p3Junior .dock17>*{flex-shrink:0}
+ @media(max-width:700px) {
+   html body.bigV.p3Junior.p3UnifiedLab main #stage:not(.large){height:clamp(215px,min(83vw,42dvh),408px)!important}
+   html body.bigV.p3Junior main .p3SceneTools{padding-block:4px}
+ }
+}
+@media screen{
+ html.locked10,html.locked10 body{overflow:hidden!important;overscroll-behavior:none}
+ html body.p3Grade10 #model .views button{min-height:44px!important;min-width:44px!important}
+ html body.p3Grade10 #model #expand{display:inline-flex;align-items:center;justify-content:center;background:#1556cf!important;color:#fff!important;border-color:#1556cf!important;padding:5px!important}
+ html body.p3Grade10 #model #timeline{height:44px!important;touch-action:pan-y}
+ html body.p3Grade10 #bench :is(#lcd,#measureDetail){max-width:48%;overflow-wrap:anywhere;bottom:5px}
+ body.p3Grade10 #lab10Wide[hidden]{display:none!important}
+ body.p3Grade10 #lab10Wide:not([hidden]){
+  position:fixed;inset:0;z-index:2147483640;background:#edf4fc;display:flex;flex-direction:column;
+  padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+  width:100%;height:100%;height:100dvh;overflow:auto;box-sizing:border-box;gap:6px
+ }
+ html body.p3Grade10 #lab10Wide .p3SeniorChoices{margin:0!important;flex:none;align-items:center;justify-content:center;gap:6px}
+ html body.p3Grade10 #lab10Wide #model{
+  padding:6px!important;margin:0!important;display:flex!important;flex-flow:column nowrap;flex:1 0 auto;
+  min-height:min(440px,70dvh);gap:4px;width:100%!important;max-width:none!important;background:white
+ }
+ html body.p3Grade10 #lab10Wide #bench,html body.p3Grade10 #lab10Wide .p3DiagramViewport{
+  min-width:0!important;min-height:170px!important;flex:1 1 0!important;height:0!important;width:100%!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important;margin:0!important
+ }
+ html body.p3Grade10 #lab10Wide #art{margin:0!important;max-height:none!important;height:100%!important;width:100%!important}
+ html body.p3Grade10 #lab10Wide #model :is(.muted,.end,#note,#sceneInfo){display:none!important}
+ html body.p3Grade10 #lab10Wide #model :is(.views,.tools,.read){margin:0!important;gap:6px;flex:none;display:flex;align-items:center}
+ html body.p3Grade10 #lab10Wide #model .views{justify-content:flex-start}
+ html body.p3Grade10 #lab10Wide #model .read{padding:4px 10px!important;flex-wrap:wrap;justify-content:center;min-height:30px}
+ html body.p3Grade10 #lab10Wide #model .read>*{font:650 16px/1.25 system-ui!important;overflow-wrap:anywhere}
+ html body.p3Grade10 #lab10Wide .tools label{display:inline-flex;align-items:center;gap:4px}
+ html body.p3Grade10 #lab10Wide .tools :is(button,select){min-height:44px!important;white-space:normal}
+ @media(max-width:780px){
+  html body.p3Grade10 #lab10Wide .tools{display:grid!important;grid-template-columns:1fr 1fr auto!important}
+  html body.p3Grade10 #lab10Wide .tools .grow{display:none}
+  html body.p3Grade10 #lab10Wide .tools label{font-size:0!important;gap:0}
+  html body.p3Grade10 #lab10Wide #toTable{grid-column:2/-1}
+  html body.p3Grade10 #lab10Wide .tools :is(button,select){font-size:14px!important;padding:5px!important;min-width:0!important;margin:0!important;width:100%}
+  html body.p3Grade10 #lab10Wide .p3SeniorChoices #xname{font-size:14px!important;line-height:1.1;margin:0}
+  html body.p3Grade10 #lab10Wide #values{width:100%;grid-template-columns:repeat(5,minmax(0,1fr))!important;display:grid!important;gap:4px}
+  html body.p3Grade10 #lab10Wide #values button{font-size:13px!important;padding:3px!important;min-width:0!important;overflow-wrap:anywhere}
+ }
+ @media(max-height:520px) and (orientation:landscape){
+  html body.p3Grade10 #lab10Wide:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 160px;grid-template-rows:auto 1fr;padding:4px;gap:4px}
+  html body.p3Grade10 #lab10Wide .p3SeniorChoices{grid-column:2;grid-row:1;display:block}
+  html body.p3Grade10 #lab10Wide #model{display:contents!important}
+  html body.p3Grade10 #lab10Wide #model .views{grid-column:1;grid-row:1;align-self:start}
+  html body.p3Grade10 #lab10Wide #model #bench,html body.p3Grade10 #lab10Wide #model .p3DiagramViewport{grid-column:1;grid-row:2/4;height:100%!important;min-height:110px!important}
+  html body.p3Grade10 #lab10Wide #model .tools{grid-column:2;grid-row:2/5;display:grid!important;grid-template-columns:1fr 1fr!important;align-content:center;gap:4px}
+  html body.p3Grade10 #lab10Wide #model .tools>*{width:100%;min-width:0!important;padding:2px!important;font-size:12px!important;grid-column:auto}
+  html body.p3Grade10 #lab10Wide #model .tools .grow{display:none}
+  html body.p3Grade10 #lab10Wide #model .tools label{font-size:0!important;gap:0}
+  html body.p3Grade10 #lab10Wide #model .tools select{width:100%;font-size:12px!important}
+  html body.p3Grade10 #lab10Wide #model .tools #play{grid-column:1/-1}
+  html body.p3Grade10 #lab10Wide #model .read{grid-column:1;grid-row:5}
+  html body.p3Grade10 #lab10Wide #model #timeline{grid-column:1;grid-row:4}
+  html body.p3Grade10 #lab10Wide #values{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:3px;width:100%}
+  html body.p3Grade10 #lab10Wide #values button{min-width:0!important;padding:2px!important;font-size:12px!important}
+ }
+}
+@media screen {
+ html body.p3Grade10 #lab10Wide #model>h2{display:none!important}
+ html.sceneLock16 body.g8layout.g8front.p3Junior main .sceneBox16.expanded16 #sceneFull16{left:max(8px,env(safe-area-inset-left))!important;top:max(8px,env(safe-area-inset-top))!important}
+}
+@media screen {
+ html body.p3Junior #stage canvas{touch-action:none}
+ html body.p3Junior #stage canvas:focus-visible,html body.p3Grade10 #modelCanvas:focus-visible{outline:3px solid #1761c8;outline-offset:-3px}
+ html.focusLab body.p3UnifiedLab.p3Junior main.p3LabRoot article.p3LabModel .p3record-actions:not([hidden]):has(.p3Jump){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important}
+ @media (orientation:landscape) and (max-height:520px) {
+  html body.p3Grade10 #lab10Wide:not([hidden]){grid-template-rows:auto 1fr auto auto auto}
+  html body.p3Grade10 #lab10Wide .p3SeniorChoices{grid-row:1/3;align-self:start}
+  html body.p3Grade10 #lab10Wide #model .tools{grid-row:3/6;align-self:end}
+  html body.p3Grade10 #lab10Wide #model #bench,html body.p3Grade10 #lab10Wide #model .p3DiagramViewport{grid-row:2/4}
+  html body.p3Grade10 #lab10Wide #model .read{min-height:23px;padding:2px!important}
+  html body.p3Grade10 #lab10Wide #model .read>*{font-size:14px!important}
+  html body.p3Grade10 #lab10Wide #model #timeline{height:32px!important}
+  html.focusLab body.p3Junior main.p3LabRoot article.p3LabModel #stage{height:clamp(156px,calc(100dvh - 196px),315px)!important}
+ }
+}
+body.p3Grade10 #expand{touch-action:manipulation}body.p3Grade10 #expand svg{pointer-events:none}
+html body.p3Junior #fx11 #fxClose{touch-action:manipulation}html body.p3Junior #fx11 #fxClose svg{pointer-events:none}
