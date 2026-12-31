@@ -2632,6 +2632,9 @@ function compactLabHeader(header,tools,badge,instruction,full,quiz){
  home.setAttribute('aria-label',backName);
  tools.classList.add('p3CompactTools');
  instruction.classList.add('p3ToolInstruction');
+ instruction.setAttribute('aria-label','Інструкція');
+ instruction.title='Інструкція';
+ instruction.textContent='';
  quiz?.classList.add('p3ToolQuiz');
  // The reset action retains its original confirmation and class-preserving handler.
  full.classList.add('p3ToolFull');full.title='Розгорнути / згорнути установку або весь екран';
@@ -4512,6 +4515,32 @@ module.exports = QRCode;
     panel.addEventListener('load',()=>{
       if(panel!==frame) return;
       panel.removeAttribute('aria-busy');
+      const doc=panel.contentDocument;
+      const pdfFiles={"g7-er01": "instructions/7/Fizyka3D_7_Experimental_01.pdf", "g7-l01": "instructions/7/Fizyka3D_7_Lab_01.pdf", "g7-l02": "instructions/7/Fizyka3D_7_Lab_02.pdf", "g7-l03": "instructions/7/Fizyka3D_7_Lab_03.pdf", "g7-l04": "instructions/7/Fizyka3D_7_Lab_04.pdf", "g7-l05": "instructions/7/Fizyka3D_7_Lab_05.pdf", "g7-l06": "instructions/7/Fizyka3D_7_Lab_06.pdf", "g7-l07": "instructions/7/Fizyka3D_7_Lab_07.pdf", "g7-l08": "instructions/7/Fizyka3D_7_Lab_08.pdf", "g7-l09": "instructions/7/Fizyka3D_7_Lab_09.pdf", "g7-l10": "instructions/7/Fizyka3D_7_Lab_10.pdf", "g8-l01": "instructions/8/Fizyka3D_8_Lab_01.pdf", "g8-l02": "instructions/8/Fizyka3D_8_Lab_02.pdf", "g8-l03": "instructions/8/Fizyka3D_8_Lab_03.pdf", "g8-l04": "instructions/8/Fizyka3D_8_Lab_04.pdf", "g8-l05": "instructions/8/Fizyka3D_8_Lab_05.pdf", "g8-l06": "instructions/8/Fizyka3D_8_Lab_06.pdf", "g8-l07": "instructions/8/Fizyka3D_8_Lab_07.pdf", "g8-l08": "instructions/8/Fizyka3D_8_Lab_08.pdf", "g8-l09": "instructions/8/Fizyka3D_8_Lab_09.pdf", "g8-l10": "instructions/8/Fizyka3D_8_Lab_10.pdf", "g9-l01": "instructions/9/Fizyka3D_9_Lab_01.pdf", "g9-l02": "instructions/9/Fizyka3D_9_Lab_02.pdf", "g9-l03": "instructions/9/Fizyka3D_9_Lab_03.pdf", "g9-l04": "instructions/9/Fizyka3D_9_Lab_04.pdf", "g9-l05": "instructions/9/Fizyka3D_9_Lab_05.pdf", "g9-l06": "instructions/9/Fizyka3D_9_Lab_06.pdf", "g9-l07": "instructions/9/Fizyka3D_9_Lab_07.pdf", "g9-l08": "instructions/9/Fizyka3D_9_Lab_08.pdf", "g9-l09": "instructions/9/Fizyka3D_9_Lab_09.pdf", "g9-l10": "instructions/9/Fizyka3D_9_Lab_10.pdf", "g9-er01": "instructions/9/Fizyka3D_9_Experimental_01.pdf", "g10-l01": "instructions/10/Fizyka3D_10_Lab_01.pdf", "g10-l11": "instructions/10/Fizyka3D_10_Lab_02.pdf", "g10-l12": "instructions/10/Fizyka3D_10_Lab_03.pdf", "g10-l13": "instructions/10/Fizyka3D_10_Lab_04.pdf", "g10-l05": "instructions/10/Fizyka3D_10_Lab_05.pdf", "g10-l07": "instructions/10/Fizyka3D_10_Lab_06.pdf", "g10-l08": "instructions/10/Fizyka3D_10_Lab_07.pdf", "g10-l02": "instructions/10/Fizyka3D_10_Additional_01.pdf", "g10-l03": "instructions/10/Fizyka3D_10_Additional_02.pdf", "g10-l04": "instructions/10/Fizyka3D_10_Additional_03.pdf", "g10-l06": "instructions/10/Fizyka3D_10_Additional_04.pdf", "g10-l09": "instructions/10/Fizyka3D_10_Additional_05.pdf", "g10-l10": "instructions/10/Fizyka3D_10_Additional_06.pdf", "g11-l11": "instructions/11/Fizyka3D_11_Experimental_01.pdf", "g11-l01": "instructions/11/Fizyka3D_11_Experimental_02.pdf", "g11-l12": "instructions/11/Fizyka3D_11_Experimental_03.pdf", "g11-l06": "instructions/11/Fizyka3D_11_Experimental_04.pdf", "g11-l13": "instructions/11/Fizyka3D_11_Experimental_05.pdf", "g11-l08": "instructions/11/Fizyka3D_11_Experimental_06.pdf", "g11-l09": "instructions/11/Fizyka3D_11_Experimental_07.pdf", "g11-l14": "instructions/11/Fizyka3D_11_Experimental_08.pdf", "g11-l15": "instructions/11/Fizyka3D_11_Experimental_09.pdf", "g11-l02": "instructions/11/Fizyka3D_11_Additional_01.pdf", "g11-l03": "instructions/11/Fizyka3D_11_Additional_02.pdf", "g11-l04": "instructions/11/Fizyka3D_11_Additional_03.pdf", "g11-l05": "instructions/11/Fizyka3D_11_Additional_04.pdf", "g11-l07": "instructions/11/Fizyka3D_11_Additional_05.pdf", "g11-l10": "instructions/11/Fizyka3D_11_Additional_06.pdf"};
+      const old=doc.querySelector('#openLabPresentation, #show');
+      if(old && pdfFiles[card.slug]){
+        const pdf=doc.createElement('a');
+        pdf.id='p3LabPDF';
+        pdf.href=new URL(pdfFiles[card.slug],document.baseURI).href;
+        pdf.target='_blank';pdf.rel='noopener';
+        pdf.title='Інструкція у PDF · відкрити або роздрукувати';
+        pdf.setAttribute('aria-label','Відкрити інструкцію у форматі PDF в новій вкладці — '+card.title);
+        pdf.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H5v18h14V8zM14 3v5h5M9 12h6M9 16h5"/></svg>PDF';
+        const style=doc.createElement('style');
+        style.textContent=`
+        body>header.labHeader.p3CompactHeader .labTools.p3CompactTools.p3q-top-tools>button.p3ToolInstruction:is(#show,#openLabPresentation){width:44px!important;min-width:44px!important;max-width:44px!important;padding:0!important;flex:0 0 44px!important;gap:0!important}
+        body>header.labHeader.p3CompactHeader .p3CompactTools>.p3ToolInstruction::before{display:block!important}
+        #p3LabPDF{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;min-width:72px;height:44px;padding:0 10px;margin-left:7px;border:1px solid #92c8c2;border-radius:11px;background:#ecfaf7;color:#06655d!important;font:700 14px system-ui;text-decoration:none;white-space:nowrap;flex:none}
+        #p3LabPDF:hover{background:#d5f5ef}#p3LabPDF:focus-visible{outline:3px solid #1556cf;outline-offset:2px}
+        @media(min-width:1500px){#p3LabPDF{height:50px;font-size:16px}}
+        @media(max-width:530px){
+        body>header.labHeader.p3CompactHeader .labTools.p3CompactTools.p3q-top-tools:has(#p3LabPDF){grid-template-columns:44px minmax(68px,1fr) 44px 44px!important;gap:5px!important}
+        #p3LabPDF{margin:0;padding:0 4px;min-width:0;font-size:13px;gap:3px}}
+        @media(max-width:355px){#p3LabPDF svg{display:none}body>header.labHeader.p3CompactHeader .labTools.p3CompactTools.p3q-top-tools:has(#p3LabPDF){grid-template-columns:44px minmax(48px,1fr) 44px 44px!important}}
+        @media print{#p3LabPDF{display:none!important}}`;
+        doc.head.append(style);old.after(pdf);
+      }
+
       panel.focus({preventScroll:true});
     },{once:true});
     panel.srcdoc=html;
