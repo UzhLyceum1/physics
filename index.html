@@ -459,7 +459,20 @@ details[open] .sourcesChevron{transform:rotate(180deg)}
 }
 
 </style>
-</head>
+<style>
+body>footer.portalFooter .wrap.bottom{font-size:clamp(12px,0.93vw,14px);gap:4px 8px}
+.portalFooter .rights{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;min-width:0}
+.portalFooter .rights strong{font-weight:650}
+.portalFooter .rights a{color:var(--p3-blue);text-decoration:underline;text-underline-offset:3px;line-height:1.8;font-weight:650;white-space:nowrap}
+.portalFooter .rights a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:1279px){
+ body>footer.portalFooter .wrap.bottom{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ body>footer.portalFooter .bottom>.school{grid-column:1;grid-row:1}
+ body>footer.portalFooter #toTop{grid-column:2;grid-row:1}
+ body>footer.portalFooter .bottom>.rights{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:749px){body>footer.portalFooter .wrap.bottom{font-size:14px}}
+</style></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
  <defs>
@@ -607,8 +620,9 @@ details[open] .sourcesChevron{transform:rotate(180deg)}
 <footer class="portalFooter">
  <div class="wrap bottom">
   <a href="https://shevchenko-lyceum.uz.ua/" target="_blank" rel="noopener" class="school"><svg class="icon i-school" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10 -6 10 6 -10 6ZM6 12v5q6 5 12 0v-5M22 9v7"></path></svg><span>Ужгородський ліцей ім. Т. Г. Шевченка</span><svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
-  <div>Автор розробки — Віктор Митровцій</div>
-  <span>Фізика 3D · 7–11 класи</span>
+  <div class="rights"><strong>© 2026 Віктор Митровцій. Усі права захищено.</strong>
+  <span>Безоплатне використання в освітньому процесі.</span>
+  <a href="LICENSE.txt" target="_blank" rel="noopener">Умови використання</a></div>
   <button class="link" id="toTop">Догори <svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7 -7 7 7"></path></svg></button>
  </div>
 </footer>
