@@ -89,6 +89,11 @@
     else url.searchParams.delete('group');
     return url.href;
   }
+  function classLabURL(c,group){
+    const url=new URL(c.publicUrl);
+    url.hash=c.slug+'-'+encodeURIComponent(group);
+    return url.href;
+  }
   function refreshClasses() {
     const combined = grade === 'all';
     const active = combined ? (levels.every(g=>chosen[g]===chosen['7']) ? chosen['7'] : '') : chosen[grade];
@@ -383,22 +388,51 @@
       }
     }
   }
-  async function openShare(c) {
-    try{await loadAsset('qr')}catch{notify('Не вдалося завантажити QR-код');return}
-    if(frame)return;
+  let shareCard, shareTrigger, sharePDF=false;
+  function renderCode(pdfMode){
+    const c=shareCard;
+    sharePDF=pdfMode;
+    const path=window.P3LabPDF[c.slug];
+    const target=pdfMode?new URL(path,c.publicUrl).href:c.publicUrl;
+    $('#qrPDF').setAttribute('aria-pressed',String(pdfMode));
+    $('#qrWork').setAttribute('aria-pressed',String(!pdfMode));
     $('#shareStatus').hidden=true;
-    $('#shareName').textContent=c.g+'-'+c.group+' · '+(c.type==='lab'?'Лабораторна':'Експериментальна')+(c.num?' № '+c.num:'')+' · '+c.title;
-    shareUrl.value=c.publicUrl;
-    const qr=new P3DQR.QRCode(-1,P3DQR.level.M); qr.addData(c.publicUrl);qr.make();
+    $('#shareTitle').textContent=pdfMode?'QR-код інструкції':'Поділитися роботою';
+    $('#shareName').textContent=(pdfMode?c.g+' клас':c.g+'-'+c.group)+' · '+c.el.querySelector('.kind').textContent+' · '+c.title;
+    $('#savePDF').hidden=!pdfMode;
+    $('#savePDF').href=path;
+    $('#savePDF').download=path.split('/').pop();
+    $('#shareDialog .shareNote').textContent=pdfMode?'Скануйте код, щоб відкрити PDF. Щоб зберегти файл на пристрої, скористайтеся кнопкою завантаження.':'Скануйте код, щоб відкрити інтерактивну роботу для вибраного класу.';
+    $('#shareDialog .shareLabel').textContent=pdfMode?'Пряме посилання на PDF':'Посилання для учнів';
+    canvas.setAttribute('aria-label',pdfMode?'QR-код PDF-інструкції':'QR-код інтерактивної роботи');
+    shareUrl.value=target;
+    const qr=new P3DQR.QRCode(-1,P3DQR.level.M); qr.addData(target);qr.make();
     const n=qr.getModuleCount(), size=8, dim=(n+8)*size;
     canvas.width=canvas.height=dim;
     const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,dim,dim);ctx.fillStyle='#000';
     for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(qr.isDark(r,col))ctx.fillRect((col+4)*size,(r+4)*size,size,size);
-    if(!share.open) share.showModal();
+  }
+  $('#qrWork').onclick=()=>renderCode(false);
+  $('#qrPDF').onclick=()=>renderCode(true);
+  share.addEventListener('close',()=>{
+    if(shareTrigger?.isConnected)shareTrigger.focus({preventScroll:true});
+    shareTrigger=null;
+  });
+  async function openShare(c,trigger=null){
+    const origin=frame;
+    try{await Promise.all([loadAsset('qr'),loadAsset('pdf')])}
+    catch{if(trigger)window.alert('Не вдалося завантажити QR-код');else notify('Не вдалося завантажити QR-код');return}
+    if(origin!==frame||trigger&&!trigger.isConnected)return;
+    shareTrigger=trigger;
+    shareCard=c;
+    renderCode(!!trigger);
+    if(!share.open)share.showModal();
+    share.scrollTop=0;
+    $(trigger?'#qrPDF':'#qrWork').focus({preventScroll:true});
   }
   $('#closeShare').onclick=()=>share.close();
   $('#copyShare').onclick=()=>copyLink(shareUrl.value);
-  $('#downloadQR').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL('image/png');const url=new URL(shareUrl.value);a.download=decodeURIComponent(url.hash.slice(1))+'_QR.png';a.click()};
+  $('#downloadQR').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL('image/png');const url=new URL(shareUrl.value);a.download=(sharePDF?shareCard.slug+'-PDF':decodeURIComponent(url.hash.slice(1)))+'_QR.png';a.click()};
   shareUrl.onclick=()=>shareUrl.select();
   share.addEventListener('click',e=>{if(e.target===share){const r=share.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)share.close()}});
   cards.forEach(c=>{
@@ -439,7 +473,7 @@
     else if(activeLab)location.replace('#'+activeLab.card.g);
   }
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&frame&&!document.fullscreenElement&&!e.defaultPrevented)exitLab();
+    if(e.key==='Escape'&&!share.open&&frame&&!document.fullscreenElement&&!e.defaultPrevented)exitLab();
   });
   function selectedLab() {
     const [,prefix,number,letter] = /^#(g(?:[789]|1[01])-(?:l|er))(\d{1,2})(?:-([^/]+))?$/i.exec(location.hash) || [];
@@ -505,7 +539,21 @@
         #p3LabPDF{margin:0;padding:0 4px;min-width:0;font-size:13px;gap:3px}}
         @media(max-width:355px){#p3LabPDF svg{display:none}body>header.labHeader.p3CompactHeader .labTools.p3CompactTools.p3q-top-tools:has(#p3LabPDF){grid-template-columns:44px minmax(48px,1fr) 44px 44px!important}}
         @media print{#p3LabPDF{display:none!important}}`;
-        doc.head.append(style);old.after(pdf);
+        const code=doc.createElement('button');
+        code.id='p3PDFCode';code.type='button';code.title='QR-код і завантаження PDF';
+        code.setAttribute('aria-label',code.title);code.setAttribute('aria-haspopup','dialog');
+        code.innerHTML='<svg width="21" height="21" viewBox="0 0 21 21" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1 1h8v8H1zM3 3v4h4V3zM12 1h8v8h-8zM14 3v4h4V3zM1 12h8v8H1zM3 14v4h4v-4z"/><path d="M4 4h2v2H4zM15 4h2v2h-2zM4 15h2v2H4zM11 11h3v3h-3zM16 11h4v2h-4zM14 14h3v3h-3zM11 16h2v4h-2zM18 14h2v6h-2zM14 18h2v2h-2z"/></svg>';
+        code.onclick=()=>openShare({...card,group,publicUrl:classLabURL(card,group)},code);
+        style.textContent+=`
+        body>header.labHeader.p3CompactHeader .p3CompactTools #p3PDFCode{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;padding:0;margin:0 0 0 7px;border-radius:11px;border:1px solid #b9cdea;background:#eef5ff;color:#174a98;cursor:pointer}
+        #p3PDFCode:hover{box-shadow:inset 0 0 0 1px #1556cf}
+        #p3PDFCode:focus-visible{outline:3px solid #1556cf;outline-offset:2px}
+        @media(min-width:1500px){body>header.labHeader.p3CompactHeader .p3CompactTools #p3PDFCode{height:50px}}
+        @media(max-width:530px){
+        body>header.labHeader.p3CompactHeader .labTools.p3CompactTools.p3q-top-tools:has(#p3PDFCode){grid-template-columns:44px minmax(44px,1fr) 44px 44px 44px!important;gap:4px!important}
+        body>header.labHeader.p3CompactHeader .p3CompactTools #p3PDFCode{margin:0}}
+        @media print{#p3PDFCode{display:none!important}}`;
+        doc.head.append(style);old.after(pdf,code);
       }
 
       panel.focus({preventScroll:true});
@@ -519,6 +567,7 @@
     document.body.append(panel);
   }
   async function routeLab(initial=false) {
+    if(share.open)share.close();
     const request=++loading;
     $('#loadError').hidden=true;
     works.removeAttribute('aria-busy');

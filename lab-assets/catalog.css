@@ -273,7 +273,7 @@ nav{justify-content:center}
 }
 #shareStatus{color:#176443;background:#dff3e8;padding:8px;border-radius:8px;font-size:.9rem;margin:8px 0}
 html.showLab,html.showLab body{width:100%;height:100%;margin:0;padding:0;overflow:hidden}
-html.showLab body>:not(#labFrame){display:none!important}
+html.showLab body>:not(#labFrame):not(#shareDialog){display:none!important}
 html.showLab body:before{content:"Відкриваємо роботу…";display:grid;place-items:center;position:fixed;inset:0;color:var(--text);font-weight:650}
 #labFrame[aria-busy]{opacity:0}
 #labFrame{display:block;position:fixed;inset:0;border:0;width:100%;height:100%;height:100dvh;background:#f5f8ff;max-width:none;max-height:none}
@@ -479,3 +479,19 @@ html:not(.showLab) body>main.wrap{padding-top:0}
 #catalog #query{min-width:0}
 #loadError{padding:12px;margin:12px 0;background:#fff0ea;color:#812b16;border-radius:12px}
 #loadError button{font-weight:700;text-decoration:underline}
+#shareType{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--wash);margin:12px 0}
+#shareType button{justify-content:center;color:var(--secondary);font-weight:650;min-height:42px;border-radius:10px;font-size:.94rem}
+#shareType [aria-pressed=true]{color:#fff;background:#1556cf}
+#savePDF{display:flex;align-items:center;justify-content:center;background:#e6f7f3;color:#075e55;border-color:#93cec5;margin-bottom:8px}
+#shareDialog .choices button{justify-content:center;padding:8px;min-width:0;white-space:normal}
+#shareDialog #qrWrap{width:min(100%,320px,40vh);min-width:min(100%,205px)}
+#shareDialog{overscroll-behavior:contain}
+@media(max-width:470px){#shareDialog{padding:15px}#shareType button,#shareDialog .choices button{font-size:14px}#shareName{font-size:.9rem}}
+#shareDialog #qrWrap{width:min(100%,300px,32vh);margin-bottom:9px}
+#shareDialog .choices{position:sticky;bottom:0;background:var(--sheet);padding-block:5px}
+#shareDialog .shareNote{margin:6px 0 10px}
+#shareDialog #savePDF{margin-bottom:3px}
+#shareDialog #shareName{margin:7px 0}
+#shareDialog .dialogHead{margin-bottom:6px}
+#shareDialog #shareType{margin:7px 0 10px}
+@media(max-height:820px){#shareDialog{padding:14px}#shareDialog #qrWrap{width:min(100%,29vh)}}
