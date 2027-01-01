@@ -13,6 +13,15 @@ window.pageFor=id=>({'g7':'lessons-7-9','g8':'lessons-7-9','g9':'lessons-7-9','g
 window.movePage=()=>{
  const key=p3NormalizeLessonRoute(location.hash),dest=pageFor(key);
  // The global search still lists every course. Astronomy has its own bundled player.
+ if(params.has('all') && section==='home'){
+  const target=new URL(dest==='.html'?'lessons-7-9.html':dest,location.href);
+  const query=new URLSearchParams(location.search);
+  if(dest!=='.html')query.delete('all');
+  target.search=query.toString();
+  target.hash=key||'catalog';
+  location.replace(target.href);
+  return true;
+ }
  if(params.has('all') && dest==='astronomy.html' && /^g11-p/.test(key) && section!=='sky'){
   const target=new URL(dest,location.href);
   target.hash=key;
@@ -39,7 +48,7 @@ if(section!=='home'&&!(params.has('all')&&/^g11-p/.test(p3NormalizeLessonRoute(l
  if(section==='home'||!/^g(11f?|10|[789])$/.test(grade)||params.has('q')||net?.saveData||/2g/.test(net?.effectiveType||''))return;
  for(const n of (innerWidth<600?['01']:['01','02'])){
   const img=document.createElement('link');
-  img.rel='preload';img.as='image';img.href='lessons-data/previews/'+grade+'-p'+n+'.webp'+(/^g[78]$/.test(grade)?'':'?v=day2');
+  img.rel='preload';img.as='image';img.href='lessons-data/previews/'+grade+'-p'+n+'.webp'+'?v=photo1';
   document.head.append(img);
  }
 })();
