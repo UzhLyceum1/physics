@@ -6,7 +6,7 @@
  --wb-green:#087662;--wb-radius:16px;--wb-gap:14px;--wb-pad:14px;
  --wb-control:44px;--wb-title:clamp(20px,1.65vw,29px);
  --wb-section:clamp(18px,1.3vw,23px);
- --wb-font:Onest,system-ui,Arial,sans-serif;
+ --wb-font:var(--p3-font,Onest,system-ui,Arial,sans-serif);
 }
 @media(min-width:1500px){:root{--wb-gap:16px;--wb-pad:18px;--wb-control:50px}}
 @media(max-width:650px){:root{--wb-gap:10px;--wb-pad:11px;--wb-radius:13px;--wb-title:20px}}

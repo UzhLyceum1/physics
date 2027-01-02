@@ -1,0 +1,74 @@
+html[data-section=sky] body {--labInk:#122955;--labBlue:#135ad5;--labLine:#d5e1f2;--labSoft:#eef5ff;background-color:#f3f6fc}
+html body #workshop #nightAsk{font:640 clamp(17px,1.39vw,23px)/1.32 Onest,system-ui!important;color:#183967!important;letter-spacing:-.014em;padding:0 3px!important;margin:13px 0!important}
+html body #workshop .nPanel{border-radius:19px!important;border-color:var(--labLine)!important;box-shadow:0 5px 16px #203d7205!important}
+html body #workshop #scene .sceneHeading,html body #nightLab .nHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+html body #workshop #scene .sceneHeading h2{display:none!important}
+html body #workshop #scene .sceneHeading #pictureMode:not([hidden]){margin:0 auto 0 0!important;flex:0 1 auto!important;order:0;background:var(--labSoft);border:0;gap:2px;padding:3px}
+html body #workshop #scene .sceneHeading #pictureMode button{font:650 15px/1.18 Onest,system-ui!important;min-height:38px;padding:8px 17px!important}
+html body #workshop #scene .sceneHeading #pictureMode button[aria-pressed=true]{background:#123768!important;box-shadow:none!important}
+#workshop button,#artViewer button{touch-action:manipulation}
+html body #workshop button.illustrateLab,html body #workshop #openScene,html body #nightLab #nZoom,html body #workshop .frameTools button,html body .timeScrub button,#artViewer button{border:1px solid #c9d9f3!important;display:inline-flex;justify-content:center;align-items:center;gap:7px;background:#f4f8ff!important;color:#184690!important;font:650 15px/1.2 Onest,system-ui!important;border-radius:11px!important;padding:8px 13px!important;min-height:42px;cursor:pointer;margin:0;flex:0 0 auto}
+html body #workshop button.illustrateLab{margin-left:auto!important}
+html body #workshop button.illustrateLab:hover,html body #workshop .frameTools button:hover,html body .timeScrub button:hover,#artViewer button:hover{background:#dfedff!important}
+html body #workshop .frameTools{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:10px;padding:10px 0 0;border-top:1px solid var(--labLine)}
+html body #workshop .frameTools span{font:550 14px/1.35 Onest,system-ui;color:#496081;margin-right:auto}
+html body #workshop .frameTools.armed .captureLab{background:#0754c7!important;color:white!important;border-color:#0754c7!important}
+html body #workshop .frameTools .clearLab[hidden]{display:none!important}
+html body #workshop #settings #playback{display:flex;flex-direction:column;gap:10px;margin-top:13px;border-top:1px solid #dfebfc;padding-top:12px}
+html body #workshop #settings #playback .playrow{order:0!important;display:flex;gap:8px;margin:0}
+html body #workshop #settings #timeline{order:-1!important;display:block!important;margin:0}
+html body #workshop #playback #play,html body #workshop #playback #again,html body #nightLab #nPlay{min-height:48px!important;border-radius:12px!important;font:670 16px/1.2 Onest,system-ui!important}
+html body #workshop #playback #play,html body #nightLab #nPlay{background:linear-gradient(110deg,#0957c8,#295feb)!important;box-shadow:none!important;border:0!important;color:white!important;flex:1}
+html body #nightLab #nPlay{flex:0 1 auto}
+html body #workshop #playback #again{background:#f0f5fe!important;border:1px solid #d8e5f8!important;color:#164588!important}
+html body #workshop :is(#parameters,#nInputs) select{width:100%;border-radius:11px!important;min-height:44px;border-color:#c7d9f5!important;background-color:#f7faff!important;font-weight:600!important;color:#1b3760!important}
+html body #workshop :is(#timeline,.nPlayer) .timeScrub,#lens .timeScrub{display:flex!important;gap:10px;align-items:center;flex:1 1 145px;min-width:0;margin:4px 0}
+html body .timeScrub button{width:42px!important;padding:0!important;min-width:42px!important}
+html body #workshop .timeScrub input,#lens .timeScrub input{flex:1 1 50px!important;min-width:30px!important;margin:0!important}
+html body #workshop input[type=range],html body #lens #clock{appearance:none!important;-webkit-appearance:none!important;cursor:pointer;height:36px!important;padding:0!important;background:transparent!important;accent-color:#195ed4}
+html body #workshop input[type=range]::-webkit-slider-runnable-track,#lens #clock::-webkit-slider-runnable-track{height:7px;border:0;border-radius:8px;background:linear-gradient(to right,#1e64de var(--level,0%),#dae6f8 var(--level,0%))}
+html body #workshop input[type=range]::-webkit-slider-thumb,#lens #clock::-webkit-slider-thumb{appearance:none;width:23px;height:23px;margin-top:-8px;background:#135dda;border:3px solid white;box-shadow:0 0 0 1px #0a50c3,0 3px 5px #00276d26;border-radius:50%}
+html body #workshop input[type=range]::-moz-range-track{height:7px;background:#dae6f8;border-radius:8px}
+html body #workshop input[type=range]::-moz-range-progress{background:#1e64de;height:7px;border-radius:8px}
+html body #workshop input[type=range]::-moz-range-thumb{background:#135dda;width:18px;height:18px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #135dda}
+#timeScale:not([hidden]){display:flex;justify-content:space-between;padding:0 2px;gap:3px}
+#workshop #timeScale button{border:0;background:var(--labSoft);color:#17458d;min-width:0;padding:4px 6px;min-height:36px;flex:1;font-weight:630;font-size:13px;border-radius:8px}
+#workshop[data-model="6b"] #timeScale button{font:23px/1.1 system-ui}
+#lens #timeScale{display:none!important}
+html body #workshop #stage,html body #workshop #nSky{border-radius:13px!important}
+#artViewer{color:var(--labInk);background:white;padding:0;border:0;border-radius:20px;max-height:94dvh;max-width:96vw;width:min(94vw,1180px);box-shadow:0 20px 60px #07193859;overflow:auto}
+#artViewer::backdrop{background:rgba(4,16,39,.78)}
+#artViewer header{display:flex;align-items:center;gap:14px;justify-content:space-between;color:#10254c;font:650 clamp(17px,1.7vw,26px)/1.2 Onest,system-ui;background:white;position:sticky;top:0;padding:14px 18px;z-index:1}
+#artViewer #artClose{color:white!important;background:#154fb7!important;border-color:#154fb7!important}
+#artBody{padding:0 18px 16px;font:550 clamp(15px,1.2vw,21px)/1.45 Onest,system-ui}
+#artBody img{background:#030b1b;width:100%;max-height:62vh;object-fit:contain;border-radius:14px;display:block}
+#artBody p{margin:10px 0 5px}
+#artBody small{display:block;color:#526986;margin:6px 0;font-size:15px}
+#artViewer.pair{width:min(96vw,1600px)}
+#artViewer.pair #artBody{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#artViewer.pair section{min-width:0;background:#f0f5fd;border-radius:14px;padding:12px;overflow-wrap:anywhere}
+#artViewer.pair img{max-height:48vh;margin-top:8px}
+#artViewer.pair p{margin:3px 0}
+#artViewer.pair strong{color:#0c55c7}
+#artViewer *:focus-visible,#workshop button:focus-visible{outline:3px solid #ffa52e;outline-offset:2px}
+@media(min-width:1050px) and (max-height:850px){
+html body #workshop #crumb{padding-block:6px!important}
+html body #workshop #nightAsk{margin:8px 0!important}
+html body #workshop #scene,html body #workshop #settings{padding:12px!important}
+}
+@media(max-width:1080px){
+html body #workshop .frameTools span{font-size:13px}
+}
+@media(max-width:740px){
+#workshop .nHead #nTitle{width:100%}
+html body #workshop #scene .sceneHeading #pictureMode:not([hidden]){flex:1 0 100%!important;justify-content:center!important}
+html body #workshop #pictureMode button{flex:1}
+html body #workshop .frameTools span{display:none}
+html body #workshop .frameTools{justify-content:center}
+html body #workshop button.illustrateLab,html body #workshop #openScene,html body #nightLab #nZoom{margin:0!important;padding:6px 8px!important;font-size:14px!important;flex:1}
+html body #workshop .nPlayer{display:flex!important;flex-wrap:wrap!important}
+html body #workshop .nPlayer .timeScrub{flex-basis:100%!important;order:-1}
+#artViewer.pair #artBody{grid-template-columns:100%}
+#artViewer header{padding:10px 12px}
+#artBody{padding:0 10px 10px}
+}

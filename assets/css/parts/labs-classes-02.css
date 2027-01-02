@@ -1,0 +1,5 @@
+
+.tile{transition:transform .18s,border-color .17s,box-shadow .17s}
+.tile:hover{box-shadow:0 6px 22px #132c541f}
+.poster .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:540px){.tile{grid-template-columns:42% 1fr}.poster .photo{inset:0;top:50%;height:100%;transform:translateY(-50%)}}

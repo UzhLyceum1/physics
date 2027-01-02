@@ -1,0 +1,6 @@
+body #workshop #scene>.sceneHeading h2.p3WorkSectionTitle,body #workshop #scene button#openScene,body.compact8 #exampleBar:not(.modelPair){display:none!important}
+body #workshop #scene>.sceneHeading:not(:has(>:not(h2,#openScene,[hidden]))){display:none!important}
+body #workshop #settings #exampleBar:not([hidden]){display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0;padding:0;background:transparent}
+body #workshop #settings #exampleBar:not([hidden]) button{min-height:36px!important;font-size:14px!important;padding:5px 10px!important}
+#workshop[hidden],#overview[hidden]{display:none!important}
+#workshop #scene #stage[role=button]:focus-visible{outline:3px solid #1852ba;outline-offset:2px}

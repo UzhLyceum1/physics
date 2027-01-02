@@ -1,0 +1,33 @@
+#artViewer.film{width:min(94vw,890px);overscroll-behavior:contain}
+#artViewer.film header{box-sizing:border-box;width:100%}
+#artViewer.film #artBody{font-size:clamp(16px,1.37vw,21px)}
+#artViewer.film .filmScreen{position:relative;background:#030917;border-radius:13px;overflow:hidden;min-height:110px;display:grid;place-items:center}
+#artViewer.film video{width:100%;display:block;height:clamp(190px,51vh,475px);object-fit:contain;background:#000}
+#artViewer.film .filmScreen span{position:absolute;top:8px;left:12px;border-radius:6px;padding:3px 8px;color:white;background:#070f23ba;pointer-events:none;font-size:14px}
+#artViewer.film #observeFilm{font-weight:520;line-height:1.42;color:#122c53;margin:14px 2px}
+#artViewer.film .filmBar,#artViewer.film .filmSource{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#artViewer.film .filmSource{font:500 14px/1.4 Onest,system-ui;color:#4b617a;padding:11px 0 0;margin:12px 0 0;border-top:1px solid #dce6f5}
+#artViewer.film .filmSource span,#artViewer.film .filmBar a{margin-left:auto}
+#artViewer.film a{font-weight:620;color:#104e9e;text-decoration:underline;text-underline-offset:3px}
+#artViewer.film .filmBar a{font-size:15px}
+#artViewer.film .filmScreen a{color:#fff}
+#artViewer.film button.slowFilm[aria-pressed=true]{background:#164fa6!important;color:white!important}
+@media(max-width:540px){
+html body #workshop .frameTools{gap:4px}
+html body #workshop .frameTools button{font-size:13px!important;padding:6px 8px!important;gap:4px}
+#artViewer.film #artBody{padding:0 10px 12px}
+#artViewer.film video{height:min(47vh,64vw)}
+#artViewer.film .filmSource span,#artViewer.film .filmBar a{margin-left:0}
+#artViewer.film #artClose{padding:6px 9px!important;font-size:14px!important}
+}
+@media(max-height:515px) and (orientation:landscape){#artViewer.film video{height:47vh}#artViewer.film header{padding:5px 14px}}
+html body #workshop #scene #scopePanel .scopeRow>span{display:none!important}
+html body #workshop #scene #scopePanel .scopeRow button.movieLab{border-radius:10px!important;background:#134884!important;color:white!important;border:1px solid #17498c!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;min-width:90px!important;font:650 14px/1 Onest,system-ui!important;flex-shrink:0}
+html body #workshop #scene #scopePanel .scopeRow button.movieLab:hover{background:#1261be!important}
+html body #workshop #nightLab #nView .nHead button.movieLab{background:#1058accf!important}
+html body #workshop #scene #scopePanel .scopeRow{flex-wrap:wrap}
+@media(max-width:540px){
+html body #workshop #scene #scopePanel .scopeRow button.movieLab{min-width:36px!important;font-size:0!important;gap:0}
+}
+html body #workshop #nightLab #nView .nPlayer #domeBtn[hidden]{display:none!important}
+html body #workshop #nightLab #nView .nPlayer #domeBtn:not([hidden]){display:inline-flex;min-width:50px;min-height:42px;align-items:center;justify-content:center;background:#eaf4ff!important;color:#16529d!important;padding:6px 9px;border:1px solid #b1caeb!important;border-radius:10px!important;font:650 15px/1.1 Onest,system-ui}

@@ -7,7 +7,7 @@
 --radius:18px;--gap:16px;--gutter:clamp(12px,3vw,52px);}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,form{margin:0}
-body{min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--text);font:450 1rem/1.5 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--text);font:450 1rem/1.5 var(--p3-font,Onest,system-ui,Arial,sans-serif);-webkit-font-smoothing:antialiased}
 button,select,input{color:inherit;font:inherit;border:0;margin:0;padding:0;background:transparent;min-width:0}
 button,select,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
 button,.link,.field,.sort,.go,.school,.kind,.subject,.dialogHead,.choices,.meta{display:flex;align-items:center;gap:9px}
@@ -432,7 +432,7 @@ html:not(.showLab) body>main.wrap{padding-top:0}
 #catalog #works .card .tail .shareActions{margin:0 0 0 auto;padding:0;border:0}
 #catalog #works .card .tail .qrBtn:hover{background:#e1edff}
 /* Shared project wordmark. Only catalog and work-title navigation is affected. */
-.p3ProjectBrand .p3BrandText{font:800 clamp(17px,1.55vw,23px)/1.1 Onest,system-ui,Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap;color:#162e50}
+.p3ProjectBrand .p3BrandText{font:800 clamp(17px,1.55vw,23px)/1.1 var(--p3-font,Onest,system-ui,Arial,sans-serif);letter-spacing:-.045em;white-space:nowrap;color:#162e50}
 .p3ProjectBrand .p3BrandText b{font-weight:800;color:#2056c5}
 #topicTop a.p3ProjectBrand,.intro a.p3ProjectBrand{
  display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;flex:0 0 auto;width:auto;height:44px;

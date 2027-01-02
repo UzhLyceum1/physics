@@ -1,0 +1,1 @@
+.novaSelect{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.novaSelect .novaChapter{flex:auto;min-height:44px;background:#edf4ff;border:1px solid #cadcf6;border-radius:10px;color:#18447e;font:600 14px Onest,system-ui;cursor:pointer}.novaSelect .novaChapter[aria-pressed=true]{color:white;background:#1958c9}

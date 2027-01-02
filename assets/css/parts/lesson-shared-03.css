@@ -1,0 +1,11 @@
+
+#orbitTools{padding:6px 0 10px}
+#orbitTools[hidden],#orbitTools button[hidden],#orbitTools p[hidden],#stage #orbitView[hidden]{display:none!important}
+#orbitTools button:last-child{order:-1;border:2px solid #2454bb}#orbitTools>div{display:flex;flex-wrap:wrap;gap:5px}
+#orbitTools button{font:inherit;font-size:14px;font-weight:650;padding:7px 11px;color:#174481;background:#f3f7ff;border:1px solid #ccdaef;border-radius:10px;cursor:pointer;min-height:40px}
+#orbitTools button[aria-pressed=true]{background:#2054ce;color:white;border-color:#2054ce}
+#orbitTools p{font-size:15px;line-height:1.4;margin:8px 0 0;color:#26486c}
+#stage.orbitActive{position:relative!important;min-height:300px!important}
+#stage.orbitActive #orbitView{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;z-index:50!important;cursor:grab!important;touch-action:none!important;background:white}
+#orbitView:active{cursor:grabbing!important}
+@media(max-width:550px){#orbitTools button{padding:6px 8px;font-size:13px}#orbitTools p{font-size:14px}}

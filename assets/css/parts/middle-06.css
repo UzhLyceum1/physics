@@ -1,0 +1,9 @@
+.photo16{width:min(90vw,760px);border:0;border-radius:18px;color:#122747;padding:16px;font:500 17px/1.5 Onest,system-ui}
+.photo16::backdrop{background:#02162ac9}
+.photo16 img{display:block;width:100%;max-height:56vh;object-fit:contain;margin:10px auto}
+.photo16 button{cursor:pointer;float:right;font:inherit;color:white;background:#1754cf;padding:5px 16px;border:none;border-radius:9px}
+.photo16 small{display:block;margin-top:10px}
+dialog.photo16 .photoActions{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;align-items:center;margin:0 0 10px;padding:4px 0;background:#fff;pointer-events:auto}
+dialog.photo16 .photoActions button{float:none;min-height:44px;min-width:116px;position:relative;z-index:6;touch-action:manipulation;pointer-events:auto}
+dialog.photo16:not([open]){display:none!important}
+body #workshop #scene>.sceneHeading:has(#illustration9){display:flex!important}.stillValues{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;font-variant-numeric:tabular-nums}.stillValues span{padding:5px 9px;background:#e4efff;color:#153c72;border-radius:8px;margin-bottom:8px}

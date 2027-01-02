@@ -1,0 +1,43 @@
+html[data-section=sky] body #workshop #nightAsk{margin:11px 1px!important;font-size:clamp(17px,1.45vw,25px)!important}
+#nView,#stage{position:relative!important;isolation:isolate}
+html body #workshop #scene #stage .sceneHeading,html body #workshop #nightLab #nView .nHead{position:absolute!important;z-index:6;inset:10px 10px auto auto!important;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;width:auto!important;min-height:0!important;max-width:initial!important;padding:0!important;margin:0!important;background:none!important;border:0!important;align-items:center!important}
+html body #workshop #scene #stage[data-side=left] .sceneHeading,html body #workshop #nightLab #nView[data-side=left] .nHead{left:10px!important;right:auto!important}
+html body #workshop #scene #stage[data-side=mid] .sceneHeading,html body #workshop #nightLab #nView[data-side=mid] .nHead{left:50%!important;right:auto!important;transform:translateX(-50%)}
+#lens .sceneHeading,html body #workshop #nightLab #nView .nHead #nTitle{display:none!important}
+html body #workshop #scene #stage .sceneHeading button,html body #workshop #nightLab #nView .nHead button{border:1px solid #ffffff59!important;border-radius:50%!important;box-shadow:0 2px 8px #0003!important;background:#071729cf!important;color:#f3f9ff!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;flex:none!important;cursor:pointer}
+html body #workshop #scene #stage .sceneHeading button:hover,html body #workshop #nightLab #nView .nHead button:hover{background:#155bc1!important;border-color:white!important}
+#stage .sceneHeading button svg,#nView .nHead button svg{width:20px!important;height:20px!important;display:block}
+html body #workshop #scene #stage{margin:0!important}
+html body #workshop #scene #scopePanel{margin:0!important;padding:6px 0 3px!important}
+html body #workshop #scene .scopeRow{gap:4px;display:flex!important;align-items:center}
+html body #workshop #scene .scopeRow>button:not([hidden]){min-height:36px!important;height:36px!important;min-width:36px!important;margin:0!important;padding:3px 8px!important}
+html body #workshop #scene #pictureMode:not([hidden]){margin:0 0 0 auto!important;display:flex!important;border:0!important;width:auto!important;max-width:none!important;gap:2px!important;background:#ecf2fc;padding:3px!important;border-radius:10px!important;flex:0 0 auto!important}
+html body #workshop #scene #pictureMode button{border:0!important;margin:0!important;border-radius:8px!important;padding:6px 12px!important;font:600 14px/1.2 Onest,system-ui!important;min-height:32px!important;width:auto!important;min-width:0!important;height:auto!important;color:#34547a!important;background:none!important}
+html body #workshop #scene #pictureMode button[aria-pressed=true]{background:#173963!important;color:#fff!important}
+html body #workshop #scene #exampleBar:not([hidden]),html body #workshop #nightLab #nSteps{margin:6px 0 9px!important;gap:5px!important;padding:0!important}
+html body #workshop #scene #exampleBar button,html body #workshop #nightLab #nSteps button{font:600 clamp(13px,1.02vw,17px)/1.21 Onest,system-ui!important;border-radius:9px!important;min-height:38px!important;padding:6px 4px!important}
+html body #workshop #scene #metrics{margin-top:7px!important}
+html body #workshop .liveReason{margin:9px 0 0!important;padding:10px 14px!important;background:#eaf4fd!important;color:#163968!important;border-left:3px solid #2474ce!important;border-radius:4px 11px 11px 4px!important;line-height:1.48!important;font-size:clamp(15px,1.11vw,19px)!important}
+html body #workshop .liveReason:empty{display:none}
+html body #workshop .frameTools{margin-top:5px;padding-top:5px;border:0}
+#scopePanel #cam3:not([hidden]){display:inline-flex!important;align-items:center;gap:5px;color:#1755a8!important;font:650 14px/1.1 Onest,system-ui!important}
+#scopePanel:has(#cam3:not([hidden])) .scopeRow>span{display:none}
+#lens #scopePanel .scopeRow #cam3:not([hidden]){margin:auto}
+@media(max-width:740px){
+html body #workshop #scene .scopeRow>span{display:none}
+html body #workshop #scene #pictureMode button{font-size:13px!important;padding:6px 7px!important}
+html body #workshop #scene #stage .sceneHeading,html body #workshop #nightLab #nView .nHead{top:6px!important;right:6px!important;gap:4px!important}
+html body #workshop #scene #stage .sceneHeading button,html body #workshop #nightLab #nView .nHead button{min-width:32px!important;min-height:32px!important;width:32px!important;height:32px!important}
+html body #workshop #scene #stage .sceneHeading button svg,html body #workshop #nightLab #nView .nHead button svg{width:17px!important;height:17px!important}
+html body #workshop #scene .scopeRow>button:not([hidden]){padding:3px 5px!important;font-size:13px!important;min-width:32px!important}
+#cam3 svg{display:none}
+}
+html body #workshop #nightLab #nView .nHead{top:15px!important}
+@media(max-width:740px){
+html body #workshop #nightLab #nView .nHead{top:16px!important}
+html body #workshop #nightLab #nView[data-side=right] .nHead{right:15px!important}
+html body #workshop #scene .scopeRow #cam3:not([hidden]){font-size:12px!important;white-space:nowrap}
+}
+@media(max-width:385px){
+html body #workshop #scene .scopeRow #cam3:not([hidden]){order:2;flex-grow:1;justify-content:center}
+}

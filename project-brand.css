@@ -1,6 +1,6 @@
 
 /* Shared project wordmark. Only catalog and work-title navigation is affected. */
-.p3ProjectBrand .p3BrandText{font:800 clamp(17px,1.55vw,23px)/1.1 Onest,system-ui,Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap;color:#162e50}
+.p3ProjectBrand .p3BrandText{font:800 clamp(17px,1.55vw,23px)/1.1 var(--p3-font,Onest,system-ui,Arial,sans-serif);letter-spacing:-.045em;white-space:nowrap;color:#162e50}
 .p3ProjectBrand .p3BrandText b{font-weight:800;color:#2056c5}
 #topicTop a.p3ProjectBrand,.intro a.p3ProjectBrand{
  display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;flex:0 0 auto;width:auto;height:44px;

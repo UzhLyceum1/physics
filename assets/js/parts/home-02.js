@@ -1,0 +1,1 @@
+if(!navigator.connection?.saveData&&location.protocol.startsWith("http")){const l=document.createElement("link");l.rel="prefetch";l.href="lessons.html";l.as="document";document.head.append(l)}

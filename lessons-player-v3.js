@@ -3544,7 +3544,7 @@ function init(o){
  lesson=o;$('stage').dataset.light=[9,10,11,111].includes(o.grade)?'yes':'no';if(o.senior)o.compare();let state=book.get(code(o));val=state?.val||defaults(o);time=state?.time||0;running=false;
  $('demoTitle').textContent=o.title;document.title=(o.grade===11?'Астрономія · ':'')+gn(o.grade)+' клас · § '+o.par+' · '+o.lab+' · Фізика 3D';
  $('kicker').textContent=(o.grade===11?'Астрономія   /   ':'')+gn(o.grade)+' клас   /   § '+o.par+'   /   '+chapter(o);
- $('variants').innerHTML=(source(o).scenes||[source(o),source(o).second,source(o).third]).filter(Boolean).map((d,j)=>'<a '+(o===d?'aria-current="page" ':'')+'href="#'+code(d)+'"><span>'+(j+1)+'</span>'+d.lab+'</a>').join('');
+ $('variants').innerHTML=(source(o).scenes||[source(o),source(o).second,source(o).third]).filter(d=>d&&!window.P3DisabledRoutes?.includes(code(d))).map((d,j)=>'<a '+(o===d?'aria-current="page" ':'')+'href="#'+code(d)+'"><span>'+(j+1)+'</span>'+d.lab+'</a>').join('');
  $('poles').hidden=!(o.grade===9&&o.par>=9&&o.par<=16||o.grade===8&&o.par===32)
  if(o.grade===11){
  let page=[0,4,10,15,19,24,28,32,34,45,47,53,60,64,69,73,76,84,90,97,101,104,111,114,116,119,123,131,136,143,150][o.par];
@@ -4215,7 +4215,7 @@ const real7=(()=>{
  const wh='#ffffff', ink='#0c2541', sky='#40cfff',gold='#ffcf48',mint='#55edbc',coral='#ff7949',ice='#c3eaff',fmt=(x,d=1)=>N(abs(x)<1e-6?0:x,d),m=(x,d=1)=>fmt(x,d)+' м',s=(x,d=2)=>fmt(x,d)+' с',vms=(x,d=2)=>fmt(x,d)+' м/с',pct=x=>fmt(100*x)+' %';
  const cv=document.createElement('canvas'), rootCtx=cv.getContext('2d',{alpha:false});
  cv.id='real7';cv.setAttribute('aria-hidden','true');$('figure').after(cv);cv.hidden=true;
- const sprites=Object.create(null), layers=new Map(),src={"amber": "lessons-data/assets/sprites/amber.webp", "blue": "lessons-data/assets/sprites/blue.webp", "earth": "lessons-data/assets/sprites/earth.webp", "green": "lessons-data/assets/sprites/green.webp", "ice": "lessons-data/assets/sprites/ice.webp", "moon": "lessons-data/assets/sprites/moon.webp", "paper": "lessons-data/assets/sprites/paper.webp", "stone": "lessons-data/assets/sprites/stone.webp"};
+ const sprites=Object.create(null), layers=new Map(),src={"amber": "img/scenes/shared/sprites/amber.webp", "blue": "img/scenes/shared/sprites/blue.webp", "earth": "img/scenes/shared/sprites/earth.webp", "green": "img/scenes/shared/sprites/green.webp", "ice": "img/scenes/shared/sprites/ice.webp", "moon": "img/scenes/shared/sprites/moon.webp", "paper": "img/scenes/shared/sprites/paper.webp", "stone": "img/scenes/shared/sprites/stone.webp"};
  let c=rootCtx, ready=false,activeKey='',pix=2,refreshQueued=false;
  function refreshAssets(){
   if(refreshQueued)return;

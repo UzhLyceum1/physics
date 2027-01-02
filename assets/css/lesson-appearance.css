@@ -1,0 +1,267 @@
+/*
+ * ФІЗИКА 3D — спільний вигляд уроків фізики та астрономії.
+ * За основу взято світле оформлення астрономії.
+ * Тут лише оболонка уроку: вкладки, типографіка, панелі, стандартні
+ * елементи керування й каталог. Геометрія canvas/SVG, стан і логіка
+ * моделей, тести, режими дошки та спеціальні кнопки залишаються в рушіях.
+ */
+html:is([data-section=middle],[data-section=upper],[data-section=sky]){
+  --lesson-paper:#f3f6fc;
+  --lesson-card:#fff;
+  --lesson-ink:#122955;
+  --lesson-text:#183967;
+  --lesson-muted:#496081;
+  --lesson-line:#d5e1f2;
+  --lesson-soft:#eef5ff;
+  --lesson-blue:#135ad5;
+  --lesson-blue-dark:#064fc4;
+  --lesson-active:#e2edff;
+  --lesson-card-radius:19px;
+  --lesson-control-radius:11px;
+  --lesson-font:var(--p3-font,Onest,system-ui,Arial,sans-serif);
+}
+
+/* Catalogue chrome; existing layout, search and QR controls are unchanged. */
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) body{
+  background-color:var(--lesson-paper);
+  font-family:var(--lesson-font);
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #catalog #works .card{
+  border-color:var(--lesson-line)!important;
+  border-radius:16px!important;
+  box-shadow:0 2px 8px #183a6410!important;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #catalog #works .card .summary h3{
+  color:var(--lesson-ink);
+  letter-spacing:-.015em;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #catalog #works .card .duo a.shownDemo{
+  background:var(--lesson-soft);
+  border-color:#b9d1f5;
+  color:var(--lesson-blue-dark);
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #catalog #works .previewChoice[aria-pressed=true]{
+  border-color:var(--lesson-blue);
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #catalog #works .shareActions .qrBtn{
+  background:#f4f8ff!important;
+  border-color:var(--lesson-line)!important;
+  color:#184690!important;
+  border-radius:var(--lesson-control-radius)!important;
+}
+
+/* A compact tab row, rather than three large pill buttons.
+ * Keep the quiz/print visibility rules and all hash links intact. */
+@media screen{
+  html:is([data-section=middle],[data-section=upper],[data-section=sky]) body:not(.refraction-quiz)
+  #workshop:not(.p3-test-mode) #experimentPanel:not([hidden]){
+    display:block!important;
+    margin:3px 0 0!important;
+    padding:0!important;
+    border:0!important;
+    background:none!important;
+    box-shadow:none!important;
+    min-width:0;
+  }
+  html:is([data-section=middle],[data-section=upper],[data-section=sky]) body:not(.refraction-quiz)
+  #workshop:not(.p3-test-mode) #experimentPanel #variants.p3WorkChooser:not([hidden]){
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:0!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-bottom:1px solid #cbd8ec!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+    width:100%!important;
+  }
+  html:is([data-section=middle],[data-section=upper],[data-section=sky]) body:not(.refraction-quiz)
+  #workshop:not(.p3-test-mode) #experimentPanel #variants.p3WorkChooser:has(>a:only-child){
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  html:is([data-section=middle],[data-section=upper],[data-section=sky]) body:not(.refraction-quiz)
+  #workshop:not(.p3-test-mode) #experimentPanel #variants.p3WorkChooser:has(>a:nth-child(2):last-child){
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  html:is([data-section=middle],[data-section=upper],[data-section=sky]) body:not(.refraction-quiz)
+  #workshop:not(.p3-test-mode) #experimentPanel #variants.p3WorkChooser a{
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    grid-column:auto!important;
+    gap:8px!important;
+    min-width:0!important;
+    min-height:43px!important;
+    height:auto!important;
+    margin:0!important;
+    padding:7px 8px 9px!important;
+    border:0!important;
+    border-bottom:3px solid transparent!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background:transparent!important;
+    color:var(--lesson-text)!important;
+    font:650 clamp(14px,1.12vw,19px)/1.25 var(--lesson-font)!important;
+    text-align:center!important;
+    white-space:normal!important;
+    text-decoration:none!important;
+    overflow-wrap:anywhere;
+    hyphens:auto;
+  }
+  html:is([data-section=middle],[data-section=upper],[data-section=sky])
+  #workshop:not(.p3-test-mode) #experimentPanel #variants.p3WorkChooser a>span:first-child{
+    display:none!important;
+  }
+  html:is([data-section=middle],[data-section=upper],[data-section=sky]) body:not(.refraction-quiz)
+  #workshop:not(.p3-test-mode) #experimentPanel #variants.p3WorkChooser a[aria-current=page]{
+    color:var(--lesson-blue-dark)!important;
+    border-bottom-color:#1764d7!important;
+    background:linear-gradient(0deg,var(--lesson-active),transparent)!important;
+  }
+  html:is([data-section=middle],[data-section=upper],[data-section=sky]) body:not(.refraction-quiz)
+  #workshop:not(.p3-test-mode) #experimentPanel #variants.p3WorkChooser a:hover{
+    color:#0953b2!important;
+    background-color:#eaf1fd!important;
+  }
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop #variants a:focus-visible{
+  outline:3px solid var(--lesson-blue)!important;
+  outline-offset:2px!important;
+}
+
+/* Shared presentation of the existing working surface. */
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #lead.p3WorkLead{
+  font:640 clamp(17px,1.45vw,25px)/1.32 var(--lesson-font)!important;
+  color:var(--lesson-text)!important;
+  letter-spacing:-.014em;
+  padding:0 3px!important;
+  margin:11px 1px!important;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) .p3WorkCard{
+  border-color:var(--lesson-line)!important;
+  border-radius:var(--lesson-card-radius)!important;
+  box-shadow:0 5px 16px #203d7205!important;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #scene>#stage{
+  border-radius:13px!important;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #teacherCue{
+  border-color:var(--lesson-line);
+  background:#f2f7ff;
+  border-radius:13px;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #settings>.p3WorkSectionTitle,
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) .p3WorkNotes h2{
+  color:var(--lesson-ink)!important;
+  font-family:var(--lesson-font)!important;
+  font-weight:750;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #metrics:not([hidden]):not(:empty){
+  background:#f2f7ff;
+  border-radius:14px;
+  padding-block:9px;
+}
+html[data-section=sky] #workshop:not(.p3-test-mode) #metrics>div{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #metrics b{
+  color:#113e7f;
+}
+
+/* Standard controls only; do not change buttons inside the simulation canvas. */
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #settings #parameters select{
+  max-width:100%;
+  border-radius:var(--lesson-control-radius)!important;
+  min-height:44px;
+  border-color:#c7d9f5!important;
+  background-color:#f7faff!important;
+  color:#1b3760!important;
+  font-weight:600!important;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #settings .reading output{
+  background:var(--lesson-soft);
+  color:#164588;
+  border-radius:8px;
+  font-variant-numeric:tabular-nums;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #playback :is(#play,#again){
+  min-height:48px!important;
+  border-radius:12px!important;
+  font:670 16px/1.2 var(--lesson-font)!important;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #playback #play{
+  background:linear-gradient(110deg,#0957c8,#295feb)!important;
+  color:white!important;
+  box-shadow:none!important;
+  border:0!important;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #playback #again{
+  background:#f0f5fe!important;
+  border:1px solid #d8e5f8!important;
+  color:#164588!important;
+}
+/* Native range interaction is retained. No custom JS or handlers. */
+html:is([data-section=middle],[data-section=upper]) #workshop:not(.p3-test-mode) #settings input[type=range]{
+  accent-color:var(--lesson-blue);
+  cursor:pointer;
+}
+html:is([data-section=middle],[data-section=upper]) #workshop:not(.p3-test-mode) #scene>.sceneHeading h2.p3WorkSectionTitle{
+  display:none!important;
+}
+html:is([data-section=middle],[data-section=upper]) #workshop:not(.p3-test-mode) #scene #openScene{
+  border:1px solid #c9d9f3!important;
+  background:#f4f8ff!important;
+  color:#184690!important;
+  border-radius:var(--lesson-control-radius)!important;
+  width:40px;
+  min-width:40px;
+  height:40px;
+  min-height:40px;
+  padding:0!important;
+  margin-inline-start:auto!important;
+}
+html:is([data-section=middle],[data-section=upper]) #workshop:not(.p3-test-mode) #scene #openScene svg{
+  display:block;
+  margin:auto;
+  width:20px;
+  height:20px;
+}
+html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #settings :is(button,input,select):focus-visible{
+  outline:3px solid var(--lesson-blue);
+  outline-offset:2px;
+}
+
+@media screen and (max-width:740px){
+  html:is([data-section=middle],[data-section=upper],[data-section=sky]) body:not(.refraction-quiz)
+  #workshop:not(.p3-test-mode) #experimentPanel #variants.p3WorkChooser a{
+    padding:6px 3px 8px!important;
+    font-size:clamp(12px,3.4vw,15px)!important;
+  }
+  html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #playback :is(#play,#again){
+    min-height:44px!important;
+    font-size:15px!important;
+  }
+}
+@media screen and (min-width:1050px) and (max-height:850px){
+  html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #lead.p3WorkLead{
+    margin-block:8px!important;
+  }
+}
+/* Keep the enlarged text setting of the interactive board. */
+html[data-board=yes]:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop:not(.p3-test-mode) #experimentPanel #variants.p3WorkChooser a{
+  font-size:clamp(16px,1.3vw,21px)!important;
+  min-height:48px!important;
+}
+@media(forced-colors:active){
+  html:is([data-section=middle],[data-section=upper],[data-section=sky]) #workshop #variants a[aria-current=page]{
+    border-bottom-color:Highlight!important;
+    color:LinkText!important;
+    outline:1px solid Highlight;
+  }
+}

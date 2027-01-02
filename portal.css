@@ -4,8 +4,8 @@ html:not(.portalHome) body>main.wrap{width:min(1760px,calc(100% - 2 * var(--p3-g
 #catalog #works .card{border-radius:16px!important;box-shadow:none}
 #catalog #works .card .duo a,#catalog #works .shareActions button{border-radius:10px}
 body.p3LabFrame{--p3-lab-bg:var(--p3-bg);--p3-lab-blue:var(--p3-blue);--p3-lab-ink:var(--p3-ink);--p3-lab-line:var(--p3-line)}
-body.p3LabFrame .labHeader.p3CompactHeader{font-family:Onest,system-ui,sans-serif!important}
-body.p3LabFrame .labHeader.p3CompactHeader h1{font-family:Onest,system-ui,sans-serif!important;letter-spacing:-.025em!important}
+body.p3LabFrame .labHeader.p3CompactHeader{font-family:var(--p3-font,Onest,system-ui,Arial,sans-serif)!important}
+body.p3LabFrame .labHeader.p3CompactHeader h1{font-family:var(--p3-font,Onest,system-ui,Arial,sans-serif)!important;letter-spacing:-.025em!important}
 @media screen{
  body.p3UnifiedLab.p3LabFrame:not(.expanded):not(.bigV):not(.p3q-full-fallback){max-width:none!important}
  body.p3UnifiedLab.p3LabFrame{--p3-lab-bg:#f5f7fb;--p3-lab-ink:#13213c;--p3-lab-line:#dce3ee;--p3-lab-blue:#2058d8}

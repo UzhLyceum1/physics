@@ -1,0 +1,4 @@
+
+html body.p3-topic33-open{overflow:hidden!important}
+html body.p3-topic33-open>main,html body.p3-topic33-open>footer{display:none!important}
+#p3-topic33-frame{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;z-index:2147483000;background:#f5f7fb}

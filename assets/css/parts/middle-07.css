@@ -1,0 +1,13 @@
+
+body #workshop #settings #modelOptions.sceneHeading{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center;justify-content:flex-start!important;min-height:0!important;margin:0 0 9px!important}
+body #workshop #settings #modelOptions>:is(h2,#openScene,[hidden]){display:none!important}
+body #workshop #settings #modelOptions>button:not([hidden]){margin:0!important;min-height:34px!important;padding:5px 9px!important;border-radius:10px;font-size:14px!important}
+body #workshop #settings #copperBar{flex:1 1 100%;justify-content:center}body #workshop #settings #copperBar button{font-size:13px;padding:5px 7px}
+body #workshop #settings #modelOptions:not(:has(>button:not(#openScene):not([hidden]),#copperBar:not([hidden]))){display:none!important}
+#workshop #scene #stage{position:relative}
+body #stage>button#illustration9,body #workshop #scene #stage>button#illustration9{position:absolute!important;right:5px!important;bottom:5px!important;top:auto!important;left:auto!important;z-index:25;display:grid!important;place-items:center!important;padding:0!important;margin:0!important;min-width:0!important;width:32px!important;height:32px!important;min-height:0!important;border:1px solid #fff9!important;border-radius:50%!important;color:white!important;background:#112942df!important;box-shadow:0 1px 4px #00152e29;cursor:pointer;touch-action:manipulation;opacity:.89}
+#stage>button#illustration9 svg{position:static!important;display:block!important;width:19px!important;height:19px!important;pointer-events:none}
+body #workshop #scene #stage>button#illustration9:is(:hover,:focus-visible){background:#164aa0!important;opacity:1}
+#illustration9:focus-visible{outline:3px solid #fea800!important;outline-offset:1px}
+#photo18 .bookUA{display:block;color:#425f7a;font-size:13px;margin:6px 0 0}
+@media(max-width:550px){body #workshop #scene #stage>button#illustration9{width:27px!important;height:27px!important;right:2px!important;bottom:2px!important}#stage>button#illustration9 svg{width:17px!important;height:17px!important}}

@@ -1,0 +1,20 @@
+#workshop #scene>.sceneHeading:has(#illustration9){display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;margin:0 0 8px!important}
+#workshop #scene #illustration9,#workshop #scene #listen18,#workshop #scene #fieldExplain,#workshop #scene #microSwitch{box-sizing:border-box;margin:0!important;padding:6px 10px!important;min-height:38px!important;border-radius:10px!important;font:650 14px/1.22 Onest,system-ui!important}
+#workshop #scene #illustration9{display:inline-flex;order:-4;gap:7px;align-items:center;color:#124888;background:#eff6ff;border:1px solid #b4cfef;cursor:pointer}
+#workshop #scene #illustration9:hover{background:#dcecff}
+#photo18.photo16{box-sizing:border-box;width:min(780px,95vw);max-width:95vw;max-height:94dvh;background:white;padding:0 18px 16px;overflow:auto;overscroll-behavior:contain}
+#photo18 .photoActions{justify-content:space-between;gap:10px;padding:12px 0;margin:0;line-height:1.25;font-size:18px}
+#photo18 .photoActions button,#photo18 .switch9 button{float:none;font-size:14px;min-width:0;min-height:38px;white-space:nowrap;padding:6px 12px;font-weight:650}
+#photo18 .switch9{display:flex;gap:5px}
+#photo18 .switch9 [aria-pressed=false]{background:#ecf3ff;color:#164881}
+#photo18 img{background:#eef3fb;border-radius:12px;max-height:51dvh}
+#photo18 section{padding:12px 15px;background:#f2f7fd;border-radius:12px;font-size:16px;line-height:1.48}
+#photo18 b{color:#164889;font-size:14px}
+#photo18 p{margin:3px 0 0}
+#photo18 button:focus-visible,#illustration9:focus-visible{outline:3px solid #154ba4;outline-offset:2px}
+@media(max-width:560px){
+#photo18.photo16{padding:0 10px 10px}
+#photo18 .photoActions,#photo18 section{font-size:15px}
+#photo18 .switch9 button,#photo18 .photoActions button{padding:6px 9px;font-size:13px}
+#workshop #scene #illustration9,#workshop #scene #listen18,#workshop #scene #fieldExplain,#workshop #scene #microSwitch{font-size:13px!important;padding-inline:7px!important}
+}

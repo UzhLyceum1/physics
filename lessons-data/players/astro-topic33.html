@@ -1,0 +1,4382 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гравітаційні маневри космічних апаратів — Фізика 3D 3.0</title>
+  <meta name="description" content="Інтерактивна 3D-тема з астрономії для 11 класу про гравітаційні маневри, відхилення траєкторії, прискорення, сповільнення та зміну площини орбіти (Фізика 3D 3.0)." />
+  <meta property="og:title" content="Гравітаційні маневри космічних апаратів — Фізика 3D 3.0" />
+  <meta property="og:description" content="Три інтерактивні 3D-демонстрації, 2D-схеми векторів швидкостей, динамічні пояснення та тест із 6 запитань." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f5fc;
+      --surface-muted: #f7f9fd;
+      --text: #13213c;
+      --text-secondary: #52677f;
+      --border: #dce3ee;
+      --border-strong: #c6d2e4;
+      --accent: #2058d8;
+      --accent-hover: #1746b4;
+      --accent-soft: #eaf1fd;
+      --ok: #087662;
+      --ok-soft: #e6f6f2;
+      --err: #b92b27;
+      --err-soft: #fdeceb;
+      --warn: #b45309;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+      --shadow-card: 0 2px 10px rgba(19, 33, 60, 0.045);
+      --font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Roboto, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 3px solid rgba(32, 88, 216, 0.42);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 16px 24px;
+    }
+
+    /* ── Header (exact match to g11-p32) ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .title-block {
+      min-width: 0;
+    }
+
+    .breadcrumb {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-title {
+      margin: 1px 0 0;
+      font-size: clamp(18px, 1.8vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .brand-badge:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .brand-badge .b3d {
+      color: var(--accent);
+    }
+
+    /* ── Tabs ── */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 10px;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      gap: 0;
+    }
+
+    .tab-btn {
+      min-height: 50px;
+      padding: 9px 10px;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.24;
+      cursor: pointer;
+      text-align: center;
+      transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(32, 88, 216, 0.04);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+      background: rgba(32, 88, 216, 0.055);
+    }
+
+    .lead-question {
+      margin: 14px 2px 12px;
+      font-size: clamp(17px, 1.55vw, 20px);
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      text-wrap: balance;
+    }
+
+    /* ── Workbench Split (1.8:1 matching g11-p32) ── */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .stage-card {
+      padding: 12px;
+    }
+
+    /* ── Viewport (16:9 cosmic stage) ── */
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at 52% 46%, #13203b 0%, #091124 58%, #04070f 100%);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid #16233d;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .viewport-wrap.is-scheme {
+      background: #0b1428;
+    }
+
+    .viewport-wrap:fullscreen,
+    .viewport-wrap:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      aspect-ratio: auto;
+      border-radius: 0;
+      border: none;
+    }
+
+    .sim-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .sim-canvas:active {
+      cursor: grabbing;
+    }
+
+    .viewport-wrap.is-scheme .sim-canvas {
+      cursor: default;
+      touch-action: manipulation;
+    }
+
+    .overlay-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .callouts-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .callout-label {
+      position: absolute;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.22;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(5, 10, 22, 0.78);
+      white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      transform: translate(-50%, -50%);
+      letter-spacing: 0.005em;
+    }
+
+    .viewport-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .scene-fab {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(12, 22, 44, 0.72);
+      color: #f1f5ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .scene-fab:hover {
+      background: rgba(24, 42, 80, 0.92);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .scene-fab[aria-pressed="true"] {
+      background: rgba(32, 88, 216, 0.9);
+      border-color: rgba(150, 190, 255, 0.7);
+    }
+
+    .scene-scale-note {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(226, 236, 255, 0.85);
+      background: rgba(5, 10, 22, 0.56);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .viewport-hint {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(222, 234, 255, 0.92);
+      background: rgba(5, 10, 22, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Fullscreen bottom mini-controls inside scene */
+    .fs-exit-bar {
+      display: none;
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      align-items: center;
+      gap: 10px;
+      background: rgba(11, 20, 40, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 6px 12px;
+      z-index: 6;
+    }
+
+    .viewport-wrap:fullscreen .fs-exit-bar,
+    .viewport-wrap:-webkit-full-screen .fs-exit-bar {
+      display: flex;
+    }
+
+    .fs-exit-bar button {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .fs-exit-bar button.primary-fs {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .viewport-wrap:fullscreen .scene-scale-note,
+    .viewport-wrap:-webkit-full-screen .scene-scale-note {
+      bottom: 78px;
+    }
+
+    /* ── Stage Toolbar ── */
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 2px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .zoom-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .zoom-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .zoom-val {
+      min-width: 58px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 0 8px;
+      background: var(--surface-muted);
+    }
+
+    .tilt-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .tilt-control input[type="range"] {
+      width: 112px;
+      accent-color: var(--accent);
+    }
+
+    .tilt-val {
+      min-width: 34px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      gap: 3px;
+    }
+
+    .mode-btn {
+      min-height: 40px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: #13213c;
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(19, 33, 60, 0.18);
+    }
+
+    /* ── Presets Row ── */
+    .presets-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      line-height: 1.2;
+    }
+
+    .preset-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .preset-btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── Metrics Readout Grid ── */
+    .metrics-box {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 10px;
+      background: var(--surface-soft);
+      border: 1px solid #dce6f4;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .metrics-box.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .metric-cell {
+      padding: 11px 10px;
+      text-align: center;
+      border-right: 1px solid #d5e0f1;
+    }
+
+    .metric-cell:last-child {
+      border-right: 0;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+
+    .metric-value {
+      margin-top: 3px;
+      font-size: clamp(18px, 1.65vw, 23px);
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .metric-value.pos {
+      color: #087662;
+    }
+
+    .metric-value.neg {
+      color: #b45309;
+    }
+
+    .metric-unit {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-left: 3px;
+    }
+
+    /* ── Compare A/B strip ── */
+    .compare-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 6px 2px 2px;
+    }
+
+    .compare-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .compare-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .outline-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .outline-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--accent);
+    }
+
+    .compare-table-wrap {
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      background: var(--surface);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      min-width: 340px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .compare-table th {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    /* ── Observation Hint Box ── */
+    .cue-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+    }
+
+    .cue-heading {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .cue-text {
+      font-size: 15px;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .cue-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 10px 0 8px;
+    }
+
+    .cue-note {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* ── Right Side Column ── */
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-card {
+      padding: 13px 14px;
+    }
+
+    .panel-title {
+      margin: 0 0 9px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .control-group {
+      margin-bottom: 10px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .control-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .control-value {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .styled-select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Accessible large range sliders for Prestigio */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 36px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #dbe4f2;
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #dbe4f2;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      margin-top: -8.5px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 5px rgba(19, 33, 60, 0.32);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 5px rgba(19, 33, 60, 0.32);
+    }
+
+    .range-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: -4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Playback section */
+    .playback-sep {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .progress-pct {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .step-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .transport-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .primary-btn {
+      min-height: 48px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.985);
+    }
+
+    .secondary-btn {
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .playback-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .speed-select {
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Explanation card */
+    .explain-block {
+      margin-bottom: 14px;
+    }
+
+    .explain-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .explain-h {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .explain-p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.54;
+      color: #263957;
+    }
+
+    .formula-box {
+      margin: 10px 0 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid #dce6f4;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: #13213c;
+      text-align: center;
+    }
+
+    /* ── Sources Accordion & Quiz CTA ── */
+    .below-section {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sources-details {
+      width: 100%;
+      max-width: 780px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .sources-details summary {
+      min-height: 46px;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sources-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .sources-details summary::before {
+      content: "▸";
+      color: var(--accent);
+      font-size: 15px;
+      transition: transform 0.16s ease;
+    }
+
+    .sources-details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .sources-body {
+      padding: 0 16px 14px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+    }
+
+    .sources-body ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .sources-body li {
+      margin-bottom: 5px;
+    }
+
+    .quiz-launch-btn {
+      min-width: 210px;
+      min-height: 50px;
+      padding: 0 28px;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+
+    /* ── Quiz View (#g11-p33-quiz) ── */
+    .quiz-view {
+      max-width: 820px;
+      margin: 16px auto 0;
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-segments {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-seg {
+      height: 8px;
+      border-radius: 999px;
+      background: #dce3ee;
+      transition: background 0.18s ease;
+    }
+
+    .quiz-seg.is-current {
+      background: var(--accent);
+    }
+
+    .quiz-seg.is-answered {
+      background: #6c96f0;
+    }
+
+    .quiz-seg.is-right {
+      background: var(--ok);
+    }
+
+    .quiz-seg.is-wrong {
+      background: var(--err);
+    }
+
+    .quiz-card {
+      padding: 22px;
+    }
+
+    .quiz-meta {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .quiz-q {
+      margin: 0 0 18px;
+      font-size: clamp(18px, 1.8vw, 22px);
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--text);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      min-height: 60px;
+      padding: 12px 14px;
+      text-align: left;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.32;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: var(--accent);
+    }
+
+    .quiz-opt .opt-letter {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-opt.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .quiz-opt.is-selected .opt-letter {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .quiz-opt.is-correct {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: #064c3f;
+    }
+
+    .quiz-opt.is-correct .opt-letter {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .quiz-opt.is-wrong {
+      border-color: var(--err);
+      background: var(--err-soft);
+      color: #7c1c19;
+    }
+
+    .quiz-opt.is-wrong .opt-letter {
+      background: var(--err);
+      color: #fff;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--ok-soft);
+      border-color: #9dd5c7;
+      color: #064c3f;
+    }
+
+    .quiz-feedback.err {
+      background: var(--err-soft);
+      border-color: #ebb0ac;
+      color: #7c1c19;
+    }
+
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quiz-counter {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 12px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .score-big {
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .review-item {
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      margin-bottom: 10px;
+    }
+
+    .review-item.ok {
+      border-color: #a9dbce;
+      background: #f2fbf8;
+    }
+
+    .review-item.err {
+      border-color: #eeb7b3;
+      background: #fef6f5;
+    }
+
+    .review-q {
+      font-weight: 800;
+      font-size: 15.5px;
+      margin: 0 0 6px;
+    }
+
+    .review-p {
+      margin: 3px 0;
+      font-size: 14.5px;
+      color: #2b3f5e;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* ── Info Modal ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 22, 44, 0.54);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 18px 48px rgba(10, 18, 36, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .hidden,
+    [hidden] {
+      display: none !important;
+    }
+
+    /* ── Responsive Breakpoints (360, 390, 768, 1280, 1920) ── */
+    @media (min-width: 1600px) {
+      .app-shell {
+        max-width: 1380px;
+      }
+      .workbench {
+        gap: 18px;
+      }
+      .panel-card {
+        padding: 18px;
+      }
+      .callout-label {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+      .metrics-box.cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metrics-box.cols-4 .metric-cell:nth-child(2) {
+        border-right: 0;
+      }
+      .metrics-box.cols-4 .metric-cell:nth-child(1),
+      .metrics-box.cols-4 .metric-cell:nth-child(2) {
+        border-bottom: 1px solid #d5e0f1;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .app-shell {
+        padding: 8px 10px 20px;
+      }
+      .topbar {
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 8px;
+      }
+      .topbar-left {
+        width: 100%;
+        order: 2;
+      }
+      .topbar-right {
+        width: 100%;
+        justify-content: space-between;
+        order: 1;
+      }
+      .breadcrumb {
+        white-space: normal;
+      }
+      .tabs-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .tab-btn {
+        font-size: 12.5px;
+        padding: 8px 5px;
+        min-height: 54px;
+      }
+      .stage-card {
+        padding: 8px;
+      }
+      .callout-label {
+        font-size: 11px;
+        padding: 2px 4px;
+      }
+      .scene-scale-note {
+        font-size: 10.5px;
+      }
+      .stage-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .toolbar-left {
+        justify-content: space-between;
+      }
+      .mode-switch {
+        width: 100%;
+      }
+      .mode-btn {
+        flex: 1;
+      }
+      .presets-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .metrics-box {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metrics-box .metric-cell:nth-child(2n) {
+        border-right: 0;
+      }
+      .metrics-box .metric-cell {
+        border-bottom: 1px solid #d5e0f1;
+      }
+      .metrics-box .metric-cell:last-child {
+        border-bottom: 0;
+      }
+      .metrics-box .metric-cell:nth-last-child(2):nth-child(odd) {
+        border-bottom: 0;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .quiz-card {
+        padding: 16px;
+      }
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .tilt-control input[type="range"] {
+        width: 82px;
+      }
+      .transport-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<style>:root{--p3-ink:#13213c;--p3-blue:#2058d8;--p3-muted:#52677f;--p3-line:#dce3ee;--p3-bg:#f5f7fb;--p3-sheet:#fff;--p3-soft:#f3f6fb;--p3-gutter:clamp(16px,3vw,56px)}body>footer.portalFooter{margin-top:auto;padding:0;background:var(--p3-sheet);color:var(--p3-muted);border-top:1px solid var(--p3-line);font:500 14px/1.45 Onest,system-ui,sans-serif}body>footer.portalFooter .wrap.bottom{width:min(1760px,calc(100% - 2 * var(--p3-gutter)));margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:16px 0;font:inherit}body>footer.portalFooter .bottom>.school,body>footer.portalFooter #toTop{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;width:auto;max-width:100%;padding:0;margin:0;min-height:42px;text-decoration:none;color:var(--p3-blue);background:none;border:none;font:650 14px/1.35 Onest,system-ui,sans-serif;cursor:pointer}body>footer.portalFooter svg.icon{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}body>footer.portalFooter svg.i-external{width:14px}body>footer.portalFooter .bottom>span{display:block}@media(max-width:780px){body>footer.portalFooter .wrap.bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:12px 0}body>footer.portalFooter .bottom>.school{grid-column:1/-1}body>footer.portalFooter .bottom>div{grid-column:1}body>footer.portalFooter .bottom>span{grid-column:1}body>footer.portalFooter #toTop{grid-column:2;grid-row:2/4}}body>footer.portalFooter .footHome{color:#2056c5;text-decoration:none}body>footer.portalFooter a:hover{text-decoration:underline}body>footer.portalFooter :focus-visible{outline:3px solid #2056c5}</style></head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar (matches g11-p32 layout) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnInfoBack" class="icon-btn" type="button" aria-label="До каталогу астрономії" title="До каталогу астрономії">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m12 19-7-7 7-7"></path>
+          </svg>
+        </button>
+        <div class="title-block">
+          <div class="breadcrumb">Астрономія / 11 клас / § 33 / Додаткова тема: Космонавтика й небесна механіка</div>
+          <h1 class="page-title">Гравітаційні маневри космічних апаратів</h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button id="btnBrand" class="brand-badge" type="button" title="На головну">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="2.6" fill="#2058d8"></circle>
+            <ellipse cx="14" cy="14" rx="11" ry="4.5" stroke="#2058d8" stroke-width="1.8" transform="rotate(28 14 14)"></ellipse>
+            <ellipse cx="14" cy="14" rx="11" ry="4.5" stroke="#3b82f6" stroke-width="1.8" transform="rotate(-28 14 14)"></ellipse>
+            <ellipse cx="14" cy="14" rx="11" ry="4.5" stroke="#60a5fa" stroke-width="1.6" transform="rotate(90 14 14)"></ellipse>
+          </svg>
+          <span>Фізика <span class="b3d">3D</span></span>
+        </button>
+        <button id="btnPageFullscreen" class="icon-btn" type="button" aria-label="Розгорнути сторінку на весь екран" title="На весь екран">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
+            <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Simulation View -->
+    <main id="simView">
+      <nav class="tabs-bar" role="tablist" aria-label="Інтерактивні демонстрації теми">
+        <button class="tab-btn" role="tab" type="button" data-tab="0" aria-selected="true">Гравітаційне відхилення траєкторії</button>
+        <button class="tab-btn" role="tab" type="button" data-tab="1" aria-selected="false">Гравітаційне прискорення і сповільнення</button>
+        <button class="tab-btn" role="tab" type="button" data-tab="2" aria-selected="false">Зміна площини орбіти</button>
+      </nav>
+
+      <h2 id="leadQuestion" class="lead-question"></h2>
+
+      <section class="workbench" aria-label="Інтерактивна модель та керування">
+        <!-- Left column: Scene + Controls bar + Presets + Readouts + Compare + Cue -->
+        <div class="card stage-card">
+          <div id="viewportWrap" class="viewport-wrap">
+            <canvas id="glCanvas" class="sim-canvas" aria-label="Інтерактивна тривимірна модель гравітаційного маневру"></canvas>
+            <canvas id="fallback2dCanvas" class="sim-canvas" hidden aria-label="Схематичне двовимірне відображення гравітаційного маневру"></canvas>
+            <svg id="overlaySvg" class="overlay-svg" aria-hidden="true"></svg>
+            <div id="calloutsLayer" class="callouts-layer" aria-hidden="true"></div>
+
+            <div id="viewportHint" class="viewport-hint">Перетягуй, щоб обертати камеру</div>
+
+            <div class="viewport-actions">
+              <button id="btnToggleLabels" class="scene-fab" type="button" aria-pressed="true" aria-label="Показати або сховати підписи" title="Підписи">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                  <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                </svg>
+              </button>
+              <button id="btnSceneFullscreen" class="scene-fab" type="button" aria-label="Розгорнути сцену на весь екран" title="Сцена на весь екран">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+                  <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
+                  <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+                  <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div id="sceneScaleNote" class="scene-scale-note">Навчальна модель · масштаби й час умовні</div>
+
+            <div class="fs-exit-bar">
+              <button id="btnFsPlay" class="primary-fs" type="button">Запустити</button>
+              <button id="btnFsReset" type="button">↻ Спочатку</button>
+              <button id="btnFsExit" type="button">Вийти</button>
+            </div>
+          </div>
+
+          <div class="stage-toolbar">
+            <div id="toolbarLeft" class="toolbar-left">
+              <div id="zoomGroup" class="zoom-group" role="group" aria-label="Масштаб камери">
+                <button id="btnZoomOut" class="zoom-btn" type="button" aria-label="Віддалити камеру">−</button>
+                <span id="zoomLabel" class="zoom-val">100%</span>
+                <button id="btnZoomIn" class="zoom-btn" type="button" aria-label="Наблизити камеру">+</button>
+              </div>
+              <label id="tiltControl" class="tilt-control" for="tiltSlider">
+                <span>Нахил</span>
+                <input id="tiltSlider" type="range" min="-80" max="85" step="1" value="32" aria-label="Кут нахилу оглядової камери" />
+                <span id="tiltVal" class="tilt-val">32°</span>
+              </label>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Режим відображення">
+              <button id="btnModeScene" class="mode-btn" type="button" aria-pressed="true">Сцена</button>
+              <button id="btnModeScheme" class="mode-btn" type="button" aria-pressed="false">Схема</button>
+            </div>
+          </div>
+
+          <div id="presetsRow" class="presets-row" role="group" aria-label="Готові досліди"></div>
+
+          <div id="metricsBox" class="metrics-box cols-4" aria-live="polite"></div>
+
+          <div class="compare-row">
+            <span class="compare-title">Порівняння двох станів</span>
+            <div class="compare-actions">
+              <button id="btnSaveA" class="outline-btn" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span>Зберегти кадр А</span>
+              </button>
+              <button id="btnClearA" class="outline-btn hidden" type="button">Очистити А</button>
+            </div>
+          </div>
+          <div id="compareWrap" class="compare-table-wrap hidden"></div>
+
+          <div class="cue-box">
+            <div class="cue-heading">На що дивитися</div>
+            <p id="cueText" class="cue-text"></p>
+            <hr class="cue-divider" />
+            <p class="cue-note">Масштаб розмірів Юпітера, Сонця й апарата та тривалість показу умовні; розрахунки швидкостей і кутів виконано за точними законами руху двох тіл.</p>
+          </div>
+        </div>
+
+        <!-- Right column: Controls + Dynamic Explanations -->
+        <aside class="side-col">
+          <div class="card panel-card">
+            <h3 class="panel-title">Керування моделлю</h3>
+            <div id="controlsContainer"></div>
+
+            <hr class="playback-sep" />
+
+            <div class="progress-head">
+              <span class="control-label">Перебіг досліду</span>
+              <span id="progressPct" class="progress-pct">0 %</span>
+            </div>
+            <div class="scrubber-row">
+              <button id="btnStepBack" class="step-btn" type="button" aria-label="Крок назад" title="Крок назад (←)">|&#9664;</button>
+              <input id="progressSlider" type="range" min="0" max="100" step="0.5" value="28" aria-label="Прогрес перебігу досліду у відсотках" />
+              <button id="btnStepFwd" class="step-btn" type="button" aria-label="Крок уперед" title="Крок уперед (→)">&#9654;|</button>
+            </div>
+
+            <div class="transport-row">
+              <button id="btnPlay" class="primary-btn" type="button">Запустити</button>
+              <button id="btnReset" class="secondary-btn" type="button">↻ Спочатку</button>
+            </div>
+
+            <div class="playback-meta">
+              <label class="checkbox-label" for="chkLoop">
+                <input id="chkLoop" type="checkbox" checked />
+                <span>Повторювати</span>
+              </label>
+              <select id="speedSelect" class="speed-select" aria-label="Швидкість відтворення">
+                <option value="0.5">× 0,5</option>
+                <option value="1" selected>× 1</option>
+                <option value="2">× 2</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card panel-card">
+            <div class="explain-block">
+              <h3 class="explain-h">Як це працює</h3>
+              <p id="howItWorksText" class="explain-p"></p>
+              <div id="formulaBox" class="formula-box"></div>
+            </div>
+            <div class="explain-block">
+              <h3 class="explain-h">Що спостерігаємо</h3>
+              <p id="observeText" class="explain-p"></p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="below-section">
+        <details class="sources-details">
+          <summary>Джерела, фізичні сталі й методична довідка</summary>
+          <div class="sources-body">
+            <ul>
+              <li><strong>Сталі планети (Юпітер, довідкові дані NASA Planetary Fact Sheet):</strong> гравітаційний параметр μ = G·M = 1,2669 × 10⁸ км³/с², середній радіус R<sub>J</sub> = 69 911 км, середня орбітальна швидкість v<sub>p</sub> = 13,07 км/с.</li>
+              <li><strong>Методика:</strong> використано наближення склеєних конічних перетинів (patched-conic). У межах сфери дії планети (≈ 689 R<sub>J</sub>) апарат рухається точною гіперболою Кеплера, а перехід у геліоцентричну систему виконується векторним додаванням V = v′ + v<sub>p</sub>.</li>
+              <li><strong>Історичні орієнтири (наближені навчальні моделі):</strong> демонстрації ілюструють загальний фізичний принцип місій «Вояджер-1/2» (гравітаційне відхилення й прискорення), «Мессенджер» / «Паркер» (сповільнення) та «Улісс» (1992 р., полярний проліт Юпітера для виходу з площини екліптики під кутом ≈ 80°). Це спрощені моделі двох тіл, а не точні ефемеридні траєкторії місій.</li>
+              <li><strong>Примітка:</strong> конкретне видання шкільного підручника до завдання не надавалося; у демонстрації використано стандартні формули задачі двох тіл (СІ).</li>
+            </ul>
+          </div>
+        </details>
+        <button id="btnOpenQuiz" class="primary-btn quiz-launch-btn" type="button">Перевір себе</button>
+      </section>
+    </main>
+
+    <!-- Quiz View -->
+    <section id="quizView" class="quiz-view hidden" aria-label="Тест із 6 запитань">
+      <div class="quiz-top">
+        <div>
+          <div class="breadcrumb">Астрономія / 11 клас / § 33 / Перевірка знань</div>
+          <h2 class="page-title">Тест: гравітаційні маневри</h2>
+        </div>
+        <button id="btnBackToSim" class="outline-btn" type="button">← Повернутися до сцени</button>
+      </div>
+      <div id="quizSegments" class="quiz-segments" aria-label="Прогрес тесту"></div>
+      <div id="quizCard" class="card quiz-card"></div>
+    </section>
+
+    </div>
+<footer class="portalFooter"><div class="wrap bottom">
+  <a href="https://shevchenko-lyceum.uz.ua/" target="_blank" rel="noopener" class="school"><svg class="icon i-school" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10 -6 10 6 -10 6ZM6 12v5q6 5 12 0v-5M22 9v7"></path></svg><span>Ужгородський ліцей ім. Т. Г. Шевченка</span><svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+  <div>Автор розробки — Віктор Митровцій</div>
+  <a class="footHome" href="index.html" target="_top">Фізика 3D · 7–11 класи</a>
+  <button class="link" id="toTop">Догори <svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7 -7 7 7"></path></svg></button>
+ </div>
+</footer><script>document.getElementById("toTop").onclick=()=>window.scrollTo(0,0)</script>
+
+  <!-- Info Modal -->
+  <div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="infoModalTitle">Про тему № 33 «Гравітаційні маневри»</h2>
+        <button id="btnCloseModal" class="icon-btn" type="button" aria-label="Закрити вікно">✕</button>
+      </div>
+      <p class="explain-p" style="margin-bottom:10px;">
+        Цей автономний файл створено за структурою та стилем сторінки § 32 освітнього проєкту «Фізика 3D 3.0» для роботи без сервера, встановлення пакетів чи доступу до інтернету.
+      </p>
+      <p class="explain-p" style="margin-bottom:10px;">
+        <strong>Керування з клавіатури:</strong> <em>Пробіл</em> — старт/пауза, <em>← / →</em> — крок назад/уперед на 5 %, <em>R</em> — спочатку, <em>F</em> — сцена на весь екран, <em>Esc</em> — вихід із повного екрана або закриття вікна.
+      </p>
+      <p class="explain-p">
+        <strong>На інтерактивній дошці Prestigio:</strong> торкайся сцени й тягни для обертання камери; усі кнопки мають збільшену зону дотику (≥ 44 px).
+      </p>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // =========================================================================
+    // 1. PHYSICAL CONSTANTS & FORMATTING (Jupiter NASA Planetary Fact Sheet)
+    // =========================================================================
+    const MU_J = 1.266865e8;   // km^3 / s^2
+    const R_J  = 69911;        // km (mean radius)
+    const V_P  = 13.07;        // km / s (Jupiter mean orbital velocity)
+    const DEG  = Math.PI / 180;
+    const RAD  = 180 / Math.PI;
+
+    function fmt(val, dec = 1) {
+      if (!Number.isFinite(val)) return "—";
+      const s = val.toFixed(dec).replace(".", ",");
+      return s === "-0,0" || s === "-0" ? s.slice(1) : s;
+    }
+
+    function fmtSigned(val, dec = 1) {
+      const s = fmt(Math.abs(val), dec);
+      if (Math.abs(val) < Math.pow(10, -dec) * 0.5) return s;
+      return (val >= 0 ? "+" : "−") + s;
+    }
+
+    function clamp(v, lo, hi) {
+      return v < lo ? lo : v > hi ? hi : v;
+    }
+
+    // Solve hyperbolic Kepler equation: e * sinh(H) - H = M
+    function solveHyperbolicKepler(e, M) {
+      if (Math.abs(M) < 1e-12) return 0;
+      let H = Math.sign(M) * Math.log(2 * Math.abs(M) / e + 1.8);
+      for (let i = 0; i < 14; i++) {
+        const f = e * Math.sinh(H) - H - M;
+        const fp = e * Math.cosh(H) - 1;
+        const dH = f / fp;
+        H -= dH;
+        if (Math.abs(dH) < 1e-9) break;
+      }
+      return H;
+    }
+
+    // Compute exact hyperbolic parameters & sample point at normalized progress u in [0, 1]
+    function computeHyperbola(rpRj, vInf) {
+      const rp = rpRj * R_J;
+      const e = 1 + (rp * vInf * vInf) / MU_J;
+      const aAbs = MU_J / (vInf * vInf); // |a| in km
+      const halfDelta = Math.asin(clamp(1 / e, 0, 1));
+      const deltaRad = 2 * halfDelta;
+      const deltaDeg = deltaRad * RAD;
+      const bKm = aAbs * Math.sqrt(Math.max(0, e * e - 1));
+      const bRj = bKm / R_J;
+      const vMax = Math.sqrt(vInf * vInf + (2 * MU_J) / rp);
+      const nHyp = Math.sqrt(MU_J / (aAbs * aAbs * aAbs)); // rad/s
+
+      // Choose encounter window H in [-Hmax, +Hmax] so flyby arc frames crisply
+      const targetR = Math.min(18.5, Math.max(rpRj * 2.35, 10.5)) * R_J;
+      const coshHmax = Math.max(1.2, (targetR / aAbs + 1) / e);
+      const Hmax = clamp(Math.acosh(coshHmax), 0.75, 2.8);
+      const Mmax = e * Math.sinh(Hmax) - Hmax;
+      const halfTimeSec = Mmax / nHyp;
+
+      return { rpRj, rp, vInf, e, aAbs, halfDelta, deltaRad, deltaDeg, bKm, bRj, vMax, nHyp, Hmax, Mmax, halfTimeSec };
+    }
+
+    // Sample position (in R_J) and velocity (in km/s) in standard orbital plane:
+    // periapsis at (+rp, 0), velocity at periapsis along (0, +vMax)
+    function sampleOrbitStandard(hyp, u) {
+      const M = (2 * u - 1) * hyp.Mmax;
+      const H = solveHyperbolicKepler(hyp.e, M);
+      const coshH = Math.cosh(H);
+      const sinhH = Math.sinh(H);
+      const sqrtE2 = Math.sqrt(Math.max(0, hyp.e * hyp.e - 1));
+      const rKm = hyp.aAbs * (hyp.e * coshH - 1);
+      const xKm = hyp.aAbs * (hyp.e - coshH);
+      const yKm = hyp.aAbs * sqrtE2 * sinhH;
+      const k = Math.sqrt(MU_J * hyp.aAbs) / rKm;
+      const vx = -k * sinhH;
+      const vy = k * sqrtE2 * coshH;
+      const vMag = Math.sqrt(vx * vx + vy * vy);
+      const tSec = M / hyp.nHyp;
+      return {
+        H, tSec, rKm, rRj: rKm / R_J,
+        xRj: xKm / R_J, yRj: yKm / R_J,
+        vx, vy, vMag
+      };
+    }
+
+    // Rotate 2D orbital basis into 3D world space for each demo
+    // Demo 1: XY-like horizontal XZ plane, incoming from bottom-left moving toward right-top
+    // Demo 2: incoming along +Z (from Sun side outward), side = +1 (trailing, -X), -1 (leading, +X)
+    // Demo 3: incoming along +Z, B-plane angle phiDeg rotates passing side around +Z
+    function getBasis(tab, opts) {
+      if (tab === 0) {
+        // side: +1 = pass below (-Z), pulled up (+Z), incoming from -X
+        const s = opts.side >= 0 ? 1 : -1;
+        const hd = opts.hyp.halfDelta;
+        // Let incoming velocity be along (+1, 0, 0) (left to right)
+        // u = (sin(hd), 0, -s*cos(hd)), w = (cos(hd), 0, s*sin(hd))
+        const ux = Math.sin(hd), uz = -s * Math.cos(hd);
+        const wx = Math.cos(hd), wz =  s * Math.sin(hd);
+        return { u: [ux, 0, uz], w: [wx, 0, wz], vInDir: [1, 0, 0] };
+      }
+      if (tab === 1) {
+        const s = opts.side >= 0 ? 1 : -1; // +1 trailing (-X -> speed up), -1 leading (+X -> slow down)
+        const hd = opts.hyp.halfDelta;
+        // Incoming v'_in = (0, 0, +1) (from Sun side -Z toward +Z)
+        // Passing side b = (-s, 0, 0)
+        const ux = -s * Math.cos(hd), uz = Math.sin(hd);
+        const wx =  s * Math.sin(hd), wz = Math.cos(hd);
+        return { u: [ux, 0, uz], w: [wx, 0, wz], vInDir: [0, 0, 1] };
+      }
+      // Tab 2: 3D B-plane rotation
+      const phi = opts.phiDeg * DEG;
+      const hd = opts.hyp.halfDelta;
+      // b = (-cos(phi), -sin(phi), 0): phi=0 -> behind Jupiter (-X), phi=+90 -> under South pole (-Y, pulls +Y)
+      const bx = -Math.cos(phi), by = -Math.sin(phi), bz = 0;
+      const ew = [0, 0, 1];
+      const u = [bx * Math.cos(hd), by * Math.cos(hd), Math.sin(hd)];
+      const w = [-bx * Math.sin(hd), -by * Math.sin(hd), Math.cos(hd)];
+      return { u, w, b: [bx, by, bz], vInDir: ew };
+    }
+
+    function computeState() {
+      const tab = state.tab;
+      const p = state.params[tab];
+      const hyp = computeHyperbola(p.rp, p.vInf);
+      const u = state.progress;
+      const s = sampleOrbitStandard(hyp, u);
+
+      if (tab === 0) {
+        const basis = getBasis(0, { side: p.dir, hyp });
+        const pos = [
+          s.xRj * basis.u[0] + s.yRj * basis.w[0],
+          0,
+          s.xRj * basis.u[2] + s.yRj * basis.w[2]
+        ];
+        const velP = [
+          s.vx * basis.u[0] + s.vy * basis.w[0],
+          0,
+          s.vx * basis.u[2] + s.vy * basis.w[2]
+        ];
+        const vOutDir = [
+          -Math.sin(hyp.halfDelta) * basis.u[0] + Math.cos(hyp.halfDelta) * basis.w[0],
+          0,
+          -Math.sin(hyp.halfDelta) * basis.u[2] + Math.cos(hyp.halfDelta) * basis.w[2]
+        ];
+        const fg = MU_J / (s.rKm * s.rKm) * 1000; // m/s^2 (specific gravity accel)
+        return {
+          tab, p, hyp, u, s, basis,
+          pos, planetPos: [0, 0, 0],
+          velP, velH: velP,
+          vInDir: basis.vInDir, vOutDir,
+          vInH: p.vInf, vOutH: p.vInf, dVH: 0,
+          fg, incDeg: 0, phiDeg: 0
+        };
+      }
+
+      if (tab === 1) {
+        const side = p.flybySide === "trailing" ? 1 : -1;
+        const basis = getBasis(1, { side, hyp });
+        const relPos = [
+          s.xRj * basis.u[0] + s.yRj * basis.w[0],
+          0,
+          s.xRj * basis.u[2] + s.yRj * basis.w[2]
+        ];
+        const velP = [
+          s.vx * basis.u[0] + s.vy * basis.w[0],
+          0,
+          s.vx * basis.u[2] + s.vy * basis.w[2]
+        ];
+        // Planet position in heliocentric frame (exact km -> Rj using identical time unit)
+        const planetX = (V_P * s.tSec) / R_J;
+        const frameHelio = p.frame === "helio";
+        const planetPos = frameHelio ? [planetX, 0, 0] : [0, 0, 0];
+        const pos = [planetPos[0] + relPos[0], 0, relPos[2]];
+        const velH = [velP[0] + V_P, 0, velP[2]];
+        const vInVecP = [0, 0, p.vInf];
+        const vOutVecP = [side * p.vInf * Math.sin(hyp.deltaRad), 0, p.vInf * Math.cos(hyp.deltaRad)];
+        const vInVecH = [V_P, 0, p.vInf];
+        const vOutVecH = [V_P + vOutVecP[0], 0, vOutVecP[2]];
+        const vInH = Math.hypot(vInVecH[0], vInVecH[2]);
+        const vOutH = Math.hypot(vOutVecH[0], vOutVecH[2]);
+        const vCurH = Math.hypot(velH[0], velH[2]);
+        const dVH = vOutH - vInH;
+        const dvVecMag = 2 * p.vInf * Math.sin(hyp.halfDelta);
+        const maneuverType = dVH > 0.05 ? "accel" : dVH < -0.05 ? "decel" : "neutral";
+        return {
+          tab, p, hyp, u, s, basis, side, frameHelio,
+          pos, relPos, planetPos,
+          velP, velH, vCurH,
+          vInVecP, vOutVecP, vInVecH, vOutVecH,
+          vInH, vOutH, dVH, dvVecMag, maneuverType,
+          fg: MU_J / (s.rKm * s.rKm) * 1000,
+          incDeg: 0, incInitDeg: 0, dIncDeg: 0, phiDeg: 0
+        };
+      }
+
+      // Tab 2: Orbital Plane Change (full 360° B-plane: direct / polar / retrograde)
+      const phiDeg = p.phi;
+      const basis = getBasis(2, { phiDeg, hyp });
+      const pos = [
+        s.xRj * basis.u[0] + s.yRj * basis.w[0],
+        s.xRj * basis.u[1] + s.yRj * basis.w[1],
+        s.xRj * basis.u[2] + s.yRj * basis.w[2]
+      ];
+      const velP = [
+        s.vx * basis.u[0] + s.vy * basis.w[0],
+        s.vx * basis.u[1] + s.vy * basis.w[1],
+        s.vx * basis.u[2] + s.vy * basis.w[2]
+      ];
+      const vOutP = [
+        p.vInf * Math.sin(hyp.deltaRad) * Math.cos(phiDeg * DEG),
+        p.vInf * Math.sin(hyp.deltaRad) * Math.sin(phiDeg * DEG),
+        p.vInf * Math.cos(hyp.deltaRad)
+      ];
+      const vOutH = [V_P + vOutP[0], vOutP[1], vOutP[2]];
+      const vOutHMag = Math.hypot(vOutH[0], vOutH[1], vOutH[2]);
+      const vInHMag = Math.hypot(V_P, p.vInf);
+      const incInitDeg = 0; // Spacecraft enters in the ecliptic plane (i0 = 0°)
+      const incSigned = Math.atan2(vOutH[1], vOutH[0]) * RAD;
+      const incDeg = Math.atan2(Math.abs(vOutH[1]), vOutH[0]) * RAD; // Exact [0°, 180°]
+      const dIncDeg = incDeg - incInitDeg;
+      const orbitType = incDeg < 85 ? "direct" : incDeg <= 95 ? "polar" : "retro";
+      const orbitTypeLabel = orbitType === "direct" ? "Прямий" : orbitType === "polar" ? "Полярний" : "Зворотний";
+      const nodeDir = Math.abs(vOutH[1]) < 0.3 ? "у площині екліптики" : vOutH[1] > 0 ? "над екліптикою (висхідний)" : "під екліптикою (східний)";
+      const outPlaneElevDeg = Math.asin(clamp(Math.sin(hyp.deltaRad) * Math.sin(phiDeg * DEG), -1, 1)) * RAD;
+      // Normal to outgoing heliocentric orbital plane: R_p = (0, 0, +1) x V_outH = (-Vy, Vx, 0)
+      const nLen = Math.hypot(-vOutH[1], vOutH[0]) || 1;
+      const outNormal = [-vOutH[1] / nLen, vOutH[0] / nLen, 0];
+
+      return {
+        tab, p, hyp, u, s, basis,
+        pos, planetPos: [0, 0, 0],
+        velP, velH: [velP[0] + V_P, velP[1], velP[2]],
+        vOutP, vOutH, vOutHMag, vInHMag,
+        incInitDeg, incSigned, incDeg, dIncDeg,
+        orbitType, orbitTypeLabel, nodeDir,
+        outPlaneElevDeg, outNormal, phiDeg,
+        fg: MU_J / (s.rKm * s.rKm) * 1000
+      };
+    }
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LESSON METADATA (matching g11-p32 structure)
+    // =========================================================================
+    const TABS_META = [
+      {
+        hash: "#g11-p33",
+        title: "Гравітаційне відхилення траєкторії",
+        lead: "Як відстань прольоту й початкова швидкість змінюють кут відхилення траєкторії?",
+        presets: [
+          { id: "close", label: "Тісний проліт", values: { rp: 1.8, vInf: 8.0, dir: 1 } },
+          { id: "mid",   label: "Середній",      values: { rp: 3.0, vInf: 10.0, dir: 1 } },
+          { id: "far",   label: "Далекий проліт",values: { rp: 8.0, vInf: 10.0, dir: 1 } },
+          { id: "fast",  label: "Висока швидкість", values: { rp: 3.0, vInf: 22.0, dir: 1 } }
+        ]
+      },
+      {
+        hash: "#g11-p33-b",
+        title: "Гравітаційне прискорення і сповільнення",
+        lead: "Чому далеко до й після прольоту швидкості відносно планети однакові за модулем, а відносно Сонця можуть відрізнятися?",
+        presets: [
+          { id: "acc",    label: "Прискорення",      values: { flybySide: "trailing", frame: "helio",  rp: 3.0, vInf: 10.0 } },
+          { id: "dec",    label: "Сповільнення",     values: { flybySide: "leading",  frame: "helio",  rp: 3.0, vInf: 10.0 } },
+          { id: "planet", label: "Відносно планети", values: { frame: "planet" } },
+          { id: "sun",    label: "Відносно Сонця",   values: { frame: "helio" } }
+        ]
+      },
+      {
+        hash: "#g11-p33-c",
+        title: "Зміна площини орбіти",
+        lead: "Як напрям прольоту повз полюси планети повертає площину орбіти без витрати палива?",
+        presets: [
+          { id: "eq",    label: "Екваторіальний", values: { phi: 0,   rp: 2.5, vInf: 12.0 } },
+          { id: "tilt",  label: "Нахилена (півд.)", values: { phi: 90,  rp: 2.5, vInf: 14.0 } },
+          { id: "polar", label: "Полярна (≈90°)", values: { phi: 136, rp: 2.0, vInf: 18.0 } },
+          { id: "retro", label: "Зворотна (>95°)", values: { phi: 160, rp: 2.0, vInf: 20.0 } }
+        ]
+      }
+    ];
+
+    const DEFAULT_CAM = [
+      { yaw: -22, pitch: 52, dist: 14.5 },
+      { yaw: -20, pitch: 50, dist: 19.5 },
+      { yaw: -38, pitch: 26, dist: 16.5 }
+    ];
+
+    const state = {
+      tab: 0,
+      viewMode: "scene", // "scene" | "scheme"
+      isQuiz: false,
+      showLabels: true,
+      playing: false,
+      loop: true,
+      speedMult: 1,
+      progress: 0.34,
+      params: [
+        { rp: 3.0, vInf: 10.0, dir: 1 },
+        { flybySide: "trailing", frame: "helio", rp: 3.0, vInf: 10.0 },
+        { phi: 90, rp: 2.5, vInf: 12.0 }
+      ],
+      cam: { ...DEFAULT_CAM[0] },
+      savedA: [null, null, null],
+      quiz: {
+        idx: 0,
+        answers: [null, null, null, null, null, null],
+        checked: [false, false, false, false, false, false],
+        done: false
+      }
+    };
+
+    const QUIZ_DATA = [{"topic":0,"level":"Спостереження","prompt":"Як зміниться кут гравітаційного відхилення траєкторії δ, якщо зменшити відстань прольоту rₚ (за незмінної початкової швидкості v∞)?","options":["Кут δ зменшиться, бо апарат швидше пролетить повз планету","Кут δ збільшиться, бо гравітаційне притягання сильніше","Кут δ не зміниться, він залежить лише від маси апарата","Траєкторія стане строго коловою"],"correct":1,"explanation":"Зі зменшенням перицентру rₚ зростає сила тяжіння поблизу планети, ексцентриситет гіперболи e = 1 + rₚv∞²/μ наближається до 1, тому кут відхилення δ = 2·arcsin(1/e) збільшується."},{"topic":0,"level":"Прогноз","prompt":"Два апарати пролітають повз Юпітер на однаковій мінімальній відстані rₚ = 3,0 Rⱼ. Перший має початкову швидкість 8 км/с, а другий — 20 км/с. Який відхилиться сильніше?","options":["Другий (швидший), бо його імпульс більший","Обидва відхиляться на однаковий кут","Жоден не відхилиться без увімкнення двигунів","Перший (повільніший), бо тяжіння діє на нього довше й ефективніше"],"correct":3,"explanation":"Що більша початкова швидкість v∞, то більший ексцентриситет e = 1 + rₚv∞²/μ і менший кут відхилення δ. Повільніший апарат довше перебуває в гравітаційному полі планети."},{"topic":1,"level":"Спостереження","prompt":"Порівняйте модуль швидкості космічного апарата відносно планети далеко до зближення (v′вх) і далеко після нього (v′вих) без роботи двигунів.","options":["Модулі швидкостей однакові (v′вих = v′вх = v∞), змінюється лише напрям","v′вих завжди вдвічі більша за v′вх","v′вих менша за v′вх через притягання планети","Поточна швидкість v′ біля планети лишається сталою"],"correct":0,"explanation":"Гравітаційне поле консервативне: поблизу перицентру поточна швидкість v′(r) зростає, але далеко до і після прольоту повна енергія однакова, тому v′вих = v′вх = v∞."},{"topic":1,"level":"Прогноз","prompt":"За якої умови під час гравітаційного маневру відбувається саме розгін (ΔV = Vвих − Vвх > 0) відносно Сонця?","options":["Завжди, коли апарат пролітає поблизу будь-якої планети","Лише тоді, коли збільшується маса самого апарата","Коли планета повертає вектор v′ так, що Vвих стає більшою за Vвх","Коли планета гальмує апарат уздовж своєї орбітальної швидкості vₚ"],"correct":2,"explanation":"Факт розгону чи гальмування визначається знаком ΔV = Vвих − Vвх у векторній сумі V = v′ + vₚ. Поворот v′ у напрямку vₚ (зазвичай при прольоті позаду планети) збільшує Vвих, а проти vₚ — зменшує."},{"topic":2,"level":"Спостереження","prompt":"Космічний апарат підлітає в площині екліптики (початковий нахил i₀ = 0°) та пролітає точно в екваторіальній площині планети (φ = 0°). Який кінцевий нахил i матиме орбіта?","options":["Орбіта автоматично стане полярною (i = 90°)","Кінцевий нахил залишиться i = 0° (прямий рух в екліптиці)","Нахил дорівнюватиме куту відхилення δ","Апарат обов’язково перейде на зворотний рух (i > 95°)"],"correct":1,"explanation":"За φ = 0° гравітаційна сила лежить у площині екліптики, тому вертикальна складова Vᵧ = 0, кінцевий нахил i = 0° і Δi = 0°."},{"topic":2,"level":"Прогноз","prompt":"Який тип маневру (наближена навчальна модель місії «Улісс», 1992 р.) дозволив вивести апарат з площини екліптики до полярної орбіти навколо Сонця?","options":["Лобове гальмування на екваторі (φ = 0°)","Рух без зближення з планетами в площині екліптики","Проліт поблизу полюса планети, що створює складову Vᵧ і наближає i до 90°","Пряме падіння в атмосферу Юпітера"],"correct":2,"explanation":"Проліт над або під полюсом повертає швидкість із площини екліптики, створюючи вертикальну складову Vᵧ і збільшуючи кінцевий нахил i до значень, близьких до полярного руху (≈ 80–90°)."}];
+
+    // =========================================================================
+    // 3. MINIMAL MATH UTILS FOR WEBGL (zero GC allocations during render)
+    // =========================================================================
+    function m4Identity(out) {
+      out[0]=1; out[1]=0; out[2]=0; out[3]=0;
+      out[4]=0; out[5]=1; out[6]=0; out[7]=0;
+      out[8]=0; out[9]=0; out[10]=1; out[11]=0;
+      out[12]=0; out[13]=0; out[14]=0; out[15]=1;
+      return out;
+    }
+
+    function m4Mul(out, a, b) {
+      const a00=a[0],a01=a[1],a02=a[2],a03=a[3],
+            a10=a[4],a11=a[5],a12=a[6],a13=a[7],
+            a20=a[8],a21=a[9],a22=a[10],a23=a[11],
+            a30=a[12],a31=a[13],a32=a[14],a33=a[15];
+      for (let i = 0; i < 4; i++) {
+        const b0 = b[i*4], b1 = b[i*4+1], b2 = b[i*4+2], b3 = b[i*4+3];
+        out[i*4]   = a00*b0 + a10*b1 + a20*b2 + a30*b3;
+        out[i*4+1] = a01*b0 + a11*b1 + a21*b2 + a31*b3;
+        out[i*4+2] = a02*b0 + a12*b1 + a22*b2 + a32*b3;
+        out[i*4+3] = a03*b0 + a13*b1 + a23*b2 + a33*b3;
+      }
+      return out;
+    }
+
+    function m4Perspective(out, fovRad, aspect, near, far) {
+      const f = 1 / Math.tan(fovRad / 2);
+      const nf = 1 / (near - far);
+      out.fill(0);
+      out[0] = f / aspect;
+      out[5] = f;
+      out[10] = (far + near) * nf;
+      out[11] = -1;
+      out[14] = 2 * far * near * nf;
+      return out;
+    }
+
+    function m4LookAt(out, eye, target, up) {
+      let zx = eye[0]-target[0], zy = eye[1]-target[1], zz = eye[2]-target[2];
+      let zlen = Math.hypot(zx, zy, zz) || 1;
+      zx/=zlen; zy/=zlen; zz/=zlen;
+      let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+      let xlen = Math.hypot(xx, xy, xz) || 1;
+      xx/=xlen; xy/=xlen; xz/=xlen;
+      const yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+      out[0]=xx; out[1]=yx; out[2]=zx; out[3]=0;
+      out[4]=xy; out[5]=yy; out[6]=zy; out[7]=0;
+      out[8]=xz; out[9]=yz; out[10]=zz; out[11]=0;
+      out[12]=-(xx*eye[0]+xy*eye[1]+xz*eye[2]);
+      out[13]=-(yx*eye[0]+yy*eye[1]+yz*eye[2]);
+      out[14]=-(zx*eye[0]+zy*eye[1]+zz*eye[2]);
+      out[15]=1;
+      return out;
+    }
+
+    function m4ComposeBasis(out, pos, rx, ry, rz, sx, sy, sz) {
+      out[0]=rx[0]*sx; out[1]=rx[1]*sx; out[2]=rx[2]*sx; out[3]=0;
+      out[4]=ry[0]*sy; out[5]=ry[1]*sy; out[6]=ry[2]*sy; out[7]=0;
+      out[8]=rz[0]*sz; out[9]=rz[1]*sz; out[10]=rz[2]*sz; out[11]=0;
+      out[12]=pos[0]; out[13]=pos[1]; out[14]=pos[2]; out[15]=1;
+      return out;
+    }
+
+    function m4FromPosRotYScale(out, x, y, z, rotY, sx, sy, sz) {
+      const c = Math.cos(rotY), s = Math.sin(rotY);
+      out[0]=c*sx;  out[1]=0;  out[2]=-s*sx; out[3]=0;
+      out[4]=0;     out[5]=sy; out[6]=0;     out[7]=0;
+      out[8]=s*sz;  out[9]=0;  out[10]=c*sz; out[11]=0;
+      out[12]=x;    out[13]=y; out[14]=z;    out[15]=1;
+      return out;
+    }
+
+    function vecNorm(v) {
+      const l = Math.hypot(v[0], v[1], v[2]) || 1;
+      return [v[0]/l, v[1]/l, v[2]/l];
+    }
+
+    function vecCross(a, b) {
+      return [
+        a[1]*b[2] - a[2]*b[1],
+        a[2]*b[0] - a[0]*b[2],
+        a[0]*b[1] - a[1]*b[0]
+      ];
+    }
+
+    function buildBasisFromDir(dir) {
+      const f = vecNorm(dir);
+      const refUp = Math.abs(f[1]) > 0.92 ? [1, 0, 0] : [0, 1, 0];
+      const r = vecNorm(vecCross(refUp, f));
+      const u = vecCross(f, r);
+      return { r, u, f };
+    }
+
+    function project3D(pt, vp, w, h) {
+      const x = pt[0], y = pt[1], z = pt[2];
+      const cx = vp[0]*x + vp[4]*y + vp[8]*z + vp[12];
+      const cy = vp[1]*x + vp[5]*y + vp[9]*z + vp[13];
+      const cw = vp[3]*x + vp[7]*y + vp[11]*z + vp[15];
+      if (cw <= 0.05) return null;
+      return {
+        x: (cx / cw * 0.5 + 0.5) * w,
+        y: (-cy / cw * 0.5 + 0.5) * h,
+        z: cw
+      };
+    }
+
+    // =========================================================================
+    // 4. PROCEDURAL JUPITER TEXTURE GENERATOR (512×256 canvas)
+    // =========================================================================
+    function createJupiterTextureCanvas() {
+      const W = 512, H = 256;
+      const c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const ctx = c.getContext("2d");
+
+      // Authentic Jupiter latitude color profile (south pole -> north pole)
+      const bands = [
+        [0.00, [118, 122, 134]],
+        [0.09, [148, 144, 142]],
+        [0.16, [186, 168, 144]],
+        [0.24, [154, 118, 92]],
+        [0.31, [224, 212, 190]],
+        [0.38, [172, 102, 72]],   // South Equatorial Belt
+        [0.45, [238, 224, 198]],  // Equatorial Zone
+        [0.52, [228, 206, 174]],
+        [0.58, [186, 114, 78]],   // North Equatorial Belt
+        [0.65, [226, 214, 196]],
+        [0.72, [168, 138, 112]],
+        [0.80, [202, 186, 164]],
+        [0.89, [152, 148, 146]],
+        [1.00, [112, 118, 132]]
+      ];
+
+      function sampleBand(v) {
+        for (let i = 0; i < bands.length - 1; i++) {
+          if (v >= bands[i][0] && v <= bands[i+1][0]) {
+            const t = (v - bands[i][0]) / (bands[i+1][0] - bands[i][0]);
+            const s = t * t * (3 - 2 * t);
+            return [
+              bands[i][1][0] + (bands[i+1][1][0] - bands[i][1][0]) * s,
+              bands[i][1][1] + (bands[i+1][1][1] - bands[i][1][1]) * s,
+              bands[i][1][2] + (bands[i+1][1][2] - bands[i][1][2]) * s
+            ];
+          }
+        }
+        return bands[bands.length-1][1];
+      }
+
+      const img = ctx.createImageData(W, H);
+      const data = img.data;
+      for (let y = 0; y < H; y++) {
+        const v = y / (H - 1);
+        for (let x = 0; x < W; x++) {
+          const u = x / W;
+          const ang = u * Math.PI * 2;
+          // Multi-frequency zonal turbulence
+          const turb =
+            Math.sin(ang * 3 + v * 28) * 0.008 +
+            Math.cos(ang * 7 - v * 46) * 0.005 +
+            Math.sin(ang * 13 + Math.cos(ang * 5) * 2 + v * 70) * 0.003;
+          const col = sampleBand(clamp(v + turb, 0, 1));
+          const fine = Math.sin(ang * 18 + v * 110) * 6 + Math.cos(ang * 9 - v * 85) * 5;
+          // Great Red Spot around (u=0.35, v=0.36)
+          let du = u - 0.35;
+          if (du > 0.5) du -= 1;
+          if (du < -0.5) du += 1;
+          const dv = (v - 0.375) * 2.0;
+          const d = Math.hypot(du / 0.055, dv / 0.058);
+          let r = col[0] + fine, g = col[1] + fine * 0.8, b = col[2] + fine * 0.6;
+          if (d < 1.35) {
+            const blend = Math.max(0, 1 - Math.max(0, d - 0.15) / 1.2);
+            const swirl = Math.sin(d * 10 + Math.atan2(dv, du) * 2) * 14;
+            const grsR = 204 + swirl;
+            const grsG = 94 + swirl * 0.5;
+            const grsB = 64 + swirl * 0.4;
+            const s = blend * blend * (3 - 2 * blend);
+            r = r * (1 - s) + grsR * s;
+            g = g * (1 - s) + grsG * s;
+            b = b * (1 - s) + grsB * s;
+          }
+          const idx = (y * W + x) * 4;
+          data[idx] = clamp(r, 0, 255);
+          data[idx+1] = clamp(g, 0, 255);
+          data[idx+2] = clamp(b, 0, 255);
+          data[idx+3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return c;
+    }
+
+    // =========================================================================
+    // 5. GEOMETRY BUILDERS (Sphere, Cylinder, Cone, Lathe Dish, Disc, Ring)
+    // =========================================================================
+    function buildSphere(latSeg = 36, lonSeg = 54) {
+      const pos = [], nrm = [], uv = [], idx = [];
+      for (let i = 0; i <= latSeg; i++) {
+        const v = i / latSeg;
+        const theta = v * Math.PI;
+        const sinT = Math.sin(theta), cosT = Math.cos(theta);
+        for (let j = 0; j <= lonSeg; j++) {
+          const u = j / lonSeg;
+          const phi = u * Math.PI * 2;
+          const x = -Math.cos(phi) * sinT;
+          const y = cosT;
+          const z = Math.sin(phi) * sinT;
+          pos.push(x, y, z);
+          nrm.push(x, y, z);
+          uv.push(u, 1 - v);
+        }
+      }
+      for (let i = 0; i < latSeg; i++) {
+        for (let j = 0; j < lonSeg; j++) {
+          const a = i * (lonSeg + 1) + j;
+          const b = a + lonSeg + 1;
+          idx.push(a, b, a + 1, b, b + 1, a + 1);
+        }
+      }
+      return {
+        pos: new Float32Array(pos), nrm: new Float32Array(nrm),
+        uv: new Float32Array(uv), idx: new Uint16Array(idx)
+      };
+    }
+
+    function buildCylinder(radTop = 1, radBot = 1, len = 1, seg = 20) {
+      // Along +Z from 0 to len
+      const pos = [], nrm = [], idx = [];
+      for (let i = 0; i <= seg; i++) {
+        const a = (i / seg) * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        pos.push(ca * radBot, sa * radBot, 0);
+        nrm.push(ca, sa, 0);
+        pos.push(ca * radTop, sa * radTop, len);
+        nrm.push(ca, sa, 0);
+      }
+      for (let i = 0; i < seg; i++) {
+        const k = i * 2;
+        idx.push(k, k+1, k+2, k+1, k+3, k+2);
+      }
+      // End caps
+      const bCenter = pos.length / 3;
+      pos.push(0, 0, 0); nrm.push(0, 0, -1);
+      for (let i = 0; i <= seg; i++) {
+        const a = (i / seg) * Math.PI * 2;
+        pos.push(Math.cos(a)*radBot, Math.sin(a)*radBot, 0);
+        nrm.push(0, 0, -1);
+      }
+      for (let i = 0; i < seg; i++) idx.push(bCenter, bCenter+i+2, bCenter+i+1);
+
+      const tCenter = pos.length / 3;
+      pos.push(0, 0, len); nrm.push(0, 0, 1);
+      for (let i = 0; i <= seg; i++) {
+        const a = (i / seg) * Math.PI * 2;
+        pos.push(Math.cos(a)*radTop, Math.sin(a)*radTop, len);
+        nrm.push(0, 0, 1);
+      }
+      for (let i = 0; i < seg; i++) idx.push(tCenter, tCenter+i+1, tCenter+i+2);
+
+      return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint16Array(idx) };
+    }
+
+    function buildCone(radius = 1, len = 1, seg = 20) {
+      // Base at z=0, tip at z=len
+      const pos = [], nrm = [], idx = [];
+      const slope = radius / len;
+      for (let i = 0; i <= seg; i++) {
+        const a = (i / seg) * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const nl = Math.hypot(ca, sa, slope) || 1;
+        pos.push(ca * radius, sa * radius, 0);
+        nrm.push(ca/nl, sa/nl, slope/nl);
+        pos.push(0, 0, len);
+        nrm.push(ca/nl, sa/nl, slope/nl);
+      }
+      for (let i = 0; i < seg; i++) {
+        const k = i * 2;
+        idx.push(k, k+2, k+1);
+      }
+      const cIdx = pos.length / 3;
+      pos.push(0, 0, 0); nrm.push(0, 0, -1);
+      for (let i = 0; i <= seg; i++) {
+        const a = (i / seg) * Math.PI * 2;
+        pos.push(Math.cos(a)*radius, Math.sin(a)*radius, 0);
+        nrm.push(0, 0, -1);
+      }
+      for (let i = 0; i < seg; i++) idx.push(cIdx, cIdx+i+2, cIdx+i+1);
+      return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint16Array(idx) };
+    }
+
+    function buildParabolicDish(radius = 1, depth = 0.28, rings = 8, seg = 28) {
+      // Oriented facing +Z (axis along Z)
+      const pos = [], nrm = [], idx = [];
+      // Front concave + back convex via thickness
+      for (let side = 0; side < 2; side++) {
+        const offset = side === 0 ? 0 : -0.04;
+        const nSign = side === 0 ? 1 : -1;
+        const baseV = pos.length / 3;
+        for (let r = 0; r <= rings; r++) {
+          const t = r / rings;
+          const rad = t * radius;
+          const z = depth * t * t + offset;
+          for (let j = 0; j <= seg; j++) {
+            const a = (j / seg) * Math.PI * 2;
+            const ca = Math.cos(a), sa = Math.sin(a);
+            pos.push(ca * rad, sa * rad, z);
+            const dzdr = (2 * depth * t) / radius;
+            const nl = Math.hypot(dzdr, 1);
+            nrm.push((-ca * dzdr / nl) * nSign, (-sa * dzdr / nl) * nSign, (1 / nl) * nSign);
+          }
+        }
+        for (let r = 0; r < rings; r++) {
+          for (let j = 0; j < seg; j++) {
+            const a = baseV + r * (seg + 1) + j;
+            const b = a + seg + 1;
+            if (side === 0) idx.push(a, a+1, b, b, a+1, b+1);
+            else idx.push(a, b, a+1, b, b+1, a+1);
+          }
+        }
+      }
+      return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint16Array(idx) };
+    }
+
+    function buildTubeFromPoints(pts, radius, seg = 8) {
+      const pos = [], nrm = [], idx = [];
+      const n = pts.length;
+      if (n < 2) return null;
+      for (let i = 0; i < n; i++) {
+        const p = pts[i];
+        const prev = pts[Math.max(0, i - 1)];
+        const next = pts[Math.min(n - 1, i + 1)];
+        const tang = vecNorm([next[0]-prev[0], next[1]-prev[1], next[2]-prev[2]]);
+        const basis = buildBasisFromDir(tang);
+        for (let j = 0; j <= seg; j++) {
+          const a = (j / seg) * Math.PI * 2;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          const nx = basis.r[0]*ca + basis.u[0]*sa;
+          const ny = basis.r[1]*ca + basis.u[1]*sa;
+          const nz = basis.r[2]*ca + basis.u[2]*sa;
+          pos.push(p[0]+nx*radius, p[1]+ny*radius, p[2]+nz*radius);
+          nrm.push(nx, ny, nz);
+        }
+      }
+      for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < seg; j++) {
+          const a = i * (seg + 1) + j;
+          const b = a + seg + 1;
+          idx.push(a, a+1, b, b, a+1, b+1);
+        }
+      }
+      return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint16Array(idx) };
+    }
+
+    function buildFlatDisc(radius = 1, seg = 64) {
+      const pos = [0, 0, 0], nrm = [0, 1, 0], idx = [];
+      for (let i = 0; i <= seg; i++) {
+        const a = (i / seg) * Math.PI * 2;
+        pos.push(Math.cos(a) * radius, 0, Math.sin(a) * radius);
+        nrm.push(0, 1, 0);
+      }
+      for (let i = 1; i <= seg; i++) idx.push(0, i+1, i);
+      return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint16Array(idx) };
+    }
+
+    function buildRingLine(radius, seg = 64, plane = "xz") {
+      const pos = [];
+      for (let i = 0; i <= seg; i++) {
+        const a = (i / seg) * Math.PI * 2;
+        const c = Math.cos(a) * radius, s = Math.sin(a) * radius;
+        if (plane === "xz") pos.push(c, 0, s);
+        else if (plane === "xy") pos.push(c, s, 0);
+      }
+      return new Float32Array(pos);
+    }
+
+    // =========================================================================
+    // 6. WEBGL 3D ENGINE (self-contained shaders, Jupiter, Spacecraft, Vectors)
+    // =========================================================================
+    const glCanvas = document.getElementById("glCanvas");
+    const fallback2dCanvas = document.getElementById("fallback2dCanvas");
+    const overlaySvg = document.getElementById("overlaySvg");
+    const calloutsLayer = document.getElementById("calloutsLayer");
+    const viewportWrap = document.getElementById("viewportWrap");
+
+    let gl = null;
+    let useWebGL = false;
+    let progLit = null, progPlanet = null, progAtmo = null, progFlat = null, progStar = null;
+    let meshSphere, meshCyl, meshCone, meshDish, meshDisc, meshHex, bufStars;
+    let texJupiter = null;
+    let dynPosBuf = null, dynNrmBuf = null, dynIdxBuf = null, dynLineBuf = null;
+    const starCount = 620;
+
+    // Reusable matrix scratchpads (zero GC in loop)
+    const _proj = new Float32Array(16);
+    const _view = new Float32Array(16);
+    const _vp   = new Float32Array(16);
+    const _model = new Float32Array(16);
+    const _mvp   = new Float32Array(16);
+
+    function compileShader(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        console.warn("Shader error:", gl.getShaderInfoLog(sh));
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    function makeProgram(vsSrc, fsSrc) {
+      const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+      const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) return null;
+      const p = gl.createProgram();
+      gl.attachShader(p, vs);
+      gl.attachShader(p, fs);
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+        console.warn("Link error:", gl.getProgramInfoLog(p));
+        return null;
+      }
+      return p;
+    }
+
+    function uploadMesh(g) {
+      const m = { count: g.idx.length };
+      m.pos = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.pos);
+      gl.bufferData(gl.ARRAY_BUFFER, g.pos, gl.STATIC_DRAW);
+      m.nrm = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.nrm);
+      gl.bufferData(gl.ARRAY_BUFFER, g.nrm, gl.STATIC_DRAW);
+      if (g.uv) {
+        m.uv = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.uv);
+        gl.bufferData(gl.ARRAY_BUFFER, g.uv, gl.STATIC_DRAW);
+      }
+      m.idx = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.idx);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.idx, gl.STATIC_DRAW);
+      return m;
+    }
+
+    function initWebGL() {
+      try {
+        const opts = { antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true };
+        gl = glCanvas.getContext("webgl2", opts) || glCanvas.getContext("webgl", opts) || glCanvas.getContext("experimental-webgl", opts);
+        if (!gl) return false;
+
+        // 1) Lit PBR-like shader (spacecraft, tubes, arrows)
+        progLit = makeProgram(`
+          attribute vec3 aPos;
+          attribute vec3 aNrm;
+          uniform mat4 uMVP;
+          uniform mat4 uModel;
+          varying vec3 vNrm;
+          varying vec3 vWPos;
+          void main() {
+            vec4 wp = uModel * vec4(aPos, 1.0);
+            vWPos = wp.xyz;
+            vNrm = mat3(uModel) * aNrm;
+            gl_Position = uMVP * vec4(aPos, 1.0);
+          }
+        `, `
+          precision mediump float;
+          varying vec3 vNrm;
+          varying vec3 vWPos;
+          uniform vec3 uColor;
+          uniform vec3 uLightDir;
+          uniform vec3 uCamPos;
+          uniform float uMetal;
+          uniform float uEmissive;
+          uniform float uAlpha;
+          void main() {
+            vec3 N = normalize(vNrm);
+            vec3 L = normalize(uLightDir);
+            vec3 V = normalize(uCamPos - vWPos);
+            vec3 H = normalize(L + V);
+            float diff = max(dot(N, L), 0.0);
+            float rim = pow(1.0 - max(dot(N, V), 0.0), 2.8);
+            float specPow = mix(18.0, 56.0, uMetal);
+            float spec = pow(max(dot(N, H), 0.0), specPow) * mix(0.22, 0.9, uMetal);
+            vec3 amb = uColor * 0.34;
+            vec3 sun = uColor * diff * 0.85 + vec3(1.0, 0.96, 0.88) * spec;
+            vec3 back = vec3(0.45, 0.65, 1.0) * rim * 0.28;
+            vec3 col = amb + sun + back + uColor * uEmissive;
+            gl_FragColor = vec4(col, uAlpha);
+          }
+        `);
+
+        // 2) Textured Jupiter shader
+        progPlanet = makeProgram(`
+          attribute vec3 aPos;
+          attribute vec3 aNrm;
+          attribute vec2 aUV;
+          uniform mat4 uMVP;
+          uniform mat4 uModel;
+          varying vec2 vUV;
+          varying vec3 vNrm;
+          varying vec3 vWPos;
+          void main() {
+            vec4 wp = uModel * vec4(aPos, 1.0);
+            vWPos = wp.xyz;
+            vNrm = mat3(uModel) * aNrm;
+            vUV = aUV;
+            gl_Position = uMVP * vec4(aPos, 1.0);
+          }
+        `, `
+          precision mediump float;
+          varying vec2 vUV;
+          varying vec3 vNrm;
+          varying vec3 vWPos;
+          uniform sampler2D uTex;
+          uniform vec3 uLightDir;
+          uniform vec3 uCamPos;
+          void main() {
+            vec3 N = normalize(vNrm);
+            vec3 L = normalize(uLightDir);
+            vec3 V = normalize(uCamPos - vWPos);
+            float ndl = dot(N, L);
+            float wrap = smoothstep(-0.22, 1.0, ndl);
+            float rim = pow(1.0 - max(dot(N, V), 0.0), 3.4);
+            vec3 tex = texture2D(uTex, vUV).rgb;
+            vec3 day = tex * (0.17 + 0.98 * wrap);
+            vec3 warm = vec3(1.0, 0.92, 0.78) * pow(max(ndl, 0.0), 3.0) * 0.11;
+            vec3 atmo = vec3(0.72, 0.80, 1.0) * rim * (0.16 + 0.42 * wrap);
+            gl_FragColor = vec4(day + warm + atmo, 1.0);
+          }
+        `);
+
+        // 3) Fresnel Atmosphere shell
+        progAtmo = makeProgram(`
+          attribute vec3 aPos;
+          attribute vec3 aNrm;
+          uniform mat4 uMVP;
+          uniform mat4 uModel;
+          varying vec3 vNrm;
+          varying vec3 vWPos;
+          void main() {
+            vec4 wp = uModel * vec4(aPos, 1.0);
+            vWPos = wp.xyz;
+            vNrm = mat3(uModel) * aNrm;
+            gl_Position = uMVP * vec4(aPos, 1.0);
+          }
+        `, `
+          precision mediump float;
+          varying vec3 vNrm;
+          varying vec3 vWPos;
+          uniform vec3 uColor;
+          uniform vec3 uCamPos;
+          uniform float uStrength;
+          void main() {
+            vec3 N = normalize(vNrm);
+            vec3 V = normalize(uCamPos - vWPos);
+            float fres = pow(1.0 - abs(dot(N, V)), 3.2);
+            gl_FragColor = vec4(uColor, fres * uStrength);
+          }
+        `);
+
+        // 4) Flat color shader (planes, grid lines, orbits)
+        progFlat = makeProgram(`
+          attribute vec3 aPos;
+          uniform mat4 uMVP;
+          void main() { gl_Position = uMVP * vec4(aPos, 1.0); }
+        `, `
+          precision mediump float;
+          uniform vec4 uColor;
+          void main() { gl_FragColor = uColor; }
+        `);
+
+        // 5) Stars shader
+        progStar = makeProgram(`
+          attribute vec3 aPos;
+          attribute float aSize;
+          attribute vec3 aCol;
+          uniform mat4 uVP;
+          uniform float uDPR;
+          varying vec3 vCol;
+          void main() {
+            vCol = aCol;
+            gl_Position = uVP * vec4(aPos, 1.0);
+            gl_PointSize = aSize * uDPR;
+          }
+        `, `
+          precision mediump float;
+          varying vec3 vCol;
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5));
+            float a = smoothstep(0.5, 0.08, d);
+            gl_FragColor = vec4(vCol, a * 0.92);
+          }
+        `);
+
+        if (!progLit || !progPlanet || !progAtmo || !progFlat || !progStar) return false;
+
+        meshSphere = uploadMesh(buildSphere(34, 52));
+        meshCyl = uploadMesh(buildCylinder(1, 1, 1, 18));
+        meshCone = uploadMesh(buildCone(1, 1, 18));
+        meshDish = uploadMesh(buildParabolicDish(1, 0.28, 7, 26));
+        meshDisc = uploadMesh(buildFlatDisc(1, 72));
+        meshHex = uploadMesh(buildCylinder(1, 1, 1, 8));
+
+        dynPosBuf = gl.createBuffer();
+        dynNrmBuf = gl.createBuffer();
+        dynIdxBuf = gl.createBuffer();
+        dynLineBuf = gl.createBuffer();
+
+        // Procedural Starfield
+        const sPos = new Float32Array(starCount * 3);
+        const sSize = new Float32Array(starCount);
+        const sCol = new Float32Array(starCount * 3);
+        let seed = 1337;
+        const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+        for (let i = 0; i < starCount; i++) {
+          const u = rnd(), v = rnd();
+          const th = 2 * Math.PI * u;
+          const ph = Math.acos(2 * v - 1);
+          const rad = 115 + rnd() * 65;
+          sPos[i*3]   = rad * Math.sin(ph) * Math.cos(th);
+          sPos[i*3+1] = rad * Math.cos(ph);
+          sPos[i*3+2] = rad * Math.sin(ph) * Math.sin(th);
+          sSize[i] = 1.1 + Math.pow(rnd(), 3.2) * 3.1;
+          const tint = rnd();
+          if (tint < 0.25) { sCol[i*3]=0.76; sCol[i*3+1]=0.86; sCol[i*3+2]=1.0; }
+          else if (tint > 0.8) { sCol[i*3]=1.0; sCol[i*3+1]=0.90; sCol[i*3+2]=0.74; }
+          else { const b = 0.72 + rnd()*0.28; sCol[i*3]=b; sCol[i*3+1]=b; sCol[i*3+2]=b*1.04; }
+        }
+        bufStars = {
+          pos: gl.createBuffer(), size: gl.createBuffer(), col: gl.createBuffer(), count: starCount
+        };
+        gl.bindBuffer(gl.ARRAY_BUFFER, bufStars.pos); gl.bufferData(gl.ARRAY_BUFFER, sPos, gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, bufStars.size); gl.bufferData(gl.ARRAY_BUFFER, sSize, gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, bufStars.col); gl.bufferData(gl.ARRAY_BUFFER, sCol, gl.STATIC_DRAW);
+
+        // Jupiter canvas texture
+        const jCanvas = createJupiterTextureCanvas();
+        texJupiter = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texJupiter);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, jCanvas);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.generateMipmap(gl.TEXTURE_2D);
+
+        gl.enable(gl.DEPTH_TEST);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        return true;
+      } catch (e) {
+        console.warn("WebGL fallback:", e);
+        return false;
+      }
+    }
+
+    function disableUnusedAttribs(keepLocations) {
+      const maxA = 4;
+      for (let i = 0; i < maxA; i++) {
+        if (keepLocations.indexOf(i) === -1) gl.disableVertexAttribArray(i);
+      }
+    }
+
+    function drawLitMesh(mesh, modelMat, color, lightDir, camPos, metal = 0.2, emissive = 0.0, alpha = 1.0) {
+      m4Mul(_mvp, _vp, modelMat);
+      gl.useProgram(progLit);
+      const aPos = gl.getAttribLocation(progLit, "aPos");
+      const aNrm = gl.getAttribLocation(progLit, "aNrm");
+      disableUnusedAttribs([aPos, aNrm]);
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.pos);
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.nrm);
+      gl.enableVertexAttribArray(aNrm);
+      gl.vertexAttribPointer(aNrm, 3, gl.FLOAT, false, 0, 0);
+      gl.uniformMatrix4fv(gl.getUniformLocation(progLit, "uMVP"), false, _mvp);
+      gl.uniformMatrix4fv(gl.getUniformLocation(progLit, "uModel"), false, modelMat);
+      gl.uniform3fv(gl.getUniformLocation(progLit, "uColor"), color);
+      gl.uniform3fv(gl.getUniformLocation(progLit, "uLightDir"), lightDir);
+      gl.uniform3fv(gl.getUniformLocation(progLit, "uCamPos"), camPos);
+      gl.uniform1f(gl.getUniformLocation(progLit, "uMetal"), metal);
+      gl.uniform1f(gl.getUniformLocation(progLit, "uEmissive"), emissive);
+      gl.uniform1f(gl.getUniformLocation(progLit, "uAlpha"), alpha);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idx);
+      gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    function drawDynamicTube(pts, radius, color, lightDir, camPos, emissive = 0.55, alpha = 1.0) {
+      const tube = buildTubeFromPoints(pts, radius, 8);
+      if (!tube) return;
+      gl.bindBuffer(gl.ARRAY_BUFFER, dynPosBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, tube.pos, gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, dynNrmBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, tube.nrm, gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, dynIdxBuf);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, tube.idx, gl.DYNAMIC_DRAW);
+      m4Identity(_model);
+      drawLitMesh({ pos: dynPosBuf, nrm: dynNrmBuf, idx: dynIdxBuf, count: tube.idx.length }, _model, color, lightDir, camPos, 0.1, emissive, alpha);
+    }
+
+    function drawLineStrip(flatArr, rgba, mode = gl.LINE_STRIP) {
+      gl.useProgram(progFlat);
+      const aPos = gl.getAttribLocation(progFlat, "aPos");
+      disableUnusedAttribs([aPos]);
+      gl.bindBuffer(gl.ARRAY_BUFFER, dynLineBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, flatArr, gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.uniformMatrix4fv(gl.getUniformLocation(progFlat, "uMVP"), false, _vp);
+      gl.uniform4fv(gl.getUniformLocation(progFlat, "uColor"), rgba);
+      gl.drawArrays(mode, 0, flatArr.length / 3);
+    }
+
+    function drawArrow3D(origin, dir, length, shaftR, color, lightDir, camPos) {
+      if (length < 0.08) return;
+      const b = buildBasisFromDir(dir);
+      const shaftLen = Math.max(0.05, length * 0.78);
+      const headLen = length - shaftLen;
+      m4ComposeBasis(_model, origin, b.r, b.u, b.f, shaftR, shaftR, shaftLen);
+      drawLitMesh(meshCyl, _model, color, lightDir, camPos, 0.1, 0.65, 1.0);
+      const tipBase = [
+        origin[0] + b.f[0] * shaftLen,
+        origin[1] + b.f[1] * shaftLen,
+        origin[2] + b.f[2] * shaftLen
+      ];
+      m4ComposeBasis(_model, tipBase, b.r, b.u, b.f, shaftR * 2.45, shaftR * 2.45, headLen);
+      drawLitMesh(meshCone, _model, color, lightDir, camPos, 0.1, 0.65, 1.0);
+    }
+
+    function drawSpacecraft(pos, velDir, scale, lightDir, camPos) {
+      // Composite 9-part Voyager/Ulysses-style spacecraft
+      const b = buildBasisFromDir(velDir);
+      const addPart = (mesh, localOff, sx, sy, sz, col, metal, emissive) => {
+        const wp = [
+          pos[0] + b.r[0]*localOff[0]*scale + b.u[0]*localOff[1]*scale + b.f[0]*localOff[2]*scale,
+          pos[1] + b.r[1]*localOff[0]*scale + b.u[1]*localOff[1]*scale + b.f[1]*localOff[2]*scale,
+          pos[2] + b.r[2]*localOff[0]*scale + b.u[2]*localOff[1]*scale + b.f[2]*localOff[2]*scale
+        ];
+        m4ComposeBasis(_model, wp, b.r, b.u, b.f, sx*scale, sy*scale, sz*scale);
+        drawLitMesh(mesh, _model, col, lightDir, camPos, metal, emissive, 1.0);
+      };
+
+      // 1. Gold MLI octagonal bus
+      addPart(meshHex, [0, 0, -0.35], 0.42, 0.42, 0.46, [0.92, 0.72, 0.24], 0.85, 0.12);
+      // 2. Dark metallic electronics collar
+      addPart(meshCyl, [0, 0, 0.08], 0.34, 0.40, 0.14, [0.22, 0.27, 0.36], 0.75, 0.05);
+      // 3. White ceramic high-gain parabolic dish antenna facing forward
+      addPart(meshDish, [0, 0, 0.20], 0.92, 0.92, 0.82, [0.94, 0.96, 0.99], 0.12, 0.18);
+      // 4. Antenna feed mast & subreflector
+      addPart(meshCyl, [0, 0, 0.22], 0.055, 0.055, 0.42, [0.68, 0.74, 0.82], 0.8, 0.1);
+      addPart(meshCone, [0, 0, 0.62], 0.14, 0.14, 0.12, [0.95, 0.78, 0.32], 0.8, 0.15);
+      // 5. Rear thruster nozzle + faint cyan halo marker
+      addPart(meshCone, [0, 0, -0.58], 0.16, 0.16, 0.22, [0.28, 0.32, 0.38], 0.7, 0.06);
+      // 6. RTG boom (along +R)
+      const rBasis = buildBasisFromDir(b.r);
+      const rStart = [pos[0]+b.r[0]*0.32*scale-b.f[0]*0.18*scale, pos[1]+b.r[1]*0.32*scale-b.f[1]*0.18*scale, pos[2]+b.r[2]*0.32*scale-b.f[2]*0.18*scale];
+      m4ComposeBasis(_model, rStart, rBasis.r, rBasis.u, rBasis.f, 0.05*scale, 0.05*scale, 0.92*scale);
+      drawLitMesh(meshCyl, _model, [0.72, 0.76, 0.82], lightDir, camPos, 0.8, 0.08, 1.0);
+      const rtgPos = [pos[0]+b.r[0]*1.15*scale-b.f[0]*0.18*scale, pos[1]+b.r[1]*1.15*scale-b.f[1]*0.18*scale, pos[2]+b.r[2]*1.15*scale-b.f[2]*0.18*scale];
+      m4ComposeBasis(_model, rtgPos, rBasis.r, rBasis.u, rBasis.f, 0.13*scale, 0.13*scale, 0.42*scale);
+      drawLitMesh(meshCyl, _model, [0.18, 0.21, 0.26], lightDir, camPos, 0.75, 0.12, 1.0);
+      // 7. Magnetometer boom (along -R)
+      const lStart = [pos[0]-b.r[0]*0.32*scale-b.f[0]*0.15*scale, pos[1]-b.r[1]*0.32*scale-b.f[1]*0.15*scale, pos[2]-b.r[2]*0.32*scale-b.f[2]*0.15*scale];
+      const lDir = [-b.r[0], -b.r[1], -b.r[2]];
+      const lBasis = buildBasisFromDir(lDir);
+      m4ComposeBasis(_model, lStart, lBasis.r, lBasis.u, lBasis.f, 0.032*scale, 0.032*scale, 1.45*scale);
+      drawLitMesh(meshCyl, _model, [0.80, 0.86, 0.94], lightDir, camPos, 0.65, 0.18, 1.0);
+      // 8. Sensor tip beacon
+      addPart(meshSphere, [-1.78, 0, -0.15], 0.09, 0.09, 0.09, [0.35, 0.85, 1.0], 0.2, 0.9);
+      // 9. Science scan platform (top)
+      addPart(meshHex, [0, 0.48, -0.25], 0.18, 0.18, 0.26, [0.24, 0.56, 0.92], 0.5, 0.3);
+    }
+
+    function drawJupiter(pos, radius, spinRad, lightDir, camPos) {
+      // Oblateness 0.935 (real Jupiter)
+      m4FromPosRotYScale(_model, pos[0], pos[1], pos[2], spinRad, radius, radius * 0.935, radius);
+      m4Mul(_mvp, _vp, _model);
+
+      gl.useProgram(progPlanet);
+      const aPos = gl.getAttribLocation(progPlanet, "aPos");
+      const aNrm = gl.getAttribLocation(progPlanet, "aNrm");
+      const aUV  = gl.getAttribLocation(progPlanet, "aUV");
+      disableUnusedAttribs([aPos, aNrm, aUV]);
+      gl.bindBuffer(gl.ARRAY_BUFFER, meshSphere.pos);
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, meshSphere.nrm);
+      gl.enableVertexAttribArray(aNrm);
+      gl.vertexAttribPointer(aNrm, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, meshSphere.uv);
+      gl.enableVertexAttribArray(aUV);
+      gl.vertexAttribPointer(aUV, 2, gl.FLOAT, false, 0, 0);
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texJupiter);
+      gl.uniform1i(gl.getUniformLocation(progPlanet, "uTex"), 0);
+      gl.uniformMatrix4fv(gl.getUniformLocation(progPlanet, "uMVP"), false, _mvp);
+      gl.uniformMatrix4fv(gl.getUniformLocation(progPlanet, "uModel"), false, _model);
+      gl.uniform3fv(gl.getUniformLocation(progPlanet, "uLightDir"), lightDir);
+      gl.uniform3fv(gl.getUniformLocation(progPlanet, "uCamPos"), camPos);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, meshSphere.idx);
+      gl.drawElements(gl.TRIANGLES, meshSphere.count, gl.UNSIGNED_SHORT, 0);
+
+      // Subtle atmospheric Fresnel glow
+      gl.depthMask(false);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      m4FromPosRotYScale(_model, pos[0], pos[1], pos[2], 0, radius * 1.075, radius * 1.075 * 0.935, radius * 1.075);
+      m4Mul(_mvp, _vp, _model);
+      gl.useProgram(progAtmo);
+      const ap = gl.getAttribLocation(progAtmo, "aPos");
+      const an = gl.getAttribLocation(progAtmo, "aNrm");
+      disableUnusedAttribs([ap, an]);
+      gl.bindBuffer(gl.ARRAY_BUFFER, meshSphere.pos);
+      gl.enableVertexAttribArray(ap);
+      gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, meshSphere.nrm);
+      gl.enableVertexAttribArray(an);
+      gl.vertexAttribPointer(an, 3, gl.FLOAT, false, 0, 0);
+      gl.uniformMatrix4fv(gl.getUniformLocation(progAtmo, "uMVP"), false, _mvp);
+      gl.uniformMatrix4fv(gl.getUniformLocation(progAtmo, "uModel"), false, _model);
+      gl.uniform3fv(gl.getUniformLocation(progAtmo, "uColor"), [0.88, 0.78, 0.62]);
+      gl.uniform3fv(gl.getUniformLocation(progAtmo, "uCamPos"), camPos);
+      gl.uniform1f(gl.getUniformLocation(progAtmo, "uStrength"), 0.55);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, meshSphere.idx);
+      gl.drawElements(gl.TRIANGLES, meshSphere.count, gl.UNSIGNED_SHORT, 0);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(true);
+    }
+
+    function drawPolarGrid(radius, ringCount, color) {
+      for (let k = 1; k <= ringCount; k++) {
+        const r = (radius * k) / ringCount;
+        drawLineStrip(buildRingLine(r, 64, "xz"), color, gl.LINE_STRIP);
+      }
+      const axes = new Float32Array(12 * 6);
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        axes[i*6] = 0; axes[i*6+1] = 0; axes[i*6+2] = 0;
+        axes[i*6+3] = Math.cos(a) * radius; axes[i*6+4] = 0; axes[i*6+5] = Math.sin(a) * radius;
+      }
+      drawLineStrip(axes, [color[0], color[1], color[2], color[3] * 0.7], gl.LINES);
+    }
+
+    function sampleArcPoints(center, v1, v2, radius, steps = 32) {
+      const u1 = vecNorm(v1);
+      const u2 = vecNorm(v2);
+      const dot = clamp(u1[0]*u2[0] + u1[1]*u2[1] + u1[2]*u2[2], -1, 1);
+      const ang = Math.acos(dot);
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        let p;
+        if (ang < 0.001) {
+          p = u1;
+        } else {
+          const s1 = Math.sin((1 - t) * ang) / Math.sin(ang);
+          const s2 = Math.sin(t * ang) / Math.sin(ang);
+          p = [u1[0]*s1 + u2[0]*s2, u1[1]*s1 + u2[1]*s2, u1[2]*s1 + u2[2]*s2];
+        }
+        pts.push([center[0] + p[0]*radius, center[1] + p[1]*radius, center[2] + p[2]*radius]);
+      }
+      return pts;
+    }
+
+    function sampleArcXY(center, angEndRad, radius, steps = 28) {
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * angEndRad;
+        pts.push([center[0] + Math.cos(a) * radius, center[1] + Math.sin(a) * radius, center[2]]);
+      }
+      return pts;
+    }
+
+    // Build leader-line callouts in crisp SVG + HTML above viewport
+    function renderCallouts(items, vp, w, h) {
+      overlaySvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      if (!state.showLabels || state.viewMode === "scheme") {
+        overlaySvg.innerHTML = "";
+        calloutsLayer.innerHTML = "";
+        return;
+      }
+      const padX = 72, padY = 28;
+      const svgParts = [];
+      const htmlParts = [];
+      for (const it of items) {
+        const p = project3D(it.world, vp, w, h);
+        if (!p) continue;
+        if (p.x < 10 || p.x > w - 10 || p.y < 10 || p.y > h - 10) continue;
+        const lx = clamp(p.x + it.dx, padX, w - padX);
+        const ly = clamp(p.y + it.dy, padY, h - 42);
+        svgParts.push(`<line x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="${it.color}" stroke-width="1.6" stroke-opacity="0.9" />`);
+        svgParts.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="${it.color}" />`);
+        htmlParts.push(`<div class="callout-label" style="left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px;color:${it.color};border:1px solid ${it.border || 'rgba(255,255,255,0.22)'}">${it.text}</div>`);
+      }
+      overlaySvg.innerHTML = svgParts.join("");
+      calloutsLayer.innerHTML = htmlParts.join("");
+    }
+
+    // Non-clearing Canvas 2D label overlay for fallback renderer (NEVER calls clearRect!)
+    function drawOverlaySceneLabels(ctx, items, vp, w, h) {
+      if (!state.showLabels) return;
+      ctx.save();
+      const padX = 74, padY = 28;
+      ctx.font = "700 13.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.textBaseline = "middle";
+      for (const it of items) {
+        const p = project3D(it.world, vp, w, h);
+        if (!p) continue;
+        if (p.x < 10 || p.x > w - 10 || p.y < 10 || p.y > h - 10) continue;
+        const lx = clamp(p.x + it.dx, padX, w - padX);
+        const ly = clamp(p.y + it.dy, padY, h - 42);
+        ctx.strokeStyle = it.color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(lx, ly);
+        ctx.stroke();
+        ctx.fillStyle = it.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        const tw = ctx.measureText(it.text).width + 12;
+        const th = 22;
+        ctx.fillStyle = "rgba(5, 10, 22, 0.80)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+        ctx.lineWidth = 1;
+        ctx.fillRect(lx - tw / 2, ly - th / 2, tw, th);
+        ctx.strokeRect(lx - tw / 2, ly - th / 2, tw, th);
+        ctx.fillStyle = it.color;
+        ctx.textAlign = "center";
+        ctx.fillText(it.text, lx, ly);
+      }
+      ctx.restore();
+    }
+
+    let spinAngle = 0.6;
+
+    function renderWebGLScene(st) {
+      const rect = viewportWrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.max(2, Math.round(rect.width * dpr));
+      const ch = Math.max(2, Math.round(rect.height * dpr));
+      if (glCanvas.width !== cw || glCanvas.height !== ch) {
+        glCanvas.width = cw;
+        glCanvas.height = ch;
+      }
+      const w = rect.width || 720, h = rect.height || 405;
+      gl.viewport(0, 0, cw, ch);
+      gl.clearColor(0.024, 0.042, 0.088, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      // Camera spherical position around target
+      const yaw = state.cam.yaw * DEG;
+      const pitch = clamp(state.cam.pitch, -82, 86) * DEG;
+      const dist = state.cam.dist;
+      const target = st.tab === 1 && st.frameHelio ? [st.planetPos[0] * 0.42, 0, st.pos[2] * 0.18] : [0, 0, 0];
+      const camPos = [
+        target[0] + dist * Math.cos(pitch) * Math.sin(yaw),
+        target[1] + dist * Math.sin(pitch),
+        target[2] + dist * Math.cos(pitch) * Math.cos(yaw)
+      ];
+      m4Perspective(_proj, 40 * DEG, cw / ch, 0.2, 400);
+      m4LookAt(_view, camPos, target, [0, 1, 0]);
+      m4Mul(_vp, _proj, _view);
+
+      // Sunlight direction: in Demo 2 & 3 Sun is along -Z
+      const lightDir = st.tab === 0 ? [0.68, 0.46, 0.56] : [0.22, 0.34, -0.92];
+
+      // 1. Stars (disable depth write)
+      gl.depthMask(false);
+      gl.useProgram(progStar);
+      gl.uniformMatrix4fv(gl.getUniformLocation(progStar, "uVP"), false, _vp);
+      gl.uniform1f(gl.getUniformLocation(progStar, "uDPR"), dpr);
+      const sp = gl.getAttribLocation(progStar, "aPos");
+      const ss = gl.getAttribLocation(progStar, "aSize");
+      const sc = gl.getAttribLocation(progStar, "aCol");
+      disableUnusedAttribs([sp, ss, sc]);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufStars.pos); gl.enableVertexAttribArray(sp); gl.vertexAttribPointer(sp, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufStars.size); gl.enableVertexAttribArray(ss); gl.vertexAttribPointer(ss, 1, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufStars.col); gl.enableVertexAttribArray(sc); gl.vertexAttribPointer(sc, 3, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.POINTS, 0, bufStars.count);
+      gl.depthMask(true);
+
+      // 2. Ecliptic grid / subtle reference plane
+      if (st.tab === 0) {
+        drawPolarGrid(11, 5, [0.42, 0.58, 0.86, 0.16]);
+      } else if (st.tab === 1) {
+        // Jupiter orbital path along X
+        const orbPts = [];
+        for (let i = -30; i <= 30; i++) orbPts.push(i * 0.9, 0, 0);
+        drawLineStrip(new Float32Array(orbPts), [0.98, 0.78, 0.32, 0.48], gl.LINE_STRIP);
+        drawPolarGrid(12, 4, [0.38, 0.52, 0.82, 0.12]);
+      } else {
+        drawPolarGrid(9.5, 4, [0.95, 0.76, 0.36, 0.24]);
+      }
+
+      // 3. Distant glowing Sun beacon (Demo 2 & 3)
+      const callouts = [];
+      if (st.tab === 1 && st.frameHelio) {
+        const sunPos = [0, 0, -24];
+        m4FromPosRotYScale(_model, sunPos[0], sunPos[1], sunPos[2], 0, 1.8, 1.8, 1.8);
+        drawLitMesh(meshSphere, _model, [1.0, 0.82, 0.36], [0,0,1], camPos, 0.0, 1.4, 1.0);
+        gl.depthMask(false);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        m4FromPosRotYScale(_model, sunPos[0], sunPos[1], sunPos[2], 0, 3.2, 3.2, 3.2);
+        drawLitMesh(meshSphere, _model, [1.0, 0.62, 0.18], [0,0,1], camPos, 0.0, 1.0, 0.24);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(true);
+        callouts.push({ world: sunPos, dx: 0, dy: -28, text: "Напрям до Сонця", color: "#fcd34d" });
+      }
+
+      // 4. Jupiter (radius = 1.0 R_J -> exact geometric ratio with r_p!)
+      drawJupiter(st.planetPos, 1.0, spinAngle, lightDir, camPos);
+      callouts.push({ world: [st.planetPos[0], 0.92, st.planetPos[2]], dx: -68, dy: -40, text: "Юпітер", color: "#f6c98e" });
+
+      // 5. Full trajectory & flown highlight
+      const totalSteps = 100;
+      const flownPts = [], remainPts = [];
+      const uCur = st.u;
+      for (let i = 0; i <= totalSteps; i++) {
+        const ui = i / totalSteps;
+        const si = sampleOrbitStandard(st.hyp, ui);
+        let pt;
+        if (st.tab === 1 && st.frameHelio) {
+          const pX = (V_P * si.tSec) / R_J;
+          pt = [
+            pX + si.xRj * st.basis.u[0] + si.yRj * st.basis.w[0],
+            0,
+            si.xRj * st.basis.u[2] + si.yRj * st.basis.w[2]
+          ];
+        } else if (st.tab === 2) {
+          pt = [
+            si.xRj * st.basis.u[0] + si.yRj * st.basis.w[0],
+            si.xRj * st.basis.u[1] + si.yRj * st.basis.w[1],
+            si.xRj * st.basis.u[2] + si.yRj * st.basis.w[2]
+          ];
+        } else {
+          pt = [
+            si.xRj * st.basis.u[0] + si.yRj * st.basis.w[0],
+            0,
+            si.xRj * st.basis.u[2] + si.yRj * st.basis.w[2]
+          ];
+        }
+        if (ui <= uCur) flownPts.push(pt);
+        if (ui >= uCur) remainPts.push(pt);
+      }
+      if (flownPts.length >= 2) {
+        drawDynamicTube(flownPts, 0.085, [0.22, 0.74, 0.98], lightDir, camPos, 0.72, 0.96);
+      }
+      if (remainPts.length >= 2) {
+        drawDynamicTube(remainPts, 0.055, [0.58, 0.74, 0.98], lightDir, camPos, 0.45, 0.55);
+      }
+
+      // 6. Demo-specific scientific visuals
+      if (st.tab === 0) {
+        // Periapsis point & line
+        const peri = [st.p.rp * st.basis.u[0], 0, st.p.rp * st.basis.u[2]];
+        drawLineStrip(new Float32Array([0, 0, 0, peri[0], peri[1], peri[2]]), [0.98, 0.75, 0.25, 0.9], gl.LINES);
+        m4FromPosRotYScale(_model, peri[0], peri[1], peri[2], 0, 0.16, 0.16, 0.16);
+        drawLitMesh(meshSphere, _model, [0.98, 0.78, 0.26], lightDir, camPos, 0.1, 0.85, 1.0);
+        callouts.push({ world: peri, dx: 48, dy: 28, text: `Перицентр rₚ = ${fmt(st.p.rp,1)} Rⱼ`, color: "#fcd34d" });
+
+        // Incoming & outgoing asymptote direction rays from origin
+        const asymLen = 7.5;
+        const inLine = new Float32Array([-st.vInDir[0]*asymLen, 0, -st.vInDir[2]*asymLen, st.vInDir[0]*asymLen*0.75, 0, st.vInDir[2]*asymLen*0.75]);
+        const outLine = new Float32Array([0, 0, 0, st.vOutDir[0]*asymLen, 0, st.vOutDir[2]*asymLen]);
+        drawLineStrip(inLine, [0.62, 0.86, 1.0, 0.48], gl.LINES);
+        drawLineStrip(outLine, [0.32, 0.92, 0.72, 0.72], gl.LINES);
+        const arcPts = sampleArcPoints([0, 0, 0], st.vInDir, st.vOutDir, 4.0, 28);
+        drawDynamicTube(arcPts, 0.04, [0.22, 0.92, 0.68], lightDir, camPos, 0.8, 0.95);
+        const midArc = arcPts[Math.floor(arcPts.length / 2)];
+        callouts.push({ world: midArc, dx: 44, dy: -22, text: `δ = ${fmt(st.hyp.deltaDeg,1)}°`, color: "#5eead4" });
+
+        // Gravity & Velocity vectors on spacecraft
+        const rLen = Math.hypot(st.pos[0], st.pos[2]) || 1;
+        const gDir = [-st.pos[0]/rLen, 0, -st.pos[2]/rLen];
+        const gLen = clamp(4.8 / (st.s.rRj * st.s.rRj) * 2.2, 0.7, 3.0);
+        drawArrow3D(st.pos, gDir, gLen, 0.055, [0.98, 0.52, 0.24], lightDir, camPos);
+        const vScale = clamp(st.s.vMag * 0.082, 1.1, 3.2);
+        drawArrow3D(st.pos, st.velP, vScale, 0.06, [0.22, 0.78, 1.0], lightDir, camPos);
+        const vTip = [st.pos[0] + vecNorm(st.velP)[0]*vScale, 0, st.pos[2] + vecNorm(st.velP)[2]*vScale];
+        callouts.push({ world: vTip, dx: 34, dy: -24, text: `v = ${fmt(st.s.vMag,1)} км/с`, color: "#7dd3fc" });
+        const gTip = [st.pos[0] + gDir[0]*gLen, 0, st.pos[2] + gDir[2]*gLen];
+        callouts.push({ world: gTip, dx: -30, dy: 26, text: "Тяжіння Fg", color: "#fdba74" });
+      } else if (st.tab === 1) {
+        // Jupiter orbital velocity vector v_p
+        drawArrow3D(st.planetPos, [1, 0, 0], 3.1, 0.075, [0.98, 0.78, 0.24], lightDir, camPos);
+        callouts.push({ world: [st.planetPos[0]+3.1, 0, st.planetPos[2]], dx: 30, dy: -26, text: `vₚ = ${fmt(V_P,2)} км/с`, color: "#fcd34d" });
+
+        // Spacecraft velocity vectors
+        const vpScale = clamp(st.s.vMag * 0.075, 1.0, 2.8);
+        drawArrow3D(st.pos, st.velP, vpScale, 0.055, [0.22, 0.88, 0.62], lightDir, camPos);
+        const vhScale = clamp(st.vCurH * 0.075, 1.0, 3.2);
+        drawArrow3D(st.pos, st.velH, vhScale, 0.068, [0.24, 0.74, 1.0], lightDir, camPos);
+        const hDir = vecNorm(st.velH);
+        callouts.push({
+          world: [st.pos[0]+hDir[0]*vhScale, 0, st.pos[2]+hDir[2]*vhScale],
+          dx: 48, dy: -20,
+          text: st.frameHelio ? `V = ${fmt(st.vCurH,1)} км/с` : `v′ = ${fmt(st.s.vMag,1)} км/с`,
+          color: st.frameHelio ? "#7dd3fc" : "#6ee7b7"
+        });
+      } else {
+        // Demo 3: Polar axis pin + B-plane ring + Tilted outgoing plane
+        drawLineStrip(new Float32Array([0, -3.2, 0, 0, 3.2, 0]), [0.92, 0.94, 0.98, 0.52], gl.LINES);
+        // B-plane reference circle perpendicular to Z
+        drawLineStrip(buildRingLine(st.p.rp, 48, "xy"), [0.98, 0.72, 0.30, 0.55], gl.LINE_STRIP);
+
+        // Velocity vector
+        const vhScale = clamp(st.vOutHMag * 0.09, 1.4, 3.3);
+        const vhDir = vecNorm(st.velH);
+        drawArrow3D(st.pos, vhDir, vhScale, 0.062, [0.24, 0.78, 1.0], lightDir, camPos);
+        callouts.push({ world: [0, 3.0, 0], dx: 24, dy: -16, text: "Північний полюс", color: "#e2e8f0" });
+        callouts.push({ world: [0, -3.0, 0], dx: 34, dy: 18, text: "Південний полюс", color: "#e2e8f0" });
+        callouts.push({ world: [6.8, 0, 2.2], dx: 0, dy: 20, text: "Площина екліптики", color: "#fcd34d" });
+
+        // Translucent ecliptic & outgoing tilted orbital plane discs (depthMask false)
+        gl.depthMask(false);
+        m4FromPosRotYScale(_model, 0, 0, 0, 0, 8.2, 1, 8.2);
+        drawLitMesh(meshDisc, _model, [0.95, 0.74, 0.28], lightDir, camPos, 0, 0.5, 0.09);
+
+        // Outgoing orbital plane basis: x-axis along V_outH projected/normalized, normal = outNormal
+        const n = st.outNormal;
+        const p1 = vecNorm(st.vOutH);
+        const p3 = vecNorm(vecCross(p1, n));
+        m4ComposeBasis(_model, [0, 0, 0], p1, n, p3, 8.0, 1.0, 8.0);
+        drawLitMesh(meshDisc, _model, [0.18, 0.72, 0.98], lightDir, camPos, 0, 0.65, 0.16);
+        gl.depthMask(true);
+
+        // Inclination angle arc in XY plane between (1,0,0) and (Vx, Vy, 0) (safe for 0°..180°!)
+        const angEnd = Math.atan2(st.vOutH[1], st.vOutH[0]);
+        if (Math.abs(angEnd) > 0.03) {
+          const iArc = sampleArcXY([0, 0, 0], angEnd, 4.4, 28);
+          const arcCol = st.orbitType === "retro" ? [0.98, 0.45, 0.42] : st.orbitType === "polar" ? [0.98, 0.80, 0.28] : [0.22, 0.92, 0.72];
+          drawDynamicTube(iArc, 0.055, arcCol, lightDir, camPos, 0.85, 0.98);
+          callouts.push({
+            world: iArc[Math.floor(iArc.length / 2)],
+            dx: 42, dy: -16,
+            text: `i = ${fmt(st.incDeg,1)}° (${st.orbitTypeLabel.toLowerCase()})`,
+            color: st.orbitType === "retro" ? "#fca5a5" : st.orbitType === "polar" ? "#fde68a" : "#5eead4"
+          });
+        }
+        callouts.push({ world: [st.pos[0]+vhDir[0]*vhScale, st.pos[1]+vhDir[1]*vhScale, st.pos[2]+vhDir[2]*vhScale], dx: 48, dy: -22, text: "Космічний апарат", color: "#7dd3fc" });
+      }
+
+      // 7. Spacecraft composite 3D model
+      const scDir = st.tab === 1 && st.frameHelio ? st.velH : st.velP;
+      drawSpacecraft(st.pos, scDir, 0.56, lightDir, camPos);
+      if (st.tab !== 2) {
+        callouts.push({ world: st.pos, dx: -56, dy: -32, text: "Апарат", color: "#e8f2ff" });
+      }
+
+      renderCallouts(callouts, _vp, w, h);
+    }
+
+    // =========================================================================
+    // 7. 2D SCHEMATIC / FALLBACK CANVAS RENDERER (crisp scientific vector view)
+    // =========================================================================
+    function drawArrow2D(ctx, x1, y1, x2, y2, color, width = 2.8, label = "", lxOff = 0, lyOff = -10) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+      const ang = Math.atan2(dy, dx);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      const head = Math.min(13, len * 0.45);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+      ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+      ctx.closePath();
+      ctx.fill();
+      if (label) {
+        ctx.font = "700 13px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = color;
+        ctx.fillText(label, x2 + lxOff, y2 + lyOff);
+      }
+      ctx.restore();
+    }
+
+    function renderScheme2D(st) {
+      const rect = viewportWrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(2, Math.round(rect.width));
+      const h = Math.max(2, Math.round(rect.height));
+      if (fallback2dCanvas.width !== Math.round(w * dpr) || fallback2dCanvas.height !== Math.round(h * dpr)) {
+        fallback2dCanvas.width = Math.round(w * dpr);
+        fallback2dCanvas.height = Math.round(h * dpr);
+      }
+      const ctx = fallback2dCanvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Deep blueprint backdrop
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, w * 0.72);
+      bg.addColorStop(0, "#12213d");
+      bg.addColorStop(1, "#060d1c");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle engineering grid
+      ctx.strokeStyle = "rgba(148, 178, 224, 0.09)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      renderCallouts([], _vp, w, h);
+
+      if (st.tab === 0) {
+        const cx = w * 0.46, cy = h * 0.54;
+        const sc = Math.min(w, h) / 21;
+
+        // Trajectory
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const si = sampleOrbitStandard(st.hyp, i / 120);
+          const x = cx + (si.xRj * st.basis.u[0] + si.yRj * st.basis.w[0]) * sc;
+          const y = cy + (si.xRj * st.basis.u[2] + si.yRj * st.basis.w[2]) * sc;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = "rgba(130, 182, 255, 0.52)";
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        // Asymptotes
+        ctx.save();
+        ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = "rgba(255,255,255,0.34)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - st.vInDir[0]*sc*9, cy - st.vInDir[2]*sc*9);
+        ctx.lineTo(cx + st.vInDir[0]*sc*7.5, cy + st.vInDir[2]*sc*7.5);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.65)";
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + st.vOutDir[0]*sc*8.5, cy + st.vOutDir[2]*sc*8.5);
+        ctx.stroke();
+        ctx.restore();
+
+        // Deflection arc delta
+        const a1 = Math.atan2(st.vInDir[2], st.vInDir[0]);
+        const a2 = Math.atan2(st.vOutDir[2], st.vOutDir[0]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, sc * 3.8, Math.min(a1, a2), Math.max(a1, a2));
+        ctx.strokeStyle = "#34d399";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.fillStyle = "#6ee7b7";
+        ctx.font = "800 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText(`δ = ${fmt(st.hyp.deltaDeg,1)}°`, cx + sc * 4.2, cy + (st.p.dir >= 0 ? sc * 1.8 : -sc * 1.4));
+
+        // Periapsis line
+        const px = cx + st.p.rp * st.basis.u[0] * sc;
+        const py = cy + st.p.rp * st.basis.u[2] * sc;
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "700 12.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText(`rₚ = ${fmt(st.p.rp,1)} Rⱼ`, (cx+px)/2 + 12, (cy+py)/2 + 16);
+
+        // Jupiter
+        const jGrad = ctx.createRadialGradient(cx - sc*0.35, cy - sc*0.3, sc*0.1, cx, cy, sc);
+        jGrad.addColorStop(0, "#f2d6ae"); jGrad.addColorStop(0.55, "#c98558"); jGrad.addColorStop(1, "#4a2c1c");
+        ctx.fillStyle = jGrad;
+        ctx.beginPath(); ctx.arc(cx, cy, sc, 0, Math.PI * 2); ctx.fill();
+
+        // Spacecraft + vectors
+        const sx = cx + st.pos[0] * sc;
+        const sy = cy + st.pos[2] * sc;
+        const vNorm = vecNorm(st.velP);
+        drawArrow2D(ctx, sx, sy, sx + vNorm[0]*sc*3.1, sy + vNorm[2]*sc*3.1, "#38bdf8", 3, `v = ${fmt(st.s.vMag,1)} км/с`, 0, -10);
+        const rLen = Math.hypot(st.pos[0], st.pos[2]) || 1;
+        drawArrow2D(ctx, sx, sy, sx - (st.pos[0]/rLen)*sc*2.2, sy - (st.pos[2]/rLen)*sc*2.2, "#fb923c", 2.8, "Fg", 0, 14);
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.fill();
+
+        // Live speed curve v(t) inset
+        const gx = w - 210, gy = h - 108, gw = 192, gh = 68;
+        ctx.fillStyle = "rgba(8, 16, 32, 0.84)";
+        ctx.strokeStyle = "rgba(148, 178, 224, 0.3)";
+        ctx.lineWidth = 1;
+        ctx.fillRect(gx, gy, gw, gh);
+        ctx.strokeRect(gx, gy, gw, gh);
+        ctx.fillStyle = "#9ec5fe";
+        ctx.font = "700 11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText("Швидкість v(t) під час прольоту", gx + 8, gy + 14);
+        const vMin = st.p.vInf * 0.9, vMaxG = Math.max(st.hyp.vMax * 1.08, st.p.vInf + 5);
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const ui = i / 60;
+          const si = sampleOrbitStandard(st.hyp, ui);
+          const x = gx + 10 + ui * (gw - 20);
+          const y = gy + gh - 8 - ((si.vMag - vMin) / (vMaxG - vMin)) * (gh - 28);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.stroke();
+        const curX = gx + 10 + st.u * (gw - 20);
+        const curY = gy + gh - 8 - ((st.s.vMag - vMin) / (vMaxG - vMin)) * (gh - 28);
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath(); ctx.arc(curX, curY, 4, 0, Math.PI * 2); ctx.fill();
+        return;
+      }
+
+      if (st.tab === 1) {
+        // Left: vector triangle for V_in vs V_out
+        const midX = w * 0.52;
+        ctx.fillStyle = "#dceaff";
+        ctx.font = "800 14.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText("Векторне додавання: V = v′ + vₚ", 26, 36);
+
+        const ox1 = w * 0.10, oy1 = h * 0.38;
+        const vSc = Math.min(w, h) / 58;
+
+        // Entry triangle
+        ctx.fillStyle = "#9fb7de";
+        ctx.font = "700 12.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.fillText(`Вхід: Vвх = ${fmt(st.vInH,1)} км/с`, ox1, oy1 - 24);
+        drawArrow2D(ctx, ox1, oy1, ox1 + V_P*vSc, oy1, "#fbbf24", 3.2, `vₚ=${fmt(V_P,1)}`, 0, -10);
+        drawArrow2D(ctx, ox1 + V_P*vSc, oy1, ox1 + V_P*vSc, oy1 + st.p.vInf*vSc, "#34d399", 3.0, `v′вх=${fmt(st.p.vInf,1)}`, 40, 4);
+        drawArrow2D(ctx, ox1, oy1, ox1 + V_P*vSc, oy1 + st.p.vInf*vSc, "#38bdf8", 3.2, "Vвх", -18, 16);
+
+        // Exit triangle
+        const ox2 = midX + 20, oy2 = h * 0.38;
+        ctx.fillStyle = "#9fb7de";
+        ctx.fillText(`Вихід: Vвих = ${fmt(st.vOutH,1)} км/с (${fmtSigned(st.dVH,1)} км/с)`, ox2, oy2 - 24);
+        const vpOut = st.vOutVecP;
+        drawArrow2D(ctx, ox2, oy2, ox2 + V_P*vSc, oy2, "#fbbf24", 3.2, `vₚ=${fmt(V_P,1)}`, 0, -10);
+        drawArrow2D(ctx, ox2 + V_P*vSc, oy2, ox2 + (V_P + vpOut[0])*vSc, oy2 + vpOut[2]*vSc, "#34d399", 3.0, `v′вих=${fmt(st.p.vInf,1)}`, 0, vpOut[2] >= 0 ? 18 : -10);
+        drawArrow2D(ctx, ox2, oy2, ox2 + (V_P + vpOut[0])*vSc, oy2 + vpOut[2]*vSc, "#38bdf8", 3.4, "Vвих", 0, 22);
+
+        // Bottom: speed comparison bar chart
+        const outCol = st.maneuverType === "accel" ? "#22d3ee" : st.maneuverType === "decel" ? "#fb923c" : "#94a3b8";
+        const bars = [
+          { label: "v′ до планети (вхід)", val: st.p.vInf, col: "#34d399" },
+          { label: "v′ до планети (вихід)", val: st.p.vInf, col: "#10b981" },
+          { label: "V до Сонця (вхід)", val: st.vInH, col: "#60a5fa" },
+          { label: "V до Сонця (вихід)", val: st.vOutH, col: outCol }
+        ];
+        const bx0 = 26, by0 = h - 134, bwMax = Math.max(120, w - 285);
+        const maxV = Math.max(34, st.vInH * 1.12, st.vOutH * 1.12, st.p.vInf * 1.12);
+        bars.forEach((b, i) => {
+          const y = by0 + i * 24;
+          ctx.fillStyle = "#c8daee";
+          ctx.font = "600 12.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          ctx.fillText(b.label, bx0, y + 12);
+          ctx.fillStyle = "rgba(255,255,255,0.08)";
+          ctx.fillRect(bx0 + 170, y + 1, bwMax, 14);
+          const barW = Math.min(bwMax, (b.val / maxV) * bwMax);
+          ctx.fillStyle = b.col;
+          ctx.fillRect(bx0 + 170, y + 1, barW, 14);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 12.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+          ctx.fillText(`${fmt(b.val,1)} км/с`, bx0 + 178 + barW, y + 12);
+        });
+        return;
+      }
+
+      // Tab 2: B-plane target circle + Side inclination diagram
+      const rB = Math.min(w * 0.16, h * 0.28);
+      const bx = w * 0.27, by = h * 0.52;
+      ctx.fillStyle = "#dceaff";
+      ctx.font = "800 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Площина прицілювання (B-площина)", bx, 38);
+
+      // Ecliptic horizontal reference line
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.7)";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(bx - rB*1.45, by); ctx.lineTo(bx + rB*1.45, by); ctx.stroke();
+      ctx.fillStyle = "#fcd34d"; ctx.font = "600 11.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText("Екліптика", bx + rB*1.12, by - 8);
+
+      // Target circle
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.55)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(bx, by, rB, 0, Math.PI * 2); ctx.stroke();
+      // Jupiter
+      const jr = rB * 0.34;
+      const jg = ctx.createRadialGradient(bx - jr*0.3, by - jr*0.3, 2, bx, by, jr);
+      jg.addColorStop(0, "#f2d6ae"); jg.addColorStop(1, "#6b4028");
+      ctx.fillStyle = jg;
+      ctx.beginPath(); ctx.arc(bx, by, jr, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#cbd5e1"; ctx.fillText("N", bx, by - rB - 10);
+      ctx.fillText("S", bx, by + rB + 18);
+
+      // Aim point (-cos(phi), +sin(phi) down on screen for -Y south pole)
+      const phiR = st.phiDeg * DEG;
+      const ax = bx - Math.cos(phiR) * rB;
+      const ay = by + Math.sin(phiR) * rB;
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath(); ctx.arc(ax, ay, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(ax, ay); ctx.stroke();
+      ctx.fillStyle = "#7dd3fc"; ctx.font = "700 12.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText(`φ = ${fmt(st.phiDeg,0)}°`, ax, ay + (st.phiDeg >= 0 ? 22 : -14));
+
+      // Right: Side view of orbital plane inclination i
+      const sx = w * 0.62, sy = h * 0.56, len = Math.min(w * 0.28, h * 0.42);
+      ctx.fillStyle = "#dceaff"; ctx.font = "800 14px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText("Нахил нової орбіти (вигляд уздовж Z)", sx + len * 0.35, 38);
+      // Ecliptic plane line
+      drawArrow2D(ctx, sx, sy, sx + len, sy, "#fbbf24", 3, "Vₓ (екліптика)", -10, 20);
+      // Outgoing vector projection in XY
+      const vNormXY = Math.hypot(st.vOutH[0], st.vOutH[1]) || 1;
+      const tx = sx + (st.vOutH[0] / vNormXY) * len * 0.92;
+      const ty = sy - (st.vOutH[1] / vNormXY) * len * 0.92;
+      drawArrow2D(ctx, sx, sy, tx, ty, "#38bdf8", 3.4, `Vвих = ${fmt(st.vOutHMag,1)} км/с`, 0, st.vOutH[1] >= 0 ? -12 : 18);
+      // Angle arc & explicit regime label
+      const ang = -Math.atan2(st.vOutH[1], st.vOutH[0]);
+      ctx.strokeStyle = st.orbitType === "retro" ? "#f87171" : st.orbitType === "polar" ? "#fbbf24" : "#34d399";
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      if (ang <= 0) ctx.arc(sx, sy, len * 0.36, ang, 0);
+      else ctx.arc(sx, sy, len * 0.36, 0, ang);
+      ctx.stroke();
+      ctx.fillStyle = st.orbitType === "retro" ? "#fca5a5" : st.orbitType === "polar" ? "#fde68a" : "#6ee7b7";
+      ctx.font = "800 14.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText(`i = ${fmt(st.incDeg,1)}° (${st.orbitTypeLabel})`, sx + len * 0.42, sy + (st.vOutH[1] >= 0 ? -18 : 26));
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 12.5px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+      ctx.fillText(`i₀ = 0,0° · Δi = +${fmt(st.dIncDeg,1)}° · ${st.nodeDir}`, sx + len * 0.32, h - 42);
+      ctx.textAlign = "left";
+    }
+
+    // Complete 3D-projected Canvas 2D fallback scene (used automatically when WebGL is unavailable)
+    function renderFallbackScene2D(st) {
+      const rect = viewportWrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(2, Math.round(rect.width));
+      const h = Math.max(2, Math.round(rect.height));
+      if (fallback2dCanvas.width !== Math.round(w * dpr) || fallback2dCanvas.height !== Math.round(h * dpr)) {
+        fallback2dCanvas.width = Math.round(w * dpr);
+        fallback2dCanvas.height = Math.round(h * dpr);
+      }
+      const ctx = fallback2dCanvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Clear ONCE before drawing scene
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, w * 0.72);
+      bg.addColorStop(0, "#13203b");
+      bg.addColorStop(1, "#050914");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Deterministic starfield
+      let seed = 4242;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      for (let i = 0; i < 120; i++) {
+        ctx.fillStyle = `rgba(220,235,255,${(0.28 + rnd() * 0.65).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(rnd() * w, rnd() * h, 0.7 + rnd() * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const yaw = state.cam.yaw * DEG;
+      const pitch = clamp(state.cam.pitch, -82, 86) * DEG;
+      const dist = state.cam.dist;
+      const target = st.tab === 1 && st.frameHelio ? [st.planetPos[0] * 0.42, 0, st.pos[2] * 0.18] : [0, 0, 0];
+      const camPos = [
+        target[0] + dist * Math.cos(pitch) * Math.sin(yaw),
+        target[1] + dist * Math.sin(pitch),
+        target[2] + dist * Math.cos(pitch) * Math.cos(yaw)
+      ];
+      m4Perspective(_proj, 40 * DEG, w / h, 0.2, 400);
+      m4LookAt(_view, camPos, target, [0, 1, 0]);
+      m4Mul(_vp, _proj, _view);
+
+      // Grid rings
+      ctx.strokeStyle = "rgba(110, 152, 224, 0.22)";
+      ctx.lineWidth = 1;
+      for (let r = 2; r <= 10; r += 2) {
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= 48; i++) {
+          const a = (i / 48) * Math.PI * 2;
+          const p = project3D([Math.cos(a)*r, 0, Math.sin(a)*r], _vp, w, h);
+          if (!p) continue;
+          if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+
+      // Full trajectory curve
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= 90; i++) {
+        const ui = i / 90;
+        const si = sampleOrbitStandard(st.hyp, ui);
+        let pt;
+        if (st.tab === 1 && st.frameHelio) {
+          pt = [(V_P * si.tSec) / R_J + si.xRj * st.basis.u[0] + si.yRj * st.basis.w[0], 0, si.xRj * st.basis.u[2] + si.yRj * st.basis.w[2]];
+        } else if (st.tab === 2) {
+          pt = [si.xRj * st.basis.u[0] + si.yRj * st.basis.w[0], si.xRj * st.basis.u[1] + si.yRj * st.basis.w[1], si.xRj * st.basis.u[2] + si.yRj * st.basis.w[2]];
+        } else {
+          pt = [si.xRj * st.basis.u[0] + si.yRj * st.basis.w[0], 0, si.xRj * st.basis.u[2] + si.yRj * st.basis.w[2]];
+        }
+        const p = project3D(pt, _vp, w, h);
+        if (!p) continue;
+        if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      // Jupiter projected sphere
+      const jp = project3D(st.planetPos, _vp, w, h);
+      const jpEdge = project3D([st.planetPos[0] + 1.0, st.planetPos[1], st.planetPos[2]], _vp, w, h);
+      const jr = jp && jpEdge ? Math.max(12, Math.hypot(jpEdge.x - jp.x, jpEdge.y - jp.y)) : 24;
+      if (jp) {
+        const g = ctx.createRadialGradient(jp.x - jr*0.3, jp.y - jr*0.25, jr*0.1, jp.x, jp.y, jr);
+        g.addColorStop(0, "#f2d8b4"); g.addColorStop(0.5, "#c98556"); g.addColorStop(1, "#4a2a18");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(jp.x, jp.y, jr, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Spacecraft marker + velocity vector
+      const sp = project3D(st.pos, _vp, w, h);
+      const callouts = [{ world: st.planetPos, dx: -58, dy: -34, text: "Юпітер", color: "#f6c98e" }];
+      if (sp) {
+        const vVec = st.tab === 1 && st.frameHelio ? st.velH : st.velP;
+        const vd = vecNorm(vVec);
+        const vp2 = project3D([st.pos[0]+vd[0]*2.6, st.pos[1]+vd[1]*2.6, st.pos[2]+vd[2]*2.6], _vp, w, h);
+        if (vp2) drawArrow2D(ctx, sp.x, sp.y, vp2.x, vp2.y, "#38bdf8", 3);
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, 6.5, 0, Math.PI * 2); ctx.fill();
+        callouts.push({ world: st.pos, dx: 48, dy: -26, text: "Космічний апарат", color: "#7dd3fc" });
+      }
+
+      // Clear HTML SVG overlay and draw labels DIRECTLY onto Canvas without clearing scene!
+      overlaySvg.innerHTML = "";
+      calloutsLayer.innerHTML = "";
+      drawOverlaySceneLabels(ctx, callouts, _vp, w, h);
+    }
+
+    // =========================================================================
+    // 8. UI RENDERING: CONTROLS, PRESETS, METRICS, EXPLANATIONS, COMPARE A/B
+    // =========================================================================
+    const elLead = document.getElementById("leadQuestion");
+    const elPresets = document.getElementById("presetsRow");
+    const elMetrics = document.getElementById("metricsBox");
+    const elControls = document.getElementById("controlsContainer");
+    const elHow = document.getElementById("howItWorksText");
+    const elFormula = document.getElementById("formulaBox");
+    const elObserve = document.getElementById("observeText");
+    const elCue = document.getElementById("cueText");
+    const elProgressPct = document.getElementById("progressPct");
+    const elProgressSlider = document.getElementById("progressSlider");
+    const elPlay = document.getElementById("btnPlay");
+    const elFsPlay = document.getElementById("btnFsPlay");
+    const elZoomLabel = document.getElementById("zoomLabel");
+    const elTiltSlider = document.getElementById("tiltSlider");
+    const elTiltVal = document.getElementById("tiltVal");
+    const elCompareWrap = document.getElementById("compareWrap");
+    const elClearA = document.getElementById("btnClearA");
+    const elHint = document.getElementById("viewportHint");
+
+    function buildControlsUI() {
+      const t = state.tab;
+      const p = state.params[t];
+      if (t === 0) {
+        elControls.innerHTML = `
+          <div class="control-group">
+            <div class="control-head">
+              <label class="control-label" for="ctrlRp">Відстань прольоту rₚ</label>
+              <span id="valRp" class="control-value">${fmt(p.rp,1)} Rⱼ</span>
+            </div>
+            <input id="ctrlRp" type="range" min="1.5" max="12.0" step="0.1" value="${p.rp}" />
+            <div class="range-bounds"><span>1,5 Rⱼ</span><span>12,0 Rⱼ</span></div>
+          </div>
+          <div class="control-group">
+            <div class="control-head">
+              <label class="control-label" for="ctrlVinf">Початкова швидкість v∞</label>
+              <span id="valVinf" class="control-value">${fmt(p.vInf,1)} км/с</span>
+            </div>
+            <input id="ctrlVinf" type="range" min="4.0" max="25.0" step="0.5" value="${p.vInf}" />
+            <div class="range-bounds"><span>4,0 км/с</span><span>25,0 км/с</span></div>
+          </div>
+          <div class="control-group">
+            <div class="control-head">
+              <label class="control-label" for="ctrlDir">Сторона обльоту планети</label>
+            </div>
+            <select id="ctrlDir" class="styled-select">
+              <option value="1" ${p.dir === 1 ? "selected" : ""}>Праворуч (відхилення в один бік)</option>
+              <option value="-1" ${p.dir === -1 ? "selected" : ""}>Ліворуч (дзеркальний обліт)</option>
+            </select>
+          </div>
+        `;
+        document.getElementById("ctrlRp").addEventListener("input", (e) => {
+          state.params[0].rp = parseFloat(e.target.value);
+          document.getElementById("valRp").textContent = `${fmt(state.params[0].rp,1)} Rⱼ`;
+          updateAll(true);
+        });
+        document.getElementById("ctrlVinf").addEventListener("input", (e) => {
+          state.params[0].vInf = parseFloat(e.target.value);
+          document.getElementById("valVinf").textContent = `${fmt(state.params[0].vInf,1)} км/с`;
+          updateAll(true);
+        });
+        document.getElementById("ctrlDir").addEventListener("change", (e) => {
+          state.params[0].dir = parseInt(e.target.value, 10);
+          updateAll(true);
+        });
+      } else if (t === 1) {
+        elControls.innerHTML = `
+          <div class="control-group">
+            <div class="control-head"><label class="control-label" for="ctrlSide">Сторона прольоту</label></div>
+            <select id="ctrlSide" class="styled-select">
+              <option value="trailing" ${p.flybySide === "trailing" ? "selected" : ""}>За планетою (позаду за рухом)</option>
+              <option value="leading" ${p.flybySide === "leading" ? "selected" : ""}>Попереду планети (за рухом)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <div class="control-head"><label class="control-label" for="ctrlFrame">Система відліку</label></div>
+            <select id="ctrlFrame" class="styled-select">
+              <option value="helio" ${p.frame === "helio" ? "selected" : ""}>Відносно Сонця (геліоцентрична)</option>
+              <option value="planet" ${p.frame === "planet" ? "selected" : ""}>Відносно планети (планетоцентрична)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <div class="control-head">
+              <label class="control-label" for="ctrlRp">Відстань прольоту rₚ</label>
+              <span id="valRp" class="control-value">${fmt(p.rp,1)} Rⱼ</span>
+            </div>
+            <input id="ctrlRp" type="range" min="1.5" max="12.0" step="0.1" value="${p.rp}" />
+            <div class="range-bounds"><span>1,5 Rⱼ</span><span>12,0 Rⱼ</span></div>
+          </div>
+          <div class="control-group">
+            <div class="control-head">
+              <label class="control-label" for="ctrlVinf">Швидкість відносно планети v∞</label>
+              <span id="valVinf" class="control-value">${fmt(p.vInf,1)} км/с</span>
+            </div>
+            <input id="ctrlVinf" type="range" min="5.0" max="22.0" step="0.5" value="${p.vInf}" />
+            <div class="range-bounds"><span>5,0 км/с</span><span>22,0 км/с</span></div>
+          </div>
+        `;
+        document.getElementById("ctrlSide").addEventListener("change", (e) => {
+          state.params[1].flybySide = e.target.value; updateAll(true);
+        });
+        document.getElementById("ctrlFrame").addEventListener("change", (e) => {
+          state.params[1].frame = e.target.value; updateAll(true);
+        });
+        document.getElementById("ctrlRp").addEventListener("input", (e) => {
+          state.params[1].rp = parseFloat(e.target.value);
+          document.getElementById("valRp").textContent = `${fmt(state.params[1].rp,1)} Rⱼ`;
+          updateAll(true);
+        });
+        document.getElementById("ctrlVinf").addEventListener("input", (e) => {
+          state.params[1].vInf = parseFloat(e.target.value);
+          document.getElementById("valVinf").textContent = `${fmt(state.params[1].vInf,1)} км/с`;
+          updateAll(true);
+        });
+      } else {
+        elControls.innerHTML = `
+          <div class="control-group">
+            <div class="control-head">
+              <label class="control-label" for="ctrlPhi">Напрям прольоту φ</label>
+              <span id="valPhi" class="control-value">${fmt(p.phi,0)}°</span>
+            </div>
+            <input id="ctrlPhi" type="range" min="-180" max="180" step="1" value="${p.phi}" />
+            <div class="range-bounds"><span>−180° (попер.)</span><span>−90° (Півн.)</span><span>0°</span><span>+90° (Півд.)</span><span>+180°</span></div>
+          </div>
+          <div class="control-group">
+            <div class="control-head">
+              <label class="control-label" for="ctrlRp">Відстань прольоту rₚ</label>
+              <span id="valRp" class="control-value">${fmt(p.rp,1)} Rⱼ</span>
+            </div>
+            <input id="ctrlRp" type="range" min="1.5" max="10.0" step="0.1" value="${p.rp}" />
+            <div class="range-bounds"><span>1,5 Rⱼ</span><span>10,0 Rⱼ</span></div>
+          </div>
+          <div class="control-group">
+            <div class="control-head">
+              <label class="control-label" for="ctrlVinf">Початкова швидкість v∞</label>
+              <span id="valVinf" class="control-value">${fmt(p.vInf,1)} км/с</span>
+            </div>
+            <input id="ctrlVinf" type="range" min="6.0" max="22.0" step="0.5" value="${p.vInf}" />
+            <div class="range-bounds"><span>6,0 км/с</span><span>22,0 км/с</span></div>
+          </div>
+        `;
+        document.getElementById("ctrlPhi").addEventListener("input", (e) => {
+          state.params[2].phi = parseInt(e.target.value, 10);
+          document.getElementById("valPhi").textContent = `${fmt(state.params[2].phi,0)}°`;
+          updateAll(true);
+        });
+        document.getElementById("ctrlRp").addEventListener("input", (e) => {
+          state.params[2].rp = parseFloat(e.target.value);
+          document.getElementById("valRp").textContent = `${fmt(state.params[2].rp,1)} Rⱼ`;
+          updateAll(true);
+        });
+        document.getElementById("ctrlVinf").addEventListener("input", (e) => {
+          state.params[2].vInf = parseFloat(e.target.value);
+          document.getElementById("valVinf").textContent = `${fmt(state.params[2].vInf,1)} км/с`;
+          updateAll(true);
+        });
+      }
+    }
+
+    function buildPresetsUI() {
+      const meta = TABS_META[state.tab];
+      elPresets.innerHTML = meta.presets.map((pr, idx) =>
+        `<button class="preset-btn" type="button" data-preset="${idx}">${pr.label}</button>`
+      ).join("");
+      elPresets.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.preset, 10);
+          Object.assign(state.params[state.tab], meta.presets[idx].values);
+          buildControlsUI();
+          updateAll(true);
+        });
+      });
+    }
+
+    function highlightActivePresets() {
+      const meta = TABS_META[state.tab];
+      const p = state.params[state.tab];
+      elPresets.querySelectorAll(".preset-btn").forEach((btn, idx) => {
+        const vals = meta.presets[idx].values;
+        const match = Object.keys(vals).every((k) => p[k] === vals[k]);
+        btn.classList.toggle("is-active", match);
+      });
+    }
+
+    function updateReadoutsAndText(st) {
+      elMetrics.className = "metrics-box cols-4";
+      if (st.tab === 0) {
+        elMetrics.innerHTML = `
+          <div class="metric-cell"><div class="metric-label">Кут відхилення δ</div><div class="metric-value">${fmt(st.hyp.deltaDeg,1)}<span class="metric-unit">°</span></div></div>
+          <div class="metric-cell"><div class="metric-label">Макс. швидкість vₘₐₓ</div><div class="metric-value">${fmt(st.hyp.vMax,1)}<span class="metric-unit">км/с</span></div></div>
+          <div class="metric-cell"><div class="metric-label">Ексцентриситет e</div><div class="metric-value">${fmt(st.hyp.e,2)}</div></div>
+          <div class="metric-cell"><div class="metric-label">Поточна швидкість v</div><div class="metric-value">${fmt(st.s.vMag,1)}<span class="metric-unit">км/с</span></div></div>
+        `;
+        elHow.textContent = "У гравітаційному полі планети-гіганта незамкнена траєкторія космічного апарата є гіперболою. Чим ближче апарат підходить до планети (менше rₚ) і чим менша його початкова швидкість v∞, тим менший ексцентриситет e і тим сильніше викривляється шлях.";
+        elFormula.innerHTML = "e = 1 + r<sub>p</sub>v<sub>∞</sub>² / μ &nbsp;&nbsp;·&nbsp;&nbsp; sin(δ / 2) = 1 / e &nbsp;&nbsp;·&nbsp;&nbsp; v(r) = √(v<sub>∞</sub>² + 2μ / r)";
+        const degDesc = st.hyp.deltaDeg > 110 ? "дуже велике відхилення" : st.hyp.deltaDeg > 60 ? "помітне відхилення" : "слабке відхилення";
+        elObserve.textContent = `За rₚ = ${fmt(st.p.rp,1)} Rⱼ і v∞ = ${fmt(st.p.vInf,1)} км/с спостерігаємо ${degDesc}: траєкторія повертається на ${fmt(st.hyp.deltaDeg,1)}°, а поблизу перицентру швидкість зростає до ${fmt(st.hyp.vMax,1)} км/с. На поточній відстані ${fmt(st.s.rRj,1)} Rⱼ вона становить ${fmt(st.s.vMag,1)} км/с.`;
+        elCue.textContent = "Спробуй зменшити rₚ від 8 Rⱼ до 1,8 Rⱼ і простеж, як розкривається зелена дуга кута δ та зростає вектор тяжіння Fg.";
+      } else if (st.tab === 1) {
+        const cls = st.maneuverType === "accel" ? "pos" : st.maneuverType === "decel" ? "neg" : "";
+        const typeLabel = st.maneuverType === "accel" ? "розгін" : st.maneuverType === "decel" ? "гальмування" : "без зміни |V|";
+        elMetrics.innerHTML = `
+          <div class="metric-cell"><div class="metric-label">Вхід до Сонця Vвх</div><div class="metric-value">${fmt(st.vInH,1)}<span class="metric-unit">км/с</span></div></div>
+          <div class="metric-cell"><div class="metric-label">Вихід до Сонця Vвих</div><div class="metric-value">${fmt(st.vOutH,1)}<span class="metric-unit">км/с</span></div></div>
+          <div class="metric-cell"><div class="metric-label">Зміна ΔV (${typeLabel})</div><div class="metric-value ${cls}">${fmtSigned(st.dVH,1)}<span class="metric-unit">км/с</span></div></div>
+          <div class="metric-cell"><div class="metric-label">Модуль зміни швидкості |ΔV⃗|</div><div class="metric-value">${fmt(st.dvVecMag,1)}<span class="metric-unit">км/с</span></div></div>
+        `;
+        elHow.textContent = "Далеко від планети модуль швидкості апарата відносно неї однаковий на вході й виході (v′вих = v′вх = v∞), хоча поблизу перицентру поточна швидкість v′(r) тимчасово зростає. Факт розгону чи гальмування визначає саме знак зміни геліоцентричної швидкості ΔV = Vвих − Vвх.";
+        elFormula.innerHTML = "V⃗ = v⃗′ + v⃗<sub>p</sub> &nbsp;&nbsp;·&nbsp;&nbsp; ΔV = V<sub>вих</sub> − V<sub>вх</sub> &nbsp;&nbsp;·&nbsp;&nbsp; |ΔV⃗| = 2v<sub>∞</sub> sin(δ / 2)";
+        const outcomeText = st.maneuverType === "accel"
+          ? `відбувається розгін відносно Сонця з ${fmt(st.vInH,1)} до ${fmt(st.vOutH,1)} км/с (ΔV = ${fmtSigned(st.dVH,1)} км/с)`
+          : st.maneuverType === "decel"
+            ? `відбувається гальмування відносно Сонця з ${fmt(st.vInH,1)} до ${fmt(st.vOutH,1)} км/с (ΔV = ${fmtSigned(st.dVH,1)} км/с)`
+            : `модуль швидкості відносно Сонця майже не змінюється (ΔV = ${fmtSigned(st.dVH,1)} км/с)`;
+        const frameWord = st.frameHelio
+          ? "Увімкнено вигляд відносно Сонця — Юпітер рухається орбітою."
+          : "Увімкнено вигляд відносно планети — гіпербола строго симетрична.";
+        elObserve.textContent = `За фактичною зміною ΔV ${outcomeText}; модуль зміни швидкості становить |ΔV⃗| = ${fmt(st.dvVecMag,1)} км/с. Поточна швидкість відносно Юпітера v′(r) зараз дорівнює ${fmt(st.s.vMag,1)} км/с (асимптотична v∞ = ${fmt(st.p.vInf,1)} км/с). ${frameWord}`;
+        elCue.textContent = "Перемкни «Схема», щоб побачити векторні трикутники V = v′ + vₚ для входу й виходу, та звір знак ΔV.";
+      } else {
+        const regCls = st.orbitType === "retro" ? "neg" : st.orbitType === "direct" ? "pos" : "";
+        elMetrics.innerHTML = `
+          <div class="metric-cell"><div class="metric-label">Початковий i₀ → кінцевий i</div><div class="metric-value">${fmt(st.incInitDeg,0)}° → ${fmt(st.incDeg,1)}<span class="metric-unit">°</span></div></div>
+          <div class="metric-cell"><div class="metric-label">Зміна нахилу Δi</div><div class="metric-value">+${fmt(st.dIncDeg,1)}<span class="metric-unit">°</span></div></div>
+          <div class="metric-cell"><div class="metric-label">Тип руху нової орбіти</div><div class="metric-value ${regCls}">${st.orbitTypeLabel}</div></div>
+          <div class="metric-cell"><div class="metric-label">Вихідна Vвих (φ=${fmt(st.phiDeg,0)}°)</div><div class="metric-value">${fmt(st.vOutHMag,1)}<span class="metric-unit">км/с</span></div></div>
+        `;
+        elHow.textContent = "Змінюючи напрям прольоту φ у межах від −180° до +180° (навколо всієї B-площини), ми керуємо поворотом вектора швидкості відносно екліптики: прямий рух (0° ≤ i < 85°), полярний (85° ≤ i ≤ 95°) і зворотний / ретроградний (95° < i ≤ 180°).";
+        elFormula.innerHTML = "V<sub>y</sub> = v<sub>∞</sub> sin δ · sin φ &nbsp;&nbsp;·&nbsp;&nbsp; i = arctg(|V<sub>y</sub>| / V<sub>x</sub>) ∈ [0°; 180°] &nbsp;&nbsp;·&nbsp;&nbsp; Δi = i − i<sub>0</sub>";
+        elObserve.textContent = `Початковий нахил i₀ = 0,0° → кінцевий i = ${fmt(st.incDeg,1)}° (Δi = +${fmt(st.dIncDeg,1)}°): ${st.orbitTypeLabel.toLowerCase()} рух, вихід ${st.nodeDir}. Це наближена навчальна модель маневру зміни площини орбіти (за ідеєю місії «Улісс», 1992 р.).`;
+        elCue.textContent = "Порівняй готові режими «Екваторіальний», «Нахилена», «Полярна (≈90°)» і «Зворотна (>95°)» у 3D-сцені та на «Схемі».";
+      }
+    }
+
+    function snapshotCurrent(st) {
+      if (st.tab === 0) {
+        return {
+          title: `rₚ=${fmt(st.p.rp,1)} Rⱼ, v∞=${fmt(st.p.vInf,1)} км/с`,
+          rows: [
+            ["Кут відхилення δ", `${fmt(st.hyp.deltaDeg,1)}°`],
+            ["Макс. швидкість vₘₐₓ", `${fmt(st.hyp.vMax,1)} км/с`],
+            ["Ексцентриситет e", `${fmt(st.hyp.e,2)}`]
+          ]
+        };
+      }
+      if (st.tab === 1) {
+        const typeLabel = st.maneuverType === "accel" ? "розгін" : st.maneuverType === "decel" ? "гальмування" : "без зміни |V|";
+        return {
+          title: `ΔV=${fmtSigned(st.dVH,1)} км/с (${typeLabel})`,
+          rows: [
+            ["Вхід до Сонця Vвх", `${fmt(st.vInH,1)} км/с`],
+            ["Вихід до Сонця Vвих", `${fmt(st.vOutH,1)} км/с`],
+            ["Модуль зміни швидкості |ΔV⃗|", `${fmt(st.dvVecMag,1)} км/с`]
+          ]
+        };
+      }
+      return {
+        title: `φ=${fmt(st.phiDeg,0)}°, ${st.orbitTypeLabel.toLowerCase()}`,
+        rows: [
+          ["Нахил i₀ → i", `${fmt(st.incInitDeg,0)}° → ${fmt(st.incDeg,1)}°`],
+          ["Зміна нахилу Δi", `+${fmt(st.dIncDeg,1)}°`],
+          ["Вихідна Vвих", `${fmt(st.vOutHMag,1)} км/с`]
+        ]
+      };
+    }
+
+    function renderCompare(st) {
+      const snapA = state.savedA[state.tab];
+      if (!snapA) {
+        elCompareWrap.classList.add("hidden");
+        elClearA.classList.add("hidden");
+        return;
+      }
+      const snapB = snapshotCurrent(st);
+      elClearA.classList.remove("hidden");
+      elCompareWrap.classList.remove("hidden");
+      elCompareWrap.innerHTML = `
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Величина</th>
+              <th>Кадр А (${snapA.title})</th>
+              <th>Поточний Б (${snapB.title})</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${snapA.rows.map((r, i) => `
+              <tr>
+                <td><strong>${r[0]}</strong></td>
+                <td>${r[1]}</td>
+                <td>${snapB.rows[i][1]}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    let lastReadoutTs = 0;
+    function updateAll(forceReadout = false) {
+      const st = computeState();
+      const now = performance.now();
+
+      elProgressSlider.value = (state.progress * 100).toFixed(1);
+      elProgressPct.textContent = `${Math.round(state.progress * 100)} %`;
+      const playLabel = state.playing ? "Пауза" : "Запустити";
+      elPlay.textContent = playLabel;
+      elFsPlay.textContent = playLabel;
+      elTiltSlider.value = Math.round(state.cam.pitch);
+      elTiltVal.textContent = `${Math.round(state.cam.pitch)}°`;
+      const baseDist = DEFAULT_CAM[state.tab].dist;
+      elZoomLabel.textContent = `${Math.round((baseDist / state.cam.dist) * 100)}%`;
+
+      // Hide 3D camera controls that do not apply in 2D "Схема" mode
+      const isScheme = state.viewMode === "scheme";
+      document.getElementById("toolbarLeft").hidden = isScheme;
+      document.getElementById("btnToggleLabels").hidden = isScheme;
+      elHint.hidden = isScheme;
+
+      if (forceReadout || now - lastReadoutTs > 200) {
+        lastReadoutTs = now;
+        updateReadoutsAndText(st);
+        highlightActivePresets();
+        renderCompare(st);
+      }
+
+      if (isScheme) {
+        glCanvas.hidden = true;
+        fallback2dCanvas.hidden = false;
+        viewportWrap.classList.add("is-scheme");
+        renderScheme2D(st);
+      } else if (!useWebGL) {
+        glCanvas.hidden = true;
+        fallback2dCanvas.hidden = false;
+        viewportWrap.classList.remove("is-scheme");
+        renderFallbackScene2D(st);
+      } else {
+        glCanvas.hidden = false;
+        fallback2dCanvas.hidden = true;
+        viewportWrap.classList.remove("is-scheme");
+        renderWebGLScene(st);
+      }
+    }
+
+    // =========================================================================
+    // 9. ANIMATION LOOP (pauses cleanly in background tab or when paused)
+    // =========================================================================
+    let rafId = 0;
+    let lastFrameTs = 0;
+    const BASE_DURATION = 14.0; // seconds for 0 -> 100% at x1 speed
+
+    function tick(ts) {
+      rafId = 0;
+      if (!state.playing || document.hidden || state.isQuiz) return;
+      if (!lastFrameTs) lastFrameTs = ts;
+      const dt = Math.min(0.05, (ts - lastFrameTs) / 1000);
+      lastFrameTs = ts;
+
+      state.progress += (dt * state.speedMult) / BASE_DURATION;
+      spinAngle += dt * 0.25 * state.speedMult;
+
+      if (state.progress >= 1) {
+        if (state.loop) {
+          state.progress = 0;
+        } else {
+          state.progress = 1;
+          state.playing = false;
+          updateAll(true);
+          return;
+        }
+      }
+      updateAll(false);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function setPlaying(val) {
+      state.playing = val;
+      if (val) {
+        if (state.progress >= 0.999) state.progress = 0;
+        lastFrameTs = 0;
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      updateAll(true);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!document.hidden && state.playing && !state.isQuiz && !rafId) {
+        lastFrameTs = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    });
+
+    // =========================================================================
+    // 10. TABS, HASH ROUTING, CAMERA ORBIT (mouse + Prestigio touch), QUIZ
+    // =========================================================================
+    const embeddedTopic = window.parent !== window && typeof window.parent.P3Topic33Route === "function";
+    function currentHash() {
+      return embeddedTopic ? window.parent.p3NormalizeLessonRoute(window.parent.location.hash) : location.hash;
+    }
+    function setHash(hash) {
+      if (embeddedTopic) window.parent.P3Topic33Route(hash);
+      else history.replaceState(null, "", hash);
+    }
+    function switchTab(idx, pushHash = true) {
+      state.tab = clamp(idx, 0, 2);
+      state.isQuiz = false;
+      state.cam = { ...DEFAULT_CAM[state.tab] };
+      state.progress = state.tab === 0 ? 0.34 : state.tab === 1 ? 0.28 : 0.42;
+      if (state.playing) setPlaying(false);
+
+      document.getElementById("simView").classList.remove("hidden");
+      document.getElementById("quizView").classList.add("hidden");
+      document.querySelectorAll(".tab-btn").forEach((b, i) => {
+        b.setAttribute("aria-selected", i === state.tab ? "true" : "false");
+      });
+      elLead.textContent = TABS_META[state.tab].lead;
+      buildControlsUI();
+      buildPresetsUI();
+      updateAll(true);
+      if (pushHash && currentHash() !== TABS_META[state.tab].hash) {
+        setHash(TABS_META[state.tab].hash);
+      }
+    }
+
+    function openQuiz(pushHash = true) {
+      state.isQuiz = true;
+      if (state.playing) setPlaying(false);
+      document.getElementById("simView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (pushHash) setHash("#g11-p33-quiz");
+    }
+
+    function renderQuiz() {
+      const q = state.quiz;
+      const segs = QUIZ_DATA.map((_, i) => {
+        let cls = "quiz-seg";
+        if (q.done) cls += q.answers[i] === QUIZ_DATA[i].correct ? " is-right" : " is-wrong";
+        else if (i === q.idx) cls += " is-current";
+        else if (q.checked[i]) cls += q.answers[i] === QUIZ_DATA[i].correct ? " is-right" : " is-wrong";
+        else if (q.answers[i] !== null) cls += " is-answered";
+        return `<div class="${cls}"></div>`;
+      }).join("");
+      document.getElementById("quizSegments").innerHTML = segs;
+
+      const card = document.getElementById("quizCard");
+      if (q.done) {
+        const score = q.answers.reduce((acc, a, i) => acc + (a === QUIZ_DATA[i].correct ? 1 : 0), 0);
+        const pct = Math.round((score / QUIZ_DATA.length) * 100);
+        const msg = score === 6 ? "Відмінно! Усі принципи гравітаційних маневрів засвоєно бездоганно."
+          : score >= 4 ? "Добрий результат! Переглянь пояснення до питань нижче, щоб закріпити деталі."
+          : "Варто повернутися до 3D-демонстрацій і повторити досліди зі зміною rₚ, v∞ та φ.";
+        card.innerHTML = `
+          <div class="score-hero">
+            <div class="quiz-meta">Результат перевірки знань</div>
+            <div class="score-big">${score} / 6</div>
+            <p class="explain-p" style="margin-top:6px;"><strong>${pct} % правильних відповідей.</strong> ${msg}</p>
+          </div>
+          ${QUIZ_DATA.map((item, i) => {
+            const ok = q.answers[i] === item.correct;
+            const userAns = q.answers[i] !== null ? item.options[q.answers[i]] : "Без відповіді";
+            return `
+              <div class="review-item ${ok ? "ok" : "err"}">
+                <p class="review-q">${i + 1}. ${item.prompt}</p>
+                <p class="review-p"><strong>Твоя відповідь:</strong> ${userAns} (${ok ? "правильно" : "помилка"})</p>
+                ${ok ? "" : `<p class="review-p"><strong>Правильна відповідь:</strong> ${item.options[item.correct]}</p>`}
+                <p class="review-p">${item.explanation}</p>
+              </div>
+            `;
+          }).join("")}
+          <div class="quiz-nav">
+            <button id="btnRetryQuiz" class="primary-btn" type="button">Пройти ще раз</button>
+            <button id="btnDoneBack" class="secondary-btn" type="button">До 3D-демонстрацій</button>
+          </div>
+        `;
+        document.getElementById("btnRetryQuiz").addEventListener("click", () => {
+          state.quiz = { idx: 0, answers: [null,null,null,null,null,null], checked: [false,false,false,false,false,false], done: false };
+          renderQuiz();
+        });
+        document.getElementById("btnDoneBack").addEventListener("click", () => switchTab(state.tab));
+        return;
+      }
+
+      const item = QUIZ_DATA[q.idx];
+      const sel = q.answers[q.idx];
+      const checked = q.checked[q.idx];
+      const letters = ["А", "Б", "В", "Г"];
+      const topicName = TABS_META[item.topic].title;
+
+      card.innerHTML = `
+        <div class="quiz-meta">Питання ${q.idx + 1} із 6 · ${topicName} · ${item.level}</div>
+        <h3 class="quiz-q">${item.prompt}</h3>
+        <div class="quiz-options">
+          ${item.options.map((opt, oi) => {
+            let cls = "quiz-opt";
+            if (checked) {
+              if (oi === item.correct) cls += " is-correct";
+              else if (oi === sel) cls += " is-wrong";
+            } else if (oi === sel) {
+              cls += " is-selected";
+            }
+            return `<button class="${cls}" type="button" data-opt="${oi}" ${checked ? "disabled" : ""}>
+              <span class="opt-letter">${letters[oi]}</span>
+              <span>${opt}</span>
+            </button>`;
+          }).join("")}
+        </div>
+        ${checked ? `
+          <div class="quiz-feedback ${sel === item.correct ? "ok" : "err"}">
+            <strong>${sel === item.correct ? "Правильно!" : "Неправильно."}</strong> ${item.explanation}
+          </div>
+        ` : ""}
+        <div class="quiz-nav">
+          <button id="btnQuizPrev" class="secondary-btn" type="button" ${q.idx === 0 ? "disabled" : ""}>← Назад</button>
+          <span class="quiz-counter">${q.idx + 1} / 6</span>
+          <button id="btnQuizNext" class="primary-btn" type="button" ${sel === null ? "disabled" : ""}>
+            ${!checked ? "Перевірити" : q.idx === 5 ? "Завершити тест" : "Далі →"}
+          </button>
+        </div>
+      `;
+
+      card.querySelectorAll("[data-opt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.quiz.checked[q.idx]) return;
+          state.quiz.answers[q.idx] = parseInt(btn.dataset.opt, 10);
+          renderQuiz();
+        });
+      });
+
+      document.getElementById("btnQuizPrev").addEventListener("click", () => {
+        if (q.idx > 0) { q.idx--; renderQuiz(); }
+      });
+
+      document.getElementById("btnQuizNext").addEventListener("click", () => {
+        if (sel === null) return;
+        if (!checked) {
+          q.checked[q.idx] = true;
+          renderQuiz();
+        } else if (q.idx < 5) {
+          q.idx++;
+          renderQuiz();
+        } else {
+          q.done = true;
+          renderQuiz();
+        }
+      });
+    }
+
+    // Bind global UI events
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(parseInt(btn.dataset.tab, 10)));
+    });
+
+    elPlay.addEventListener("click", () => setPlaying(!state.playing));
+    elFsPlay.addEventListener("click", () => setPlaying(!state.playing));
+
+    function resetDemo() {
+      setPlaying(false);
+      state.progress = 0;
+      updateAll(true);
+    }
+    document.getElementById("btnReset").addEventListener("click", resetDemo);
+    document.getElementById("btnFsReset").addEventListener("click", resetDemo);
+
+    document.getElementById("btnStepBack").addEventListener("click", () => {
+      setPlaying(false);
+      state.progress = clamp(state.progress - 0.05, 0, 1);
+      updateAll(true);
+    });
+    document.getElementById("btnStepFwd").addEventListener("click", () => {
+      setPlaying(false);
+      state.progress = clamp(state.progress + 0.05, 0, 1);
+      updateAll(true);
+    });
+
+    elProgressSlider.addEventListener("input", (e) => {
+      setPlaying(false);
+      state.progress = clamp(parseFloat(e.target.value) / 100, 0, 1);
+      updateAll(true);
+    });
+
+    document.getElementById("chkLoop").addEventListener("change", (e) => {
+      state.loop = e.target.checked;
+    });
+    document.getElementById("speedSelect").addEventListener("change", (e) => {
+      state.speedMult = parseFloat(e.target.value);
+    });
+
+    // Camera zoom & tilt (purely visual — never alters physics!)
+    document.getElementById("btnZoomIn").addEventListener("click", () => {
+      state.cam.dist = clamp(state.cam.dist * 0.85, 6.0, 42.0);
+      updateAll(true);
+    });
+    document.getElementById("btnZoomOut").addEventListener("click", () => {
+      state.cam.dist = clamp(state.cam.dist * 1.18, 6.0, 42.0);
+      updateAll(true);
+    });
+    elTiltSlider.addEventListener("input", (e) => {
+      state.cam.pitch = parseFloat(e.target.value);
+      updateAll(false);
+    });
+
+    // Scene / Scheme mode toggle
+    const btnModeScene = document.getElementById("btnModeScene");
+    const btnModeScheme = document.getElementById("btnModeScheme");
+    btnModeScene.addEventListener("click", () => {
+      state.viewMode = "scene";
+      btnModeScene.setAttribute("aria-pressed", "true");
+      btnModeScheme.setAttribute("aria-pressed", "false");
+      updateAll(true);
+    });
+    btnModeScheme.addEventListener("click", () => {
+      state.viewMode = "scheme";
+      btnModeScene.setAttribute("aria-pressed", "false");
+      btnModeScheme.setAttribute("aria-pressed", "true");
+      updateAll(true);
+    });
+
+    // Toggle callout labels
+    const btnLabels = document.getElementById("btnToggleLabels");
+    btnLabels.addEventListener("click", () => {
+      state.showLabels = !state.showLabels;
+      btnLabels.setAttribute("aria-pressed", state.showLabels ? "true" : "false");
+      updateAll(false);
+    });
+
+    // Compare A/B
+    document.getElementById("btnSaveA").addEventListener("click", () => {
+      state.savedA[state.tab] = snapshotCurrent(computeState());
+      renderCompare(computeState());
+    });
+    elClearA.addEventListener("click", () => {
+      state.savedA[state.tab] = null;
+      renderCompare(computeState());
+    });
+
+    // Quiz open/back
+    document.getElementById("btnOpenQuiz").addEventListener("click", () => openQuiz(true));
+    document.getElementById("btnBackToSim").addEventListener("click", () => switchTab(state.tab, true));
+
+    // Info modal
+    const infoModal = document.getElementById("infoModal");
+    document.getElementById("btnInfoBack").addEventListener("click", () => { if(embeddedTopic) window.parent.location.hash="g11"; else location.href="astronomy.html#g11"; });
+    document.getElementById("btnBrand").addEventListener("click", () => { if(embeddedTopic) window.parent.location.href="index.html"; else location.href="index.html"; });
+    document.getElementById("btnCloseModal").addEventListener("click", () => infoModal.classList.add("hidden"));
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) infoModal.classList.add("hidden");
+    });
+
+    // Fullscreen helpers
+    function toggleFullscreen(el) {
+      if (!document.fullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
+    document.getElementById("btnSceneFullscreen").addEventListener("click", () => toggleFullscreen(viewportWrap));
+    document.getElementById("btnPageFullscreen").addEventListener("click", () => toggleFullscreen(document.documentElement));
+    document.getElementById("btnFsExit").addEventListener("click", () => {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    });
+
+    // Mouse / Touch drag orbit & wheel zoom on 3D canvas (supports Prestigio multi-touch!)
+    let dragging = false, lastX = 0, lastY = 0;
+    // Bind mouse/touch orbit to both WebGL and fallback 2D scene canvases
+    function attachOrbit(el) {
+      el.addEventListener("pointerdown", (e) => {
+        if (state.viewMode === "scheme") return;
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!dragging || state.viewMode === "scheme") return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        state.cam.yaw -= dx * 0.42;
+        state.cam.pitch = clamp(state.cam.pitch + dy * 0.36, -80, 85);
+        if (!state.playing) updateAll(false);
+      });
+      el.addEventListener("pointerup", () => { dragging = false; });
+      el.addEventListener("pointercancel", () => { dragging = false; });
+      el.addEventListener("dblclick", () => {
+        if (state.viewMode === "scheme") return;
+        state.cam = { ...DEFAULT_CAM[state.tab] };
+        updateAll(true);
+      });
+      el.addEventListener("wheel", (e) => {
+        if (state.viewMode === "scheme") return;
+        e.preventDefault();
+        state.cam.dist = clamp(state.cam.dist * (e.deltaY > 0 ? 1.09 : 0.92), 6.0, 42.0);
+        if (!state.playing) updateAll(true);
+      }, { passive: false });
+    }
+    attachOrbit(glCanvas);
+    attachOrbit(fallback2dCanvas);
+    glCanvas.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      useWebGL = false;
+      updateAll(true);
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.key === "Escape") {
+        infoModal.classList.add("hidden");
+        return;
+      }
+      if (state.isQuiz) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        setPlaying(!state.playing);
+      } else if (e.key === "ArrowLeft") {
+        setPlaying(false);
+        state.progress = clamp(state.progress - 0.05, 0, 1);
+        updateAll(true);
+      } else if (e.key === "ArrowRight") {
+        setPlaying(false);
+        state.progress = clamp(state.progress + 0.05, 0, 1);
+        updateAll(true);
+      } else if (e.key.toLowerCase() === "r") {
+        resetDemo();
+      } else if (e.key.toLowerCase() === "f") {
+        toggleFullscreen(viewportWrap);
+      }
+    });
+
+    // Hash routing sync
+    function applyHash() {
+      const h = currentHash().replace(/^#/, '');
+      if (h.endsWith("-quiz")) {
+        if (h.includes("-b-quiz")) state.tab=1;
+        if (h.includes("-c-quiz")) state.tab=2;
+        openQuiz(false);
+      } else if (h === "g11-p33-b") switchTab(1, false);
+      else if (h === "g11-p33-c") switchTab(2, false);
+      else switchTab(0, false);
+    }
+    window.addEventListener("hashchange", applyHash);
+    window.P3ApplyEmbeddedRoute = applyHash;
+
+    // ResizeObserver for razor-sharp DPR rendering
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => updateAll(false));
+      ro.observe(viewportWrap);
+    } else {
+      window.addEventListener("resize", () => updateAll(false));
+    }
+
+    // Boot
+    useWebGL = initWebGL();
+    applyHash();
+  })();
+  </script>
+</body>
+</html>

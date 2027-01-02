@@ -35,7 +35,7 @@
     node.classList.add(row.color);
     node.querySelector('.plate').className=row.plate;
     const img=node.querySelector('img');
-    img.width=row.w;img.height=row.h;img.dataset.src='lab-assets/img/'+slug+'.webp';
+    img.width=row.w;img.height=row.h;img.dataset.src=row.preview||'img/cards/placeholder.svg';
     const link=node.querySelector('.open');
     link.href='#'+slug;link.textContent=row.title;
     const icon=node.querySelector('svg');
@@ -499,7 +499,7 @@
     const labUI='<script>'+setup+';</script><script src="lab-assets/workspace.js"></script>';
     const html=original
       .replace('</title>',()=>'</title>\n'+labHead)
-      .replace('</head>',()=>'<link rel="stylesheet" href="lab-assets/workspace.css">\n</head>')
+      .replace('</head>',()=>'<link rel="stylesheet" href="lab-assets/workspace.css"><link rel="stylesheet" href="assets/css/theme.css">\n</head>')
       .replace('</body>',()=>labUI+'\n</body>');
     const panel=document.createElement('iframe');
     panel.id='labFrame';
@@ -576,7 +576,7 @@
       if (activeLab && selection.card===activeLab.card && selection.group===activeLab.group) return;
       works.setAttribute('aria-busy','true');
       try{
-        const row=window.P3LabCards[selection.card.pos];
+        const row=window.P3LabCards[selection.card.pos];if(row.standalone)return;
         await Promise.all([loadAsset('pdf'),...row.deps.map(name=>loadAsset('models/'+name))]);
       }catch(error){
         if(request===loading){

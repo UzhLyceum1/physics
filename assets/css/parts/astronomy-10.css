@@ -1,0 +1,6 @@
+
+#deepRefs{max-width:1050px;margin:12px auto;padding:0 16px;font-size:14px;color:#38557a}
+#deepRefs summary{cursor:pointer;padding:14px 0;font-weight:600}
+#deepRefs nav{display:grid;gap:12px;padding:4px 0 16px}
+#deepRefs a{color:#1654a6}
+body:has(#workshop[hidden]) #deepRefs,body:has(.p3-test-mode) #deepRefs,#deepRefs[hidden]{display:none!important}

@@ -1,0 +1,9 @@
+
+#photo18 .switch9{display:flex;flex-wrap:wrap;gap:5px}
+#photo18 .switch9 button{font-size:13px;padding:7px 10px;min-height:34px}
+#photo18 .principleUA{border-top:1px solid #dfe8f3;margin:12px 0;padding-top:10px;color:#203e56;font-size:15px;line-height:1.5}
+.principleUA a{display:block;width:fit-content;color:#075b9e;margin:8px 0;font-size:14px}
+.reviewUA canvas{display:block;width:100%;height:auto;max-height:43dvh;object-fit:contain;background:#edf6fc}
+.timelineUA{display:flex;gap:8px;align-items:center;padding:6px 10px}
+.timelineUA input{min-width:0;flex:1;accent-color:#086bbb;height:32px}
+#photo18 .timelineUA button{min-height:36px;background:#e4f2ff;color:#074979;border-radius:10px;border:0;padding:5px 9px;font-size:14px;font-weight:650}

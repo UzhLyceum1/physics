@@ -1,0 +1,8 @@
+
+#workshop[data-model^="31"] #orbitAngle,#workshop[data-model^="32"] #orbitAngle{min-width:90px;max-width:220px;flex:1 1 100px}
+#workshop[data-model^="31"] #astroLinks,#workshop[data-model^="32"] #astroLinks{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#workshop[data-model^="31"] #astroLinks strong,#workshop[data-model^="32"] #astroLinks strong{flex-basis:100%;font-size:14px;color:#294467}
+#workshop[data-model^="31"] #exampleBar,#workshop[data-model^="32"] #exampleBar{display:flex;flex-wrap:wrap;gap:6px}
+#workshop[data-model^="31"] #exampleBar button,#workshop[data-model^="32"] #exampleBar button{flex:1 1 auto;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#workshop[data-model^="31"] #metrics b,#workshop[data-model^="32"] #metrics b{overflow-wrap:anywhere}
+@media(max-width:620px){#workshop[data-model^="31"] #exampleBar button,#workshop[data-model^="32"] #exampleBar button{font-size:13px;flex:1 1 105px}}

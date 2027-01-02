@@ -1,0 +1,13 @@
+
+body>footer.portalFooter .wrap.bottom{font-size:clamp(12px,0.93vw,14px);gap:4px 8px}
+.portalFooter .rights{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;min-width:0}
+.portalFooter .rights strong{font-weight:650}
+.portalFooter .rights a{color:var(--p3-blue);text-decoration:underline;text-underline-offset:3px;line-height:1.8;font-weight:650;white-space:nowrap}
+.portalFooter .rights a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:1279px){
+ body>footer.portalFooter .wrap.bottom{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ body>footer.portalFooter .bottom>.school{grid-column:1;grid-row:1}
+ body>footer.portalFooter #toTop{grid-column:2;grid-row:1}
+ body>footer.portalFooter .bottom>.rights{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:749px){body>footer.portalFooter .wrap.bottom{font-size:14px}}

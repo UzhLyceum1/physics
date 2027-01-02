@@ -1,0 +1,8 @@
+
+html body #workshop #scene #scopePanel .scopeRow button.movieLab[hidden],html body #workshop #scene #scopePanel #orbitAngle[hidden],html body #workshop a.webSim5[hidden]{display:none!important}
+html body #workshop #scene #scopePanel #orbitAngle:not([hidden]){width:110px!important;flex:1 1 90px;max-width:195px;min-width:85px;margin:0 6px;accent-color:#135dbd;cursor:ew-resize;touch-action:pan-y}
+#workshop .webSim5{color:#12529f;font:600 14px Onest,system-ui;text-underline-offset:3px}
+#workshop .frameTools:has(.webSim5:not([hidden])) span{display:none!important}
+#scopePanel .scopeRow #tiltRead[hidden]{display:none!important}
+#scopePanel .scopeRow #tiltRead:not([hidden]){font:600 13px Onest,system-ui!important;color:#164889;white-space:nowrap}
+@media(max-width:630px){#scopePanel .scopeRow #tiltRead:not([hidden]){order:4;margin-left:auto}html body #workshop #scene #scopePanel #orbitAngle:not([hidden]){order:5;flex-basis:110px;margin-right:auto}}
