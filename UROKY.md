@@ -5,7 +5,7 @@
 
 [Віртуальна лабораторія](https://uzhlyceum1.github.io/physics/) · [Уроки й демонстрації](https://uzhlyceum1.github.io/physics/lessons.html) · [Опис проєкту](README.md)
 
-У каталозі **227 тем і 681 інтерактивна демонстрація**. Виберіть клас у таблиці, щоб перейти до переліку тем. Назва кожної демонстрації відкриває її на сайті.
+У каталозі **228 тем і 684 інтерактивні демонстрації**. Виберіть клас у таблиці, щоб перейти до переліку тем. Назва кожної демонстрації відкриває її на сайті.
 
 <a id="classes"></a>
 
@@ -16,8 +16,8 @@
 | [Фізика · 9 клас](#g9) | 35 | 105 | [Відкрити](https://uzhlyceum1.github.io/physics/lessons-7-9.html#g9) |
 | [Фізика · 10 клас](#g10) | 44 | 132 | [Відкрити](https://uzhlyceum1.github.io/physics/lessons-10-11.html#g10) |
 | [Фізика · 11 клас](#g11f) | 43 | 129 | [Відкрити](https://uzhlyceum1.github.io/physics/lessons-10-11.html#g11f) |
-| [Астрономія · 11 клас](#g11) | 32 | 96 | [Відкрити](https://uzhlyceum1.github.io/physics/astronomy.html#g11) |
-| **Разом** | **227** | **681** | |
+| [Астрономія · 11 клас](#g11) | 33 | 99 | [Відкрити](https://uzhlyceum1.github.io/physics/astronomy.html#g11) |
+| **Разом** | **228** | **684** | |
 
 <a id="g7"></a>
 
@@ -297,6 +297,7 @@
 | 30 | Пошуки життя у Всесвіті | [Де можлива рідка вода](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p30) | [Міжзоряне листування](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p30-b) | [Атмосфера далекої планети](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p30-c) |
 | 31 | Катаклізмічні змінні зорі та їхня еволюція | [Як газ потрапляє на білий карлик](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p31) | [Карликова нова і класична нова](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p31-b) | [Еволюція тісної подвійної зорі](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p31-c) |
 | 32 | Активні ядра галактик, квазари та блазари | [Будова активного ядра: диск, тор, джети](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p32) | [Блазар: релятивістський джет і доплерівське підсилення](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p32-b) | [Життєвий цикл квазара: живлення і згасання](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p32-c) |
+| 33 | Гравітаційні маневри космічних апаратів | [Гравітаційне відхилення траєкторії](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p33) | [Гравітаційне прискорення і сповільнення](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p33-b) | [Зміна площини орбіти](https://uzhlyceum1.github.io/physics/astronomy.html#g11-p33-c) |
 
 [До переліку класів](#classes)
 

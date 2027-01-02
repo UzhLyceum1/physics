@@ -229,9 +229,10 @@ const rows=[
 [11,29,"Походження й розширення Всесвіту","Космологія",false,["Розширення Всесвіту","Космологічний червоний зсув","Як охололо реліктове випромінювання"]],
 [11,30,"Пошуки життя у Всесвіті","Астробіологія",false,["Де можлива рідка вода","Міжзоряне листування","Атмосфера далекої планети"]]
 ,[11,31,"Катаклізмічні змінні зорі та їхня еволюція","Подвійні зоряні системи",false,["Як газ потрапляє на білий карлик","Карликова нова і класична нова","Еволюція тісної подвійної зорі"]],[11,32,"Активні ядра галактик, квазари та блазари","Активні галактики",false,["Будова активного ядра: диск, тор, джети","Блазар: релятивістський джет і доплерівське підсилення","Життєвий цикл квазара: живлення і згасання"]]];
+rows.push([11,33,"Гравітаційні маневри космічних апаратів","Космонавтика й небесна механіка",false,["Гравітаційне відхилення траєкторії","Гравітаційне прискорення і сповільнення","Зміна площини орбіти"]]);
 const tests={},byId=new Map(),q=$('query');
 let grade=0,toastID,shareItem,series=[];
-const astroSections=[[1,'Вступ до астрономії'],[8,'Небесна сфера'],[11,'Методи досліджень'],[18,'Сонячна система'],[21,'Сонце'],[26,'Зорі та їх еволюція'],[27,'Молочний Шлях'],[29,'Будова і еволюція Всесвіту'],[30,'Життя у Всесвіті'],[32,'Додаткові теми: зорі й галактики']];
+const astroSections=[[1,'Вступ до астрономії'],[8,'Небесна сфера'],[11,'Методи досліджень'],[18,'Сонячна система'],[21,'Сонце'],[26,'Зорі та їх еволюція'],[27,'Молочний Шлях'],[29,'Будова і еволюція Всесвіту'],[30,'Життя у Всесвіті'],[32,'Додаткові теми: зорі й галактики'],[33,'Космонавтика й небесна механіка']];
 const all=q=>Array.from(document.querySelectorAll(q)),root=document.documentElement,
 gn=n=>n===111?11:n,tag=n=>n===111?'g11f':'g'+n,fromTag=s=>s==='11f'?111:Number(s),
 code=o=>tag(o.grade)+'-p'+String(o.par).padStart(2,'0')+(o.thirdDemo?'-c':o.altDemo?'-b':''),
@@ -266,7 +267,7 @@ let searching=false;
 function extendSearch(){
  if(searching||window.P3SearchText)return;
  searching=true;
- load('lessons-search.js?v=227').then(()=>{
+ load('lessons-search.js?v=astro33').then(()=>{
   searching=false;
   if(q.value)filter();
  },()=>{searching=false;notify('Пошук доступний лише за назвами. Перевірте з’єднання.')});
@@ -411,7 +412,7 @@ function options(id,name,arr){$(id).innerHTML='<option value="">'+name+'</option
 function switchGrade(n,resetQuery=true){
  grade=n;
  $('welcome').textContent=grade===11?'Теми з астрономії':grade?'Теми з фізики':'Теми з фізики та астрономії';
- $('welcome').nextElementSibling.textContent=grade===11?'11 клас · 32 теми · 96 демонстрацій':grade===10?'10 клас · 44 теми · 132 демонстрації':grade===111?'11 клас · 43 теми · 129 демонстрацій':grade?grade+' клас НУШ · '+({7:96,8:123,9:105})[grade]+' демонстрацій':'227 тем · 681 демонстрація · 227 тестів';
+ $('welcome').nextElementSibling.textContent=grade===11?'11 клас · 33 теми · 99 демонстрацій':grade===10?'10 клас · 44 теми · 132 демонстрації':grade===111?'11 клас · 43 теми · 129 демонстрацій':grade?grade+' клас НУШ · '+({7:96,8:123,9:105})[grade]+' демонстрацій':'228 тем · 684 демонстрації · 228 тестів';
  $('heading').textContent='Теми';
  if(resetQuery)q.value='';
  let sub=base.filter(allowed);
@@ -533,7 +534,7 @@ if(location.protocol.startsWith('http')&&!connection?.saveData&&!/2g/.test(conne
 
  q.addEventListener('focus',()=>{
   if(!window.P3SearchText&&!searching){
-   const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href='lessons-search.js?v=227';document.head.append(l);
+   const l=document.createElement('link');l.rel='prefetch';l.as='script';l.href='lessons-search.js?v=astro33';document.head.append(l);
   }
  },{once:true});
  if(!opening&&connection?.effectiveType!=='3g'){
